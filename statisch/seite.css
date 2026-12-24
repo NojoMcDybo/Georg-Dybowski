@@ -175,3 +175,4 @@ cite{display:block;font:500 1rem Inter,system-ui,sans-serif;letter-spacing:0;col
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 html:not(.js) .cdinfo[hidden]{display:block}
+.recht h3{font-size:1.1rem;margin:24px 0 6px}.recht article p{margin-bottom:12px}.formular{list-style:"–  ";padding-left:20px;margin:12px 0}.formular li{margin-bottom:12px}.fuss nav{flex-wrap:wrap;gap:0 24px}

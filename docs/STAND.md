@@ -18,11 +18,14 @@ Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Fo
 ## Mit Georg klären
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
 - [ ] ChamberJazz: Die Seite beschreibt ein Trio, die Konzertankündigung für Mai 2027 ein Quartett.
-- [ ] Dürfen die Fotos von Bettina Steinacker und sensorart auf die neue Seite? Wer hat die Bandporträts gemacht?
+- [x] Fotorechte liegen vor (Nojo, 24.12.2026)
+- [ ] Telefonnummer für Impressum und Widerruf. Das amtliche Muster verlangt sie; Feld unter „Kontakt und Links“.
 - [ ] Sind außer „Weihnachten“ alle CDs lieferbar?
 
 ## Vor der Veröffentlichung
-- [ ] Rechtliche Prüfung. Auch bei Bestellung per E-Mail gelten für Privatkunden Widerrufsrecht und Informationspflichten; der Text dafür fehlt noch.
+- [x] Widerrufsbelehrung und Formular nach amtlichem Muster (widerruf.html)
+- [ ] Rechtliche Prüfung. Dabei auch: Gewährleistung muss nach Art. 246a § 1 Abs. 1 Nr. 11 EGBGB mit der EU-einheitlichen Mitteilung (EU 2025/1960) gezeigt werden, bisher steht dort nur ein Satz.
+- [ ] Georg schickt mit jeder Bestellbestätigung die Belehrung mit (Vorlage ANTWORT-CD-BESTELLUNG.md)
 - [x] Datenschutz Abschnitt 2 und 3 passen sich an den Anbieter an (Netlify oder GitHub)
 - [ ] Impressum: zweiter schneller Kontaktweg, etwa Telefon, prüfen
 - [ ] Echte Anmeldung und Speichern über GitHub testen

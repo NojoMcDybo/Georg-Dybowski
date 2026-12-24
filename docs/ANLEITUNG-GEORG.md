@@ -23,3 +23,7 @@
 
 ## Wenn etwas nicht klappt
 Du kannst nichts dauerhaft kaputt machen, jede ältere Fassung lässt sich zurückholen. Fehlt etwas Nötiges, bleibt die bisherige Website einfach online. Sag dann Nojo Bescheid.
+
+## Wenn jemand eine CD bestellt
+
+Du bekommst eine E-Mail. Antworte mit der [Vorlage für CD-Bestellungen](ANTWORT-CD-BESTELLUNG.md): Text kopieren, eckige Klammern ausfüllen, absenden. Der Widerrufstext darin gehört in jede Antwort und bleibt unverändert.

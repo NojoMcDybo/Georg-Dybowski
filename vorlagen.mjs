@@ -60,7 +60,7 @@ ${inhalt}
 </main>
 <footer class="fuss">
   <span>© ${berlin().slice(0, 4)} ${h(kontakt.name)}</span>
-  <nav aria-label="Rechtliches"><a href="${w}impressum.html">Impressum</a><a href="${w}datenschutz.html">Datenschutz</a></nav>
+  <nav aria-label="Rechtliches"><a href="${w}impressum.html">Impressum</a><a href="${w}datenschutz.html">Datenschutz</a><a href="${w}widerruf.html">Bestellung &amp; Widerruf</a></nav>
 </footer>
 <script src="${w}seite.js" defer></script>
 </body>
@@ -142,7 +142,7 @@ export function seiten(inhalte, opt) {
 <section class="regal" id="cds">
   <div class="block">
     <h2>CDs</h2>
-    <p class="unter">Eine Hülle antippen, dann kommt die Platte heraus. Jede lieferbare CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}.</p>
+    <p class="unter">Eine Hülle antippen, dann kommt die Platte heraus. Jede lieferbare CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}. <a class="textlink" href="widerruf.html">So läuft die Bestellung, Widerruf</a></p>
   </div>
   <ul class="faecher" style="--n:${platten.length}">${cdHtml}</ul>
   <div class="cdanzeige" aria-live="polite"></div>
@@ -214,7 +214,8 @@ ${[...liste(kontakt.plattformen), { name: "Garden Gates", info: "Zweites Projekt
     "index.html": start,
     "chamberjazz/index.html": ensemble,
     "links/index.html": links,
-    "impressum.html": recht("Impressum", "impressum.html", `<h2>Angaben zum Anbieter</h2><p>${anschrift}</p><h2>Kontakt</h2><p>E-Mail: ${mail}</p>`),
+    "impressum.html": recht("Impressum", "impressum.html", `<h2>Angaben zum Anbieter</h2><p>${anschrift}</p><h2>Kontakt</h2><p>${kontakt.telefon ? `Telefon: ${h(kontakt.telefon)}<br>` : ""}E-Mail: ${mail}</p>`),
+    "widerruf.html": recht("CD-Bestellung und Widerruf", "widerruf.html", widerruf(kontakt, cds, mail)),
     "datenschutz.html": recht("Datenschutzerklärung", "datenschutz.html", datenschutz(`${anschrift}<br>E-Mail: ${mail}`, opt.netlify ? HOSTER.netlify : HOSTER.github)),
     "404.html": rahmen({ w: opt.adresse ? opt.adresse + "/" : "/", klasse: "recht", pfad: "404.html", opt, kontakt, sperren: true, titel: `Seite nicht gefunden – ${kontakt.name}`, beschreibung: "Seite nicht gefunden", inhalt: `<article class="schmal"><h1>Diese Seite gibt es nicht</h1><p>Vielleicht ist sie umgezogen. <a href="${opt.adresse || ""}/">Zur Startseite</a></p></article>` }),
     // Adressen der bisherigen WordPress-Seite und des Prototyps
@@ -230,6 +231,45 @@ ${[...liste(kontakt.plattformen), { name: "Garden Gates", info: "Zweites Projekt
   }
   return fertig;
 }
+
+// Belehrung und Formular folgen wörtlich Anlage 1 und 2 zu Art. 246a EGBGB (Stand 24.12.2026):
+// Kaufvertrag, Käufer trägt die Rücksendekosten, keine Widerrufsfunktion, weil der Vertrag per E-Mail zustande kommt.
+const widerruf = (k, cds, mail) => {
+  const wir = `${h(k.name)}, ${h(k.strasse)}, ${h(k.ort)}, Deutschland${k.telefon ? `, Telefon: ${h(k.telefon)}` : ""}, E-Mail: ${mail}`;
+  return `
+<h2>So läuft die Bestellung</h2>
+<p>Der Knopf „Per E-Mail bestellen“ öffnet eine vorbereitete E-Mail in Ihrem E-Mail-Programm. Mit dem Absenden fragen Sie die CD unverbindlich an. Ein Kaufvertrag kommt erst zustande, wenn ich Ihre Bestellung per E-Mail bestätige. In dieser Bestätigung stehen Zahlungsart, Lieferzeit und die Widerrufsbelehrung.</p>
+<p>Jede CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}. Das ist der Gesamtpreis. Vertragspartner ist ${wir}.</p>
+<p>Für die CDs gilt das gesetzliche Gewährleistungsrecht von zwei Jahren.</p>
+<section id="belehrung">
+<h2>Widerrufsbelehrung</h2>
+<h3>Widerrufsrecht</h3>
+<p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+<p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen haben bzw. hat.</p>
+<p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${wir}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+<p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+<h3>Folgen des Widerrufs</h3>
+<p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+<p>Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis Sie den Nachweis erbracht haben, dass Sie die Waren zurückgesandt haben, je nachdem, welches der frühere Zeitpunkt ist.</p>
+<p>Sie haben die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem Sie uns über den Widerruf dieses Vertrags unterrichten, an uns zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der Frist von vierzehn Tagen absenden.</p>
+<p>Sie tragen die unmittelbaren Kosten der Rücksendung der Waren.</p>
+<p>Sie müssen für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.</p>
+<h3>Vorzeitiges Erlöschen des Widerrufsrechts</h3>
+<p>Das Widerrufsrecht erlischt bei Verträgen zur Lieferung von Ton- oder Videoaufnahmen in einer versiegelten Packung, wenn die Versiegelung nach der Lieferung entfernt wurde.</p>
+<h2>Muster-Widerrufsformular</h2>
+<p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+<ul class="formular">
+<li>An ${wir}:</li>
+<li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)</li>
+<li>Bestellt am (*)/erhalten am (*)</li>
+<li>Name des/der Verbraucher(s)</li>
+<li>Anschrift des/der Verbraucher(s)</li>
+<li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li>
+<li>Datum</li>
+</ul>
+<p>(*) Unzutreffendes streichen.</p>
+</section>`;
+};
 
 // Abschnitt 2 und 3 richten sich nach dem Anbieter, auf dem gerade gebaut wird.
 const HOSTER = {
