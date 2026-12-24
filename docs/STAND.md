@@ -1,6 +1,6 @@
 # Stand
 
-**Zuletzt:** 24.12.2026 · **Nächster Checkpoint:** Georg meldet sich an und ändert etwas
+**Zuletzt:** 24.12.2026 · **Nächster Checkpoint:** Website fertig, dann Übergabe an Georg
 
 ## Jetzt
 Die neue Website und die Bearbeitungsseite liegen im Zweig `neue-website`. Testadresse: https://georg-dybowski.netlify.app (öffentlich, für Suchmaschinen gesperrt).
@@ -39,3 +39,4 @@ Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Fo
 | 24.12.2026 | CDs per E-Mail bestellen | kein Bezahlsystem | |
 | 24.12.2026 | Georg bearbeitet alles selbst, Anbieter noch offen | Wunsch von Nojo | Inhalte liegen als einfache Dateien vor |
 | 24.12.2026 | Testadresse bei Netlify, Speichern und Veröffentlichen getrennt | Gratis-Tarif reicht nur für höchstens 20 Veröffentlichungen im Monat | `skip_ci` in config.yml entfernen |
+| 24.12.2026 | Erst alles fertig bauen, dann Georg einladen und als Ganzes übergeben | Wunsch von Nojo | Einladung geht jederzeit, TESTADRESSE.md Schritt 7 und 9 |
