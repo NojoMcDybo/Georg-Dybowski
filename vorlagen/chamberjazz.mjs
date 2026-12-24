@@ -1,5 +1,5 @@
 // Linke Welt: das Ensemble ChamberJazz
-import { h, pfad, liste, absaetze, bild, symbol, zeile, extern, istLink, kennung, vorhanden, zahlwort, gross } from "./hilfen.mjs";
+import { h, pfad, liste, absaetze, bild, symbol, zeile, mailto, extern, istLink, kennung, vorhanden, zahlwort, gross } from "./hilfen.mjs";
 import { fuss } from "./rahmen.mjs";
 import { nachbarn, proben } from "./kuenstler.mjs";
 
@@ -12,7 +12,8 @@ export function chamberjazzwelt({ chamberjazz: cj, cds, kontakt }, { kommend }) 
   const eigenes = !!cj.eigenes_bild && vorhanden(cj.eigenes_bild), titelfoto = eigenes ? cj.eigenes_bild_foto : TITELFOTO.foto;
   const hoerbar = platten.find((c) => proben(c).length), anzahl = liste(cj.musiker).length;
   const fotografen = [...new Set([titelfoto, cj.musiker_foto, cj.gastbild_foto, ...liste(cj.bilder).map((b) => b.foto)].filter(Boolean))];
-  const cover = (c) => bild(c.cover, { klasse: "cover", sizes: "(max-width: 760px) 60vw, 20vw" });
+  const cover = (c) => bild(c.cover, { klasse: "cover", sizes: "(max-width: 1000px) 46vw, 20vw" });
+  const anfrage = mailto(kontakt.email, "Konzertanfrage ChamberJazz", "Hallo Georg,\n\nwir möchten ChamberJazz gerne einladen.\n\nAnlass:\nDatum:\nOrt und Raum:\n\nViele Grüße\n");
   return `
 <section class="held held-cj${eigenes ? " mit-foto" : ""}">
   <h1 class="name"><span>Chamber</span><span>Jazz</span></h1>
@@ -40,7 +41,7 @@ export function chamberjazzwelt({ chamberjazz: cj, cds, kontakt }, { kommend }) 
   ${cj.gast && vorhanden(cj.gastbild) ? `<figure class="gast">${bild(cj.gastbild, { alt: "Das Ensemble ChamberJazz", sizes: "100vw" })}<figcaption>${h(cj.gast)}</figcaption></figure>` : ""}
 </section>
 ${platten.length ? `<section class="cj-platten" id="cj-platten">
-  <header>${zeile("Platten")}<h2>${platten.length > 1 ? `${gross(zahlwort(platten.length))} Alben` : "Ein Album"}, ein Klang.</h2></header>
+  <header>${zeile("Platten")}<h2>${platten.length > 1 ? `${gross(zahlwort(platten.length))} CDs` : "Eine CD"}${hoerbar ? " zum Hineinhören" : ""}.</h2></header>
   <ul>${platten.map((c) => {
     return `<li>
     ${proben(c).length ? `<button type="button" class="auflegen" data-auflegen="${c.nr}" aria-label="${h(`${c.titel} anhören`)}"><span class="scheibe" aria-hidden="true"></span>${cover(c)}<span class="auflegen-zeichen">${symbol("spielen")}${symbol("pause")}</span></button>` : `<div class="auflegen">${cover(c)}</div>`}
@@ -54,6 +55,12 @@ ${liste(cj.abende).length ? `<section class="abende" id="abende">
   <ul>${[...liste(cj.abende)].sort((a, b) => (parseInt(b.jahr) || 0) - (parseInt(a.jahr) || 0)).map((a) => `<li><span class="jahr">${h(a.jahr)}</span><h3>${h(a.titel)}</h3><p class="wo">${h(a.ort)}</p><p>${h(a.text)}</p></li>`).join("\n")}</ul>
 </section>` : ""}
 ${liste(cj.presse).length ? `<section class="presse" aria-label="Pressestimmen">${liste(cj.presse).map((p) => `<blockquote><p>„${h(p.zitat)}“</p><cite>${h(p.quelle)}</cite></blockquote>`).join("\n")}</section>` : ""}
+${cj.einladung_titel ? `<section class="einladen" id="einladen">
+  <header>${zeile("Für Veranstalter")}<h2>${h(cj.einladung_titel)}</h2></header>
+  <div>${absaetze(cj.einladung_text)}
+    <p class="knoepfe"><a class="knopf" href="${anfrage}">${symbol("brief")}Konzert anfragen</a>${istLink(cj.einladung_video) ? extern(cj.einladung_video, "knopf leise", `${symbol("spielen")}Video ansehen`) : ""}${kontakt.kurztext ? `<a class="knopf leise" href="${pfad("")}#veranstalter">Kurztext und Pressefotos</a>` : ""}</p>
+  </div>
+</section>` : ""}
 ${liste(cj.bilder).length ? `<section class="bilder" id="bilder">
   <header>${zeile("Bilder")}<h2>${h(cj.bilder_titel)}</h2></header>
   <div class="streifen" tabindex="0" role="group" aria-label="Bilder vom Ensemble, seitlich verschiebbar"><ul>${liste(cj.bilder).map((b, i) => `<li><button type="button" class="bildknopf" data-bild="${i}" data-gross="${h(pfad(b.bild))}" data-text="${h([b.beschreibung, b.foto && `Foto: ${b.foto}`].filter(Boolean).join(". "))}">${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 80vw, 50vw" })}</button></li>`).join("")}</ul></div>

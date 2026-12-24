@@ -79,7 +79,7 @@
 .platten-fuss{margin-top:clamp(32px,4vw,56px);color:var(--leise)}
 .platten-fuss a{color:var(--schrift);text-underline-offset:.25em;text-decoration-color:var(--saite)}
 @media (max-width:1000px){.cj-platten ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:52px}}
-@media (max-width:560px){.cj-platten ul{grid-template-columns:minmax(0,1fr)}.auflegen{max-width:340px}}
+@media (max-width:560px){.cj-platten ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:38px 18px}.cj-platten h3{margin-top:14px}.auflegen{max-width:340px}.auflegen-zeichen{right:8px;bottom:8px;width:44px;height:44px}}
 
 .abende li{display:grid;grid-template-columns:minmax(4.2em,1.1fr) minmax(0,3.4fr) minmax(0,2.6fr) minmax(0,4fr);gap:8px clamp(18px,3vw,56px);align-items:baseline;padding:26px 0;border-top:1.5px solid var(--linie)}
 .abende li:last-child{border-bottom:1.5px solid var(--linie)}
@@ -92,6 +92,14 @@
 .presse cite{display:block;margin-top:.9rem;font:500 1rem/1.4 var(--text);color:var(--akzent)}
 .presse blockquote:nth-child(even){justify-self:end;text-align:right}
 
+/* Einladung an Veranstalter: die einzige helle Fläche der Seite, damit man sie beim Überfliegen findet */
+.welt>.einladen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:end;background:linear-gradient(100deg,#D8994A,#EBB872);--schrift:#241A12;--fliess:#33230F;--akzent:#4E3208;--leise:#4A3516;--linie:rgba(36,26,18,.42);--knopf:#241A12;--knopf-schrift:#F6E7D0;color:var(--fliess)}
+.welt>.einladen>header{margin:0}
+.einladen h2{font-size:clamp(3rem,1.3rem + 6.4vw,7.4rem);letter-spacing:-.03em}
+.einladen div>p:first-child{font-size:clamp(1.1rem,1rem + .5vw,1.4rem);line-height:1.5;max-width:34em}
+.einladen .knoepfe{margin-top:1.5em}
+@media (max-width:900px){.welt>.einladen{grid-template-columns:minmax(0,1fr);align-items:start}}
+
 .bilder{padding-inline:0!important;overflow:hidden}
 .bilder>header{padding:0 var(--rand)}
 .streifen{overflow-x:auto;overscroll-behavior-x:contain;cursor:grab;touch-action:pan-x pan-y;padding-bottom:18px}
@@ -101,6 +109,7 @@
 .bildknopf img{height:clamp(250px,52vh,540px);width:auto;max-width:none;transition:transform .8s var(--aus),filter .4s}
 .zieht .bildknopf{cursor:grabbing}
 @media (hover:hover){.bildknopf:hover img{transform:scale(1.03)}}
+@media (max-width:560px){.bildknopf img{height:56vw}} /* ein Querformat passt ganz hinein, und das nächste Bild schaut heraus */
 .lichtbild{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:transparent;color:#F6ECDD;overflow:hidden}
 .lichtbild::backdrop{background:rgba(12,8,5,.93)}
 .lichtbild img{position:absolute;inset:0;margin:auto;max-width:92vw;max-height:80dvh;width:auto;height:auto;border-radius:4px}

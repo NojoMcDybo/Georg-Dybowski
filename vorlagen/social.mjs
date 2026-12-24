@@ -21,11 +21,13 @@ const videoreihen = (alle, zeigen) => {
 const TITELFOTO = { bild: "/bilder/start/takamine.webp", foto: "Maic Schulte" }; // die Lage seiner Saiten steht in quelle/js/40-helden.js
 
 export function socialwelt({ musik: m, kontakt }, { neu }) {
-  const da = neu.filter((v) => v.datum <= heute()), gross = da.slice(0, 5), reihen = ["Solo", "Mit anderen", "ChamberJazz", "Garden Gates"].filter((r) => da.some((v) => reihe(v) === r));
-  const garten = da.filter((v) => reihe(v) === "Garden Gates");
+  const da = neu.filter((v) => v.datum <= heute()), reihen = ["Solo", "Mit anderen", "ChamberJazz", "Garden Gates"].filter((r) => da.some((v) => reihe(v) === r));
+  const garten = da.filter((v) => reihe(v) === "Garden Gates"), eigene = da.filter((v) => reihe(v) !== "Garden Gates");
+  // Garden Gates hat einen eigenen Abschnitt. Im Titelbild und ganz groß in der Wand stehen deshalb Georgs andere Stücke.
+  const gross = (eigene.length > 4 ? eigene : da).slice(0, 5), wand = [...new Set([...eigene.slice(0, 1), ...da])];
   const kanaele = liste(m.kanaele).filter((k) => liste(k.videos).length);
   const eigenes = !!m.eigenes_bild && vorhanden(m.eigenes_bild), titelfoto = eigenes ? { bild: m.eigenes_bild, foto: m.eigenes_bild_foto } : TITELFOTO;
-  const profile = liste(kontakt.plattformen).filter((p) => istLink(p.link)), apple = profile.find((p) => p.name === "Apple Music")?.link;
+  const profile = liste(kontakt.plattformen).filter((p) => istLink(p.link)), link = (name) => profile.find((p) => p.name === name)?.link, apple = link("Apple Music"), spotify = link("Spotify");
   return `
 <section class="held held-s${eigenes ? " mit-foto" : ""}">
   <div class="figur">${bild(titelfoto.bild, { alt: eigenes ? "" : "Georgs Hand an den Saiten einer Westerngitarre", sizes: "(max-width: 760px) 200vw, 100vw", sofort: true })}</div>
@@ -39,10 +41,10 @@ export function socialwelt({ musik: m, kontakt }, { neu }) {
   ${titelfoto.foto ? `<p class="fotonachweis">Foto: ${h(titelfoto.foto)}</p>` : ""}
 </section>
 ${da.length ? `<section class="neu" id="neu">
-  <header>${zeile(`${da.length} Veröffentlichungen`)}<h2>${h(m.neu_titel)}</h2>
+  <header>${zeile(`${da.length} Veröffentlichungen`)}<div><h2>${h(m.neu_titel)}</h2><p class="unter">Jedes Cover führt zu Apple Music${spotify ? `, hier geht es zu ${extern(spotify, "", "Spotify")}` : ""}.</p></div>
     <div class="chips" role="group" aria-label="Veröffentlichungen auswählen"><button type="button" class="chip" aria-pressed="true" data-reihe="">Alle</button>${reihen.map((r) => `<button type="button" class="chip" aria-pressed="false" data-reihe="${r}">${r}</button>`).join("")}</div>
   </header>
-  <ul class="wand">${da.map((v, i) => `<li data-reihe="${reihe(v)}"${i >= 26 ? ' class="spaeter"' : i >= 22 ? ' class="breit"' : ""}>${extern(v.link, "stueck", `${bild(v.bild, { alt: "", sizes: "(max-width: 760px) 30vw, 180px" })}<span class="stueck-text"><b>${h(v.titel)}</b><span>${h(v.von)}</span><span>${h(v.typ)} · ${wann(v.datum)}</span></span>`)}</li>`).join("\n")}</ul>
+  <ul class="wand">${wand.map((v, i) => `<li data-reihe="${reihe(v)}"${i >= 26 ? ' class="spaeter"' : i >= 22 ? ' class="breit"' : ""}>${extern(v.link, "stueck", `${bild(v.bild, { alt: "", sizes: "(max-width: 760px) 46vw, 180px" })}<span class="stueck-text"><b>${h(v.titel)}</b><span>${h(v.von)}</span><span>${h(v.typ)} · ${wann(v.datum)}</span></span>`)}</li>`).join("\n")}</ul>
   <p class="neu-fuss">${da.length > 22 ? `<button type="button" class="knopf leise" data-mehr>Alle ${da.length} zeigen</button>` : ""}${apple ? `<a class="apple" href="${h(apple)}" target="_blank" rel="noopener noreferrer"><img src="${pfad("bilder/apple-music.svg")}" alt="Auf Apple Music anhören" width="140" height="40" loading="lazy"></a>` : ""}</p>
 </section>` : ""}
 ${kanaele.length ? `<section class="videos" id="videos">

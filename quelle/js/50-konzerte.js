@@ -2,6 +2,7 @@
 const tageBis = (iso) => Math.round((Date.parse(iso) - Date.parse(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()))) / 864e5);
 beleben.push((welt) => {
   for (const t of $$(".termin[data-tag]", welt)) if (tageBis(t.dataset.tag) < 0) t.hidden = true;
+  for (const n of $$(".note.kommt", welt)) if (tageBis(n.dataset.tag) < 0) n.classList.remove("kommt");
   const teil = $(".konzerte", welt), leer = teil && $(".leer", teil);
   if (leer && $(".termin", teil) && !$(".termin:not([hidden])", teil)) leer.hidden = false;
   for (const c of $$(".countdown", welt)) { const n = tageBis(c.dataset.tag); c.textContent = n === 0 ? "Heute!" : n === 1 ? "Morgen" : `Noch ${n} Tage`; }
@@ -34,7 +35,9 @@ beleben.push((welt) => {
   const zeige = (n) => { $("b", info).textContent = n.dataset.was; $("span", info).textContent = `${n.dataset.wann} · ${n.dataset.wo}`; };
   const schlage = (n, kraft = 0.6) => { zeige(n); n.classList.add("klingt"); setTimeout(() => n.classList.remove("klingt"), 300); Ton.zupfe(OFFEN[n.dataset.saite] + +n.dataset.bund, kraft); };
   ziehbar(blatt);
-  noten.forEach((n, i) => (n.tabIndex = i ? -1 : 0));
+  noten.forEach((n, i) => (n.tabIndex = i < noten.length - 1 ? -1 : 0));
+  let beimNeuesten = false; // Zu sehen sind zuerst die jüngsten Konzerte
+  beiGroesse(blatt, () => { if (beimNeuesten || !blatt.clientWidth) return; beimNeuesten = true; blatt.scrollLeft = blatt.scrollWidth; });
   teil.addEventListener("pointerover", (e) => { const n = e.target.closest(".note"); if (n && !laeuft) zeige(n); });
   teil.addEventListener("focusin", (e) => { const n = e.target.closest(".note"); if (n && !laeuft) zeige(n); });
   teil.addEventListener("click", (e) => { const n = e.target.closest(".note"); if (!n) return; if (!Ton.an) Ton.schalte(true); schlage(n, 0.75); });
@@ -56,7 +59,9 @@ beleben.push((welt) => {
     const lauf = (laeuft = Date.now());
     stand(true);
     let i = 0;
-    (function naechste() {
+    const zurueck = blatt.scrollLeft > 4 && !ruhig(); // Das Stück beginnt vorn
+    blatt.scrollTo({ left: 0, behavior: zurueck ? "smooth" : "instant" });
+    const naechste = () => {
       if (laeuft !== lauf || welt.hidden) return halt();
       const n = noten[i++];
       if (!n) return setTimeout(halt, 900);
@@ -64,7 +69,8 @@ beleben.push((welt) => {
       if (r.left > b.right - b.width * 0.3 || r.left < b.left) blatt.scrollBy({ left: r.left - b.left - b.width * 0.35, behavior: ruhig() ? "instant" : "smooth" });
       schlage(n, erste ? 0.85 : 0.5);
       setTimeout(naechste, i === noten.length ? 700 : 235);
-    })();
+    };
+    setTimeout(naechste, zurueck ? 900 : 60);
   });
 });
 

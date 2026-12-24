@@ -38,7 +38,7 @@ ${opt.adresse ? `<meta property="og:url" content="${h(opt.adresse)}/${adresse}">
 <meta name="theme-color" content="${farbe}">
 <link rel="icon" href="${pfad("bilder/symbol.svg")}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${pfad("bilder/symbol-180.png")}">
-<link rel="preload" href="${pfad("schriften/fraunces-kursiv.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pfad("schriften/titel.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${pfad("schriften/text.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${pfad(opt.css)}">
 <script src="${pfad(opt.js)}" defer></script>

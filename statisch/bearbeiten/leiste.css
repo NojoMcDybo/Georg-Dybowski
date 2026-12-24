@@ -1,0 +1,6 @@
+#leiste{position:fixed;left:20px;bottom:20px;z-index:10;display:flex;align-items:center;gap:6px;font:500 15px/1.2 system-ui,sans-serif}
+#leiste[hidden]{display:none}
+#leiste a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;color:#5C3B0E;background:#F6EEDF;text-decoration:underline;text-underline-offset:3px}
+#leiste a:first-child{padding:0 22px;background:#8A5512;color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#leiste a:focus-visible{outline:3px solid #E2A85C;outline-offset:3px}
+@media (max-width:767px){#leiste{left:16px;right:16px;bottom:84px;justify-content:space-between}#leiste a:first-child{order:3}}

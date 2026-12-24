@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Diese Seite darf nur mit der eigenen Website, GitHub (Speichern) und Netlify (Veröffentlichen) sprechen -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data: https://*.githubusercontent.com; media-src 'self' blob:; frame-src blob:; worker-src 'self' blob:; manifest-src 'self' blob:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://api.netlify.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Website bearbeiten – Georg Dybowski</title>
 <link rel="icon" href="../bilder/symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="leiste.css">
 </head>
 <body>
 <noscript>Zum Bearbeiten muss JavaScript eingeschaltet sein.</noscript>
-<!-- Sveltia CMS 5.21.0 (MIT). Das Programm liegt fest in dieser Fassung auf der Website; Schrift, Symbole und deutsche Texte lädt es von jsdelivr und unpkg. -->
-<a id="hilfe" href="../bearbeiten/hilfe/" target="_blank">Hilfe</a>
-<style>#hilfe{position:fixed;left:20px;bottom:20px;z-index:10;padding:12px 22px;border-radius:99px;background:#8A5512;color:#fff;font:600 17px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}#hilfe[hidden]{display:none}#hilfe:focus-visible{outline:3px solid #E2A85C;outline-offset:3px}@media (max-width:767px){#hilfe{left:auto;right:16px;bottom:84px}}</style>
-<!-- Der Hilfe-Knopf steht auf der Übersicht und der Anmeldeseite, in den Formularen wäre er im Weg -->
-<script>setInterval(() => { document.getElementById("hilfe").hidden = location.hash.includes("/entries/"); }, 400);</script>
-<script src="cms/sveltia-cms.js"></script>
+<!-- Steht auf der Übersicht und der Anmeldeseite, in den Formularen wäre es im Weg (leiste.js) -->
+<nav id="leiste" aria-label="Hilfe und Rechtliches"><a href="../bearbeiten/hilfe/" target="_blank">Hilfe</a><a href="../impressum.html" target="_blank">Impressum</a><a href="../datenschutz.html" target="_blank">Datenschutz</a></nav>
+<script src="leiste.js"></script>
+<!-- Sveltia CMS 5.21.0 (MIT), mit allen Teilen auf dieser Website. Neu bauen: quelle/bearbeitung/vite.config.js -->
+<script type="module" src="cms/sveltia-cms.js"></script>
 </body>
 </html>

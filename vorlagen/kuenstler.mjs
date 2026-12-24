@@ -27,18 +27,18 @@ const tabulatur = (d, gross) => {
 // Griffe von der tiefen E- zur hohen e-Saite, x wird nicht gespielt. Der letzte (D7) löst sich in Gmaj7 auf.
 const GRIFFE = ["3x0002", "020002", "x32000", "xx0230", "x20202", "022030", "x05500", "xx0213", "3x0202", "x32002", "x02010", "x31213", "x24032", "xx0212"];
 const MUSTER = { 1: [0], 2: [0, 3], 3: [0, 2, 3], 4: [0, 2, 3, 4], 5: [0, 2, 3, 4, 3], 6: [0, 2, 3, 4, 3, 2] };
-function archiv(frueher) {
-  const jahre = new Map();
-  for (const k of frueher) jahre.set(+k.jahr, [...(jahre.get(+k.jahr) || []), k]);
-  const folge = [...jahre].sort((a, b) => a[0] - b[0]);
-  const takte = folge.map(([jahr, konzerte], nr) => {
+// Die Noten der kommenden Konzerte stehen schon mit im letzten Takt, damit das Stück nicht in der Vergangenheit endet.
+function archiv(frueher, kommend) {
+  const jahre = (liste) => { const j = new Map(); for (const k of liste) j.set(+k.jahr, [...(j.get(+k.jahr) || []), k]); return [...j].sort((a, b) => a[0] - b[0]); };
+  const folge = jahre(frueher), bald = kommend.map((t) => ({ jahr: t.d.jahr, monat: +t.d.iso.slice(5, 7), titel: t.titel, ort: t.ort, tag: t.d.iso }));
+  const takte = jahre([...frueher, ...bald]).map(([jahr, konzerte], nr) => {
     const g = [...GRIFFE[nr % GRIFFE.length]].map((b, i) => ({ saite: 5 - i, bund: b })).filter((x) => x.bund !== "x");
     const stimmen = g.length > 4 ? [g[0], ...g.slice(-4)] : g; // Bass und die vier hohen Saiten
     const zeitlich = [...konzerte].sort((a, b) => (a.monat || 0) - (b.monat || 0));
     const noten = zeitlich.map((k, i) => {
       const m = MUSTER[Math.min(6, zeitlich.length)], t = stimmen[Math.min(stimmen.length - 1, m[i % m.length])];
       const wann = `${k.monat ? MONATE[k.monat - 1] + " " : ""}${jahr}`;
-      return `<li><button type="button" class="note" style="--s:${t.saite}" data-saite="${t.saite}" data-bund="${t.bund}" data-wann="${h(wann)}" data-was="${h(k.titel)}" data-wo="${h(k.ort)}" aria-label="${h(`${wann}: ${k.titel}, ${k.ort}`)}">${t.bund}</button></li>`;
+      return `<li><button type="button" class="note${k.tag ? " kommt" : ""}"${k.tag ? ` data-tag="${k.tag}"` : ""} style="--s:${t.saite}" data-saite="${t.saite}" data-bund="${t.bund}" data-wann="${h(wann)}" data-was="${h(k.titel)}" data-wo="${h(k.ort)}" aria-label="${h(`${wann}: ${k.titel}, ${k.ort}`)}">${t.bund}</button></li>`;
     }).join("");
     return `<li class="takt"><span class="jahr">${jahr}</span><ol>${noten}</ol></li>`;
   }).join("\n");
@@ -49,7 +49,7 @@ function archiv(frueher) {
       <button class="knopf leise" type="button" data-archiv="spielen">${symbol("spielen")}${symbol("pause")}<span>Abspielen</span></button>
     </div>
     <div class="notenblatt" tabindex="0" role="group" aria-label="Frühere Konzerte als Tabulatur, seitlich verschiebbar"><div class="bogen"><div class="linien" aria-hidden="true">${"<i></i>".repeat(6)}</div><ol>${takte}</ol></div></div>
-    <p class="archiv-info" aria-hidden="true"><b></b><span>Jede Zahl ist ein Abend. Tipp eine an.</span></p>
+    <p class="archiv-info" aria-hidden="true"><b></b><span>Jede Zahl ist ein Abend${bald.length === 1 ? ", die im Kreis kommt noch" : bald.length ? ", die in den Kreisen kommen noch" : ""}. Tipp eine an.</span></p>
     <details class="aufklappen"><summary>Alle Konzerte als Liste</summary><div class="jahrgaenge">${alsListe}</div></details>
   </div>`;
 }
@@ -122,7 +122,6 @@ export function kuenstlerwelt({ kuenstler: k, cds, kontakt }, { kommend, frueher
   ${naechstes ? `<article class="naechstes termin" data-tag="${naechstes.d.iso}">
     <div class="neben">${zeile("Nächstes Konzert")}<p class="countdown" data-tag="${naechstes.d.iso}"></p></div>
     <h2><time datetime="${h(naechstes.beginn)}">${naechstes.d.wochentag}, <span>${naechstes.d.tag}. ${naechstes.d.monatName}</span></time></h2>
-    ${tabulatur(naechstes.d, true)}
     <div class="konzert-text">
       <p class="wann">${naechstes.d.jahr}${naechstes.d.zeit ? `, ${naechstes.d.zeit}` : ""}${naechstes.eintritt ? ` <span class="schild">${h(naechstes.eintritt)}</span>` : ""}</p>
       <h3>${h(naechstes.titel)}</h3>
@@ -130,6 +129,7 @@ export function kuenstlerwelt({ kuenstler: k, cds, kontakt }, { kommend, frueher
       ${naechstes.text ? absaetze(naechstes.text) : ""}
       ${terminLinks(naechstes)}
     </div>
+    ${tabulatur(naechstes.d, true)}
   </article>` : `<header class="ohne-termin">${zeile("Konzerte")}<h2>Neue Termine folgen in Kürze.</h2></header>`}
   <p class="leer" hidden>Neue Termine folgen in Kürze.</p>
   ${weitere.length ? `<ul class="weitere">${weitere.map((t) => `<li class="termin" data-tag="${t.d.iso}">
@@ -137,7 +137,7 @@ export function kuenstlerwelt({ kuenstler: k, cds, kontakt }, { kommend, frueher
     <div><h3>${h(t.titel)}</h3><p class="wo">${[h(t.ort), h(t.adresse), h(t.eintritt)].filter(Boolean).join(" · ")}</p>${t.text ? absaetze(t.text) : ""}${terminLinks(t)}</div>
     ${tabulatur(t.d, false)}
   </li>`).join("\n")}</ul>` : ""}
-  ${frueher.length ? archiv(frueher) : ""}
+  ${frueher.length ? archiv(frueher, kommend) : ""}
 </section>
 ${plattenteil(cds)}
 <section class="ueber" id="ueber">

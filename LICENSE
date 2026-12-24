@@ -1,0 +1,18 @@
+Website von Georg Dybowski
+Alle Rechte vorbehalten. / All rights reserved.
+
+Dieses Verzeichnis ist öffentlich, damit die Website daraus gebaut werden kann.
+Texte, Fotos, Cover, Hörproben, Gestaltung und Programm dürfen ohne Erlaubnis
+nicht kopiert, verändert oder weiterverwendet werden. Die Rechte an den Fotos
+liegen bei den Fotografinnen und Fotografen, die am Bild stehen.
+
+Fremde Bestandteile behalten ihre eigenen Lizenzen:
+
+- Schriften Fraunces und Instrument Sans: SIL Open Font License 1.1,
+  Text in statisch/schriften/
+- Bearbeitungsseite Sveltia CMS: MIT, Text in statisch/bearbeiten/cms/LICENSE.txt
+- Mitteilung zur gesetzlichen Gewährleistung in statisch/recht/: Europäische Union
+- Zeichen und Abzeichen von Apple, Spotify, YouTube und anderen: Marken der
+  jeweiligen Anbieter
+
+Herkunft jedes Bestandteils: docs/HERKUNFT.md

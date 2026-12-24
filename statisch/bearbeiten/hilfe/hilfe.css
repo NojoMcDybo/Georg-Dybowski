@@ -57,4 +57,4 @@
   .ring{border-width:2px;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
   .ring b{right:calc(100% + 4px);width:24px;height:24px;font-size:.85rem}
 }
-@media print{.insel,.fuss,.sprung,.knoepfe,#bestellung,#bestellung~*{display:none!important}.schlicht>main{padding:0!important}.hilfeseite{gap:32px}}
+@media print{.insel,.fuss,.sprung,.knoepfe,#bestellung,#bestellung~*,.faelle a{display:none!important}.schritte>li,.faelle details,.bereiche li{break-inside:avoid}h2{break-after:avoid}.schlicht>main{padding:0!important}.hilfeseite{gap:32px}}

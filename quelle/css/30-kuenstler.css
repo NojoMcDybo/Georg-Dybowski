@@ -117,10 +117,13 @@
 .note{position:absolute;left:50%;top:calc(var(--s)*var(--z));width:28px;height:var(--z);margin-left:-14px;display:grid;place-items:center;font:italic 500 1.2rem/1 var(--titel);color:var(--schrift);transition:transform .45s var(--feder)}
 .note::before{content:"";position:absolute;inset:3px 5px;background:var(--grund);z-index:-1;border-radius:4px;transition:background-color .2s}
 .note::after{content:"";position:absolute;inset:-9px -2px}
-@media (hover:none),(max-width:900px){.takt li{flex-basis:44px}.note{width:44px;height:44px;margin:calc((var(--z) - 44px)/2) 0 0 -22px}.note::before{inset:12px 13px}.note::after{content:none}}
+@media (hover:none),(max-width:900px){.takt li{flex-basis:44px}.note{width:44px;height:44px;margin:calc((var(--z) - 44px)/2) 0 0 -22px}.note::before{inset:12px 13px}.note.kommt::before{inset:9px}.note::after{content:none}}
 .takt ol{isolation:isolate}
 @media (hover:hover){.note:hover{transform:scale(1.5)}}
-.note.klingt{transform:scale(1.6);color:var(--akzent)}
+.note.kommt{color:var(--grund)}
+.note.kommt::before{inset:0 1px;border-radius:50%;background:var(--akzent)}
+.note.klingt{transform:scale(1.6)}
+.note.klingt:not(.kommt){color:var(--akzent)}
 .archiv-info{display:flex;flex-wrap:wrap;gap:.1em .7em;align-items:baseline;min-height:3.3em;margin-top:18px;color:var(--leise)}
 .archiv-info b:empty{display:none}
 .archiv-info b{font:italic 400 1.45rem/1.2 var(--titel);color:var(--schrift)}

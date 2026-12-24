@@ -1,5 +1,5 @@
 /* Grund: Schriften, Farben der drei Welten, Text, Knöpfe. Das Profil dazu steht in docs/DESIGN.md. */
-@font-face{font-family:Fraunces;src:url(/schriften/fraunces-kursiv.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/schriften/titel.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}
 @font-face{font-family:Instrument;src:url(/schriften/text.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
@@ -39,6 +39,8 @@ button,a,summary,[tabindex]{-webkit-tap-highlight-color:transparent}
 
 body{overflow-wrap:break-word}
 @supports (hyphenate-limit-chars:18 8 8){h1,h2,h3,h4,.einstieg{hyphens:auto;hyphenate-limit-chars:18 8 8}} /* nur sehr lange Wörter trennen */
+/* titel.woff2 enthält die schlichten Formen von b, d, h, k, l, v und w. Die geschwungenen (ss01) stehen nur in den beiden großen Namen, sonst liest sich „Köln“ wie „Köfn“. */
+.held-k .name,.held-cj .name{font-feature-settings:"ss01"}
 h1,h2,h3,h4,.einstieg,.name{font-family:var(--titel);font-style:italic;font-weight:400;font-optical-sizing:auto;color:var(--schrift);text-wrap:balance}
 h2{font-size:clamp(2.5rem,1.35rem + 4.5vw,5.4rem);line-height:.98;letter-spacing:-.024em}
 h3{font-size:clamp(1.45rem,1.25rem + .7vw,1.9rem);line-height:1.14;letter-spacing:-.012em}

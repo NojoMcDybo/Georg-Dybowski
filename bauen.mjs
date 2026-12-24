@@ -82,6 +82,9 @@ async function bauen() {
   // Auf Netlify arbeitet die Bearbeitungsseite mit dem Zweig, der dort gebaut wird
   if (process.env.NETLIFY && process.env.BRANCH)
     erzeugt["bearbeiten/config.yml"] = fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten/config.yml"), "utf8").replace(/^  branch: .*$/m, () => `  branch: ${JSON.stringify(process.env.BRANCH)}`);
+  // Netlifys Schild im Gratis-Tarif braucht ein eingebettetes Skript (vorlagen/rahmen.mjs)
+  if (process.env.NETLIFY)
+    erzeugt["bearbeiten/index.html"] = fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten/index.html"), "utf8").replace("script-src 'self'", "script-src 'self' 'unsafe-inline'");
   if (PROBE) uebungsfassung(erzeugt, ordner);
   ablegen(erzeugt, ordner, (d) => stumm && d.startsWith("ton/"));
   for (const f of fehlend) console.warn(`Achtung, Datei fehlt und wird ausgelassen: ${f}`);
@@ -97,18 +100,18 @@ function uebungsfassung(erzeugt, ordner) {
   erzeugt["ausprobieren/config.yml"] = lies("config.yml").replace(/^backend:\n(?: .*\n)+/m, "backend:\n  name: test-repo\n");
   // Haben sich die Inhalte geändert, fängt die Übung von vorn an, sonst zeigte sie den Stand vom ersten Besuch
   const stand = kurzhash(dateien(path.join(WURZEL, "inhalte")).map((d) => fs.readFileSync(path.join(WURZEL, "inhalte", d), "utf8")).join("") + lies("config.yml"));
-  const laden = `<script type="module">
-if (localStorage.uebungsstand !== "${stand}") {
+  erzeugt["ausprobieren/laden.js"] = `if (localStorage.uebungsstand !== "${stand}") {
   await (await navigator.storage.getDirectory()).removeEntry("sveltia-cms-test", { recursive: true }).catch(() => {});
   await new Promise((fertig) => { const l = indexedDB.deleteDatabase("test-repo:sveltia-cms-test"); l.onsuccess = l.onerror = l.onblocked = fertig; });
   localStorage.uebungsstand = "${stand}";
 }
-document.head.append(Object.assign(document.createElement("script"), { src: "../bearbeiten/cms/sveltia-cms.js" }));
-</script>`;
-  erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace('<script src="cms/sveltia-cms.js"></script>', laden);
+await import("../bearbeiten/cms/sveltia-cms.js");
+`;
+  for (const n of ["leiste.js", "leiste.css"]) erzeugt[`ausprobieren/${n}`] = lies(n);
+  erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace("cms/sveltia-cms.js", "laden.js");
 }
 
-const TYPEN = { ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".yml": "text/yaml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".ics": "text/calendar; charset=utf-8" };
+const TYPEN = { ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".yml": "text/yaml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".ics": "text/calendar; charset=utf-8", ".wasm": "application/wasm" };
 
 function vorschau(port = 4180) {
   http.createServer((anfrage, antwort) => {

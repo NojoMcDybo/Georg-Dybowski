@@ -17,6 +17,8 @@ const wd = async (methode, pfad, inhalt) => {
   return j.value;
 };
 
+// Bilder ohne Fernsteuerung: der echte Bildschirm mit den Leisten von Safari
+const ohneSteuerung = (name) => { try { ART === "iphone" ? execFileSync("xcrun", ["simctl", "io", geraet.udid, "screenshot", "--type=jpeg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }) : execFileSync("screencapture", ["-x", "-t", "jpg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }); } catch (f) { sag("Bildschirmfoto:", f.message.slice(0, 120)); } };
 let geraet;
 if (ART === "iphone") {
   const alle = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8" })).devices;
@@ -24,13 +26,24 @@ if (ART === "iphone") {
   geraet = handys[0];
   sag("Gerät:", geraet?.name, "iOS", String(geraet?.system));
   execFileSync("xcrun", ["simctl", "bootstatus", geraet.udid, "-b"], { stdio: "ignore", timeout: 240000 });
+  execFileSync("xcrun", ["simctl", "openurl", geraet.udid, BASIS + "/links/"], { stdio: "ignore", timeout: 120000 });
+  await warte(20000);
+  ohneSteuerung("erster-start");
 }
 await warte(1500);
 
 const wunsch = ART === "mac" ? { browserName: "Safari" } : { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": geraet.udid };
 let sitzung;
-for (let i = 0; i < 3 && !sitzung; i++) sitzung = await wd("POST", "/session", { capabilities: { alwaysMatch: wunsch } }).catch((f) => { sag("Sitzung:", f.message); return warte(4000); });
-if (!sitzung) { fahrer.kill(); process.exit(1); }
+for (let i = 0; i < 4 && !sitzung; i++) sitzung = await wd("POST", "/session", { capabilities: { alwaysMatch: wunsch } }).catch((f) => { sag("Sitzung:", f.message); return warte(4000); });
+if (!sitzung) {
+  // Ohne Fernsteuerung bleiben die Bilder: jede Seite an ihren Sprungmarken
+  if (ART === "iphone") for (const [p, n] of [["/", "start"], ["/#konzerte", "konzerte"], ["/#platten", "platten"], ["/#ueber", "ueber"], ["/#kontakt", "kontakt"], ["/#veranstalter", "veranstalter"], ["/chamberjazz/", "chamberjazz"], ["/chamberjazz/#klang", "klang"], ["/chamberjazz/#cj-platten", "cj-platten"], ["/chamberjazz/#einladen", "einladen"], ["/chamberjazz/#bilder", "bilder"], ["/social/", "social"], ["/social/#neu", "neu"], ["/social/#videos", "videos"], ["/social/#garden-gates", "garden-gates"], ["/social/#folgen", "folgen"], ["/bestellen/", "bestellen"]]) {
+    execFileSync("xcrun", ["simctl", "openurl", geraet.udid, BASIS + p], { stdio: "ignore", timeout: 60000 });
+    await warte(5000); ohneSteuerung(n);
+  }
+  fs.writeFileSync(`${ORDNER}/protokoll.txt`, protokoll.join("\n") + "\n");
+  fahrer.kill(); process.exit(1);
+}
 const s = `/session/${sitzung.sessionId}`;
 sag("Safari", sitzung.capabilities.browserVersion || "", sitzung.capabilities.platformName || "");
 
@@ -41,7 +54,6 @@ const bild = async (name) => {
   execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "70", ...(ART === "iphone" ? ["-Z", "1300"] : ["-Z", "1366"]), png, "--out", `${ORDNER}/${name}.jpg`], { stdio: "ignore" });
   fs.rmSync(png);
 };
-const ganz = (name) => ART === "iphone" && execFileSync("xcrun", ["simctl", "io", geraet.udid, "screenshot", "--type=jpeg", `${ORDNER}/${name}.jpg`], { stdio: "ignore" }); // mit Leisten von Safari
 const auf = async (p) => { await wd("POST", `${s}/url`, { url: BASIS + p }); await js(`document.fonts.ready.then(() => 1)`); await warte(2600); };
 const finger = ART === "mac" ? { type: "pointer", id: "maus", parameters: { pointerType: "mouse" } } : { type: "pointer", id: "finger", parameters: { pointerType: "touch" } };
 const tippe = async (wahl, nr = 0) => {
@@ -60,13 +72,15 @@ const lage = () => js(`(() => { const d = document.documentElement; return { pfa
 const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } catch (f) { sag(name, "GING NICHT:", f.message.slice(0, 300)); } };
 try {
   if (ART === "mac") await wd("POST", `${s}/window/rect`, { x: 0, y: 0, width: 1366, height: 860 });
-  await schritt("Start", async () => { await auf("/"); await bild("start"); ganz("start-ganz"); return lage(); });
+  // Kontrollseite ohne unsere Gestaltung: Bleibt auch sie leer, liegt es am Mac und nicht an der Website
+  await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); return js("document.body.innerText"); });
+  await schritt("Start", async () => { await auf("/"); await bild("start"); ohneSteuerung("start"); return lage(); });
   await schritt("Saiten klingen", async () => { await tippe(".saitenton"); await warte(600); return js(`document.querySelector(".saitenton").getAttribute("aria-pressed")`); });
   await schritt("Platte auflegen", async () => { await tippe(".held .knopf"); await warte(2200); await bild("platte"); return lage(); });
   await schritt("Hörprobe", async () => { await tippe(".auslage .probe"); await warte(3800); await bild("hoerprobe"); return js(`(() => { const p = document.querySelector(".auslage .probe"); return p.className + " " + p.querySelector(".probe-zeit").textContent; })()`); });
-  await schritt("Andere Welt", async () => { await tippe('.pille a[data-welt="2"]'); await warte(2200); await bild("social"); ganz("social-ganz"); return { ...(await lage()), spieler: await js(`!document.querySelector(".spieler").hidden`) }; });
+  await schritt("Andere Welt", async () => { await tippe('.pille a[data-welt="2"]'); await warte(2200); await bild("social"); ohneSteuerung("social"); return { ...(await lage()), spieler: await js(`!document.querySelector(".spieler").hidden`) }; });
   await schritt("Zurück", async () => { await js("(history.back(), 1)"); await warte(2200); return lage(); });
-  await schritt("Pfeiltaste", async () => { await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ganz("chamberjazz-ganz"); return lage(); });
+  await schritt("Pfeiltaste", async () => { await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return lage(); });
   await schritt("Wischen", async () => { if (ART === "mac") return "nur iPhone"; await auf("/"); const h = await js("innerHeight"); await wische(330, 40, Math.round(h * 0.75)); await warte(1800); return lage(); });
   await schritt("Galerie", async () => { await auf("/chamberjazz/"); await tippe(".bildknopf"); await warte(1500); await bild("galerie"); const da = await js(`document.querySelector("dialog[open]")?.className`); await js(`(document.querySelector("dialog[open]")?.close(), 1)`); return da; });
   await schritt("Bestellzettel", async () => { await warte(600); await tippe("[data-bestellen]"); await warte(1600); await bild("bestellzettel"); return { ...(await lage()), zettel: await js(`document.querySelector("dialog[open]")?.className`) }; });

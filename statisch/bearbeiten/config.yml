@@ -231,6 +231,12 @@ singletons:
             fields:
               - { name: zitat, label: Zitat (ohne Anführungszeichen), widget: text }
               - { name: quelle, label: Zeitung, widget: string }
+      - name: einladung
+        label: Für Veranstalter
+        fields:
+          - { name: einladung_titel, label: Überschrift, widget: string, required: false, hint: Leer lassen blendet den Abschnitt aus. }
+          - { name: einladung_text, label: Text, widget: text, required: false }
+          - { name: einladung_video, label: Link zu einem Video von ChamberJazz, widget: string, required: false, hint: "Zum Beispiel von YouTube. Dann erscheint ein Knopf „Video ansehen“.", pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
       - name: bilder
         label: Bilder
         fields:
