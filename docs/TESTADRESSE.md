@@ -17,20 +17,23 @@ Quellen: netlify.com/pricing, docs.netlify.com (How credits work, Billing FAQ), 
 3. **Erledigt. Projekt anlegen:** vorhandenes Projekt aus GitHub importieren, `Georg-Dybowski` wählen. Als Zweig `neue-website` einstellen. Bauen und Ordner stehen schon in `netlify.toml`.
 4. **Erledigt. Testadresse:** `https://georg-dybowski.netlify.app`. Neue Projekte sind zuerst privat. Unter Manage › Who can see it steht jetzt „Previews only“: Website öffentlich, Vorschauen privat.
    Netlify zeigt im Gratis-Tarif unten rechts ein Schild „Powered by Netlify“. Es setzt keine Cookies und lädt nichts von fremden Servern (geprüft 24.12.2026).
-5. **Anmeldung bei GitHub eintragen:** https://github.com/settings/applications/new
+5. **Erledigt. Anmeldung bei GitHub eintragen:** https://github.com/settings/applications/new
    - Application name: `Website Georg Dybowski`
    - Homepage URL: die Testadresse
    - Authorization callback URL: `https://api.netlify.com/auth/done`
    - Danach Client ID kopieren und mit „Generate a new client secret“ den Schlüssel erzeugen.
-6. **In Netlify hinterlegen:** Project configuration › Security › OAuth › „Install Provider“ › GitHub, dort Client ID und Schlüssel eintragen.
+6. **Erledigt. In Netlify hinterlegen** (meldet das Formular „can't be blank“, in jedes Feld einmal tippen und löschen)**:** Project configuration › Security › OAuth › „Install Provider“ › GitHub, dort Client ID und Schlüssel eintragen.
 7. **Georg einladen:** GitHub › Georg-Dybowski › Settings › Collaborators › „Add people“. Er bekommt damit Schreibrechte für dieses Repo.
-8. **Veröffentlichen-Adresse anlegen:** Netlify, in den Einstellungen unter Build hooks. Name `Bearbeitungsseite`, Zweig `neue-website`. Die Adresse ist wie ein Schlüssel: Wer sie kennt, kann Veröffentlichungen auslösen und Punkte verbrauchen.
+8. **Erledigt. Veröffentlichen-Adresse anlegen:** Netlify, in den Einstellungen unter Build hooks. Name `Bearbeitungsseite`, Zweig `neue-website`. Die Adresse ist wie ein Schlüssel: Wer sie kennt, kann Veröffentlichungen auslösen und Punkte verbrauchen.
 9. **Auf Georgs Gerät** unter `/bearbeiten/` anmelden und die Adresse einmal eintragen: Kontomenü › Einstellungen › Entwickler › Deploy-Hook › Hook-URL. Das gilt je Browser und muss nach dem Abmelden erneut gemacht werden.
 
 ## Danach testen
+- [x] Anmelden mit Nojos Konto (24.12.2026)
 - [ ] Georg kann sich anmelden.
-- [ ] Nach „Speichern“ entsteht in Netlify **keine** neue Veröffentlichung.
-- [ ] Nach „Änderungen veröffentlichen“ steht die Änderung online. Falls nicht: Pfeil neben „Speichern“ › „Speichern und veröffentlichen“.
+- [ ] In Georgs GitHub-Konto ist „Keep my email addresses private“ an, sonst steht seine E-Mail-Adresse öffentlich an jeder Änderung.
+- [ ] Prüfen, ob die Anmeldung nach einem Tag abgelaufen ist (GitHub-Einstellung „Expire user access tokens“).
+- [x] Nach „Speichern“ entsteht in Netlify **keine** neue Veröffentlichung.
+- [x] Nach „Änderungen veröffentlichen“ steht die Änderung online. Falls nicht: Pfeil neben „Speichern“ › „Speichern und veröffentlichen“.
 - [ ] Wartet eine Veröffentlichung in Netlify auf Freigabe, liegt es an Georgs GitHub-Konto. Dann die Regel für „Untrusted deploys“ prüfen.
 - [ ] Ein großes Handyfoto wird beim Hochladen verkleinert.
 - [ ] Die Testadresse steht nicht in Google (sie ist dafür gesperrt).

@@ -13,7 +13,7 @@ Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Fo
 - `bauen.mjs`: macht daraus `dist/`, einen normalen Website-Ordner für jeden Anbieter
 
 ## Wartet auf eine Entscheidung
-- Testadresse bei Netlify einrichten, siehe TESTADRESSE.md ab Schritt 5.
+- Testadresse bei Netlify einrichten, siehe TESTADRESSE.md: Georg einladen (Schritt 7) und sein Gerät einrichten (Schritt 9).
 
 ## Mit Georg klären
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
@@ -28,7 +28,8 @@ Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Fo
 - [ ] Georg schickt mit jeder Bestellbestätigung die Belehrung mit (Vorlage ANTWORT-CD-BESTELLUNG.md)
 - [x] Datenschutz Abschnitt 2 und 3 passen sich an den Anbieter an (Netlify oder GitHub)
 - [ ] Impressum: zweiter schneller Kontaktweg, etwa Telefon, prüfen
-- [ ] Echte Anmeldung und Speichern über GitHub testen
+- [x] Anmeldung, Speichern und Veröffentlichen mit Nojos Konto getestet
+- [ ] Dasselbe mit Georgs Konto, dazu ein Foto-Upload
 
 ## Entscheidungen
 | Datum | Entscheidung | Warum | Zurück geht so |
