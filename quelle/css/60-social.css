@@ -95,12 +95,12 @@
 @media (max-width:1000px){.kanal .rest{display:none}.kanal ul{overflow-x:auto;margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);scrollbar-width:none;touch-action:pan-x pan-y}.kanal li{flex:0 0 calc(var(--r)*clamp(150px,48vw,250px));scroll-snap-align:start}}
 
 /* Garden Gates: Das Tor steht zu, bis man davorsteht. Dann schwingt es auf und gibt den Garten frei. */
-.garten{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:center;overflow:clip;background:radial-gradient(70% 90% at 72% 50%,#465733 0,rgba(70,87,51,0) 72%)}
+.garten{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:center;overflow:clip;background:radial-gradient(var(--licht,64% 50% at 72% 50%),#465733 0,rgba(70,87,51,.74) 26%,rgba(70,87,51,.36) 54%,rgba(70,87,51,.1) 79%,rgba(70,87,51,0) 100%)} /* läuft bis zum Rand des Abschnitts ganz aus */
 .garten h2{font-size:clamp(3rem,1.4rem + 5.4vw,6.6rem)}
 .garten .unter{margin-top:1.1rem;max-width:20em}
 .garten .knopf svg{width:20px;height:20px}
 .tor-platz{position:relative;perspective:1700px;padding:clamp(16px,2.4vw,40px);margin-right:clamp(0px,(100vw - 860px)*.12,104px)}
-.fluegel{position:absolute;top:-5%;bottom:-3%;width:50%;height:108%;z-index:2;overflow:visible;pointer-events:none;transition:transform 2.1s cubic-bezier(.45,.02,.2,1)}
+.fluegel{position:absolute;top:-5%;bottom:-3%;width:50%;height:108%;z-index:2;overflow:visible;pointer-events:none;transition:transform 2.1s cubic-bezier(.45,.02,.2,1),opacity .8s 1.1s}
 .fluegel *{fill:none;stroke:#C3D9AF;stroke-width:3;vector-effect:non-scaling-stroke}
 .fluegel-l{left:0;transform-origin:0 50%;transform:rotateY(-86deg)}
 .fluegel-r{right:0;transform-origin:100% 50%;transform:rotateY(86deg)}
@@ -111,7 +111,7 @@
 .tor .stueck-text{display:grid;padding-top:10px;font-size:.92rem;line-height:1.35}
 .tor .stueck-text span{color:var(--fliess)}
 @media (hover:hover){.tor img{transition:transform .6s var(--aus)}.tor .stueck:hover img{transform:translateY(-6px)}}
-@media (max-width:860px){.garten{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.garten{--licht:130% 46% at 50% 54%;grid-template-columns:minmax(0,1fr)}.tor-platz:not(.zu)>.fluegel{opacity:0}} /* für offene Flügel ist auf dem Handy kein Platz */
 @media (max-width:520px){.tor{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 .profile li{border-top:1.5px solid var(--linie)}

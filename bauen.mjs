@@ -117,6 +117,7 @@ function vorschau(port = 4180) {
     if (fs.statSync(ziel, { throwIfNoEntry: false })?.isDirectory()) ziel = path.join(ziel, "index.html");
     let status = 200;
     if (!fs.existsSync(ziel)) { status = 404; ziel = path.join(ZIEL, "404.html"); }
+    if (!fs.existsSync(ziel)) return antwort.writeHead(503, { "Retry-After": "1" }).end("Wird gerade gebaut"); // beim allerersten Bau
     const groesse = fs.statSync(ziel).size, kopf = { "Content-Type": TYPEN[path.extname(ziel)] || "application/octet-stream", "Cache-Control": "no-store", "Accept-Ranges": "bytes" };
     const teil = status === 200 && /^bytes=(\d*)-(\d*)$/.exec(anfrage.headers.range || "");
     if (teil) {
