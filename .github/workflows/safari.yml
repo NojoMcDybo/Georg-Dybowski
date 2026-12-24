@@ -1,7 +1,7 @@
 # Prüft die Website in echtem Safari auf dem Mac und im iPhone-Simulator (pruefen/safari.mjs).
 # Läuft, wenn sich an der Prüfung etwas ändert. Für eine neue Prüfung genügt es, die Zahl unten zu erhöhen.
 # Veröffentlicht nichts. In die Nachricht gehört [skip netlify], sonst baut Netlify mit und das kostet Punkte.
-# Durchlauf: 5
+# Durchlauf: 6
 name: Safari
 on:
   push:
@@ -21,6 +21,7 @@ jobs:
       matrix:
         include:
           - { mac: macos-15-intel, art: mac }
+          - { mac: macos-15-intel, art: iphone }
           - { mac: macos-15, art: iphone }
           - { mac: macos-26, art: iphone }
     steps:

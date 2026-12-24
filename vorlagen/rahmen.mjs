@@ -16,7 +16,7 @@ export const fuss = (kontakt, nachweis = "") => `<footer class="fuss">
 </footer>`;
 
 // Riegel gegen fremde Inhalte: Der Browser lädt nur, was auf dieser Website liegt. Das deckt die Datenschutzerklärung ab.
-// Netlify setzt im Gratis-Tarif ein Schild mit eingebettetem Skript ein, nur dort sind solche Skripte erlaubt.
+// Netlifys Schild gehört zum Gratis-Tarif und arbeitet mit einem eingebetteten Skript, nur dort sind solche Skripte erlaubt.
 const riegel = (opt) => `default-src 'self'; script-src 'self'${opt.netlify ? " 'unsafe-inline'" : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'${opt.netlify ? "" : "; form-action 'none'"}`;
 
 const kopfdaten = ({ titel, beschreibung, adresse, opt, sperren, bild, farbe, extra }) => {

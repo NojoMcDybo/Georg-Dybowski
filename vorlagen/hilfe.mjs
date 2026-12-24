@@ -104,7 +104,7 @@ ${h(k.name)}</textarea>
 <div><dt>„Speichern“ bleibt grau</dt><dd>Dann hat sich nichts geändert. Kommt beim Speichern eine Meldung, fehlt meist ein Feld mit Sternchen.</dd></div>
 <div><dt>Die Änderung ist nicht zu sehen</dt><dd>Hast du „Änderungen veröffentlichen“ angeklickt? Warte eine Minute und lade die Website neu. Steht dort nach sechs Minuten „Das hat nicht geklappt“, sag Nojo Bescheid.</dd></div>
 <div><dt>Ein Foto wird nicht angenommen</dt><dd>Es gehen Handyfotos und Bilder als JPG oder PNG, aber keine PDF-Dateien.</dd></div>
-<div><dt>Handy oder Computer verloren</dt><dd>Sag Nojo sofort Bescheid. Er sperrt die Anmeldung, dann kann damit niemand etwas ändern.</dd></div>
+<div><dt>Handy oder Computer verloren</dt><dd>Sag Nojo sofort Bescheid, er sperrt die Anmeldung. Ändere danach gleich dein Passwort bei GitHub.</dd></div>
 <div><dt>Etwas ist aus Versehen weg</dt><dd>Solange du nicht gespeichert hast, verwirfst du die Änderung mit dem Pfeil oben links. Danach holt Nojo die ältere Fassung zurück.</dd></div>
 <div><dt>Alles andere</dt><dd>Sag Nojo Bescheid. Bis dahin bleibt die bisherige Website einfach online.</dd></div>
 </dl></section>

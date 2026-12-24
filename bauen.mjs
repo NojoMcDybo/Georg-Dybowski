@@ -71,11 +71,11 @@ function ablegen(erzeugt, ordner, auslassen = () => false) {
 async function bauen() {
   const beginn = Date.now(), inhalte = lesen();
   // Ohne diese Angaben wäre das Impressum unvollständig. Dann bricht der Bau ab, und die bisherige Website bleibt online.
-  // Eine E-Mail-Adresse allein genügt nicht (§ 5 Abs. 1 Nr. 2 DDG, EuGH C-298/07). Beim Ausprobieren am eigenen Rechner reicht ein Hinweis.
+  // Eine E-Mail-Adresse allein genügt nicht (§ 5 Abs. 1 Nr. 2 DDG, EuGH C-298/07). Beim Ausprobieren reicht ein Hinweis.
   const leer = [["Name", "name"], ["Straße und Hausnummer", "strasse"], ["Postleitzahl und Ort", "ort"], ["E-Mail-Adresse", "email"], ["Telefonnummer", "telefon"]].filter(([, feld]) => !String(inhalte.kontakt?.[feld] ?? "").trim());
   if (leer.length) {
     const satz = `Für das Impressum fehlt: ${leer.map(([name]) => name).join(", ")}. Bitte unter „Kontakt und Links“ eintragen.`;
-    if (process.env.NETLIFY || ADRESSE || leer.some(([, feld]) => feld !== "telefon")) throw new Error(satz);
+    if (process.env.NETLIFY || ADRESSE || (process.env.CI && !PROBE) || leer.some(([, feld]) => feld !== "telefon")) throw new Error(satz);
     console.warn(satz);
   }
   const [css, cssText] = buendeln("css"), [js, jsText] = buendeln("js");

@@ -7,9 +7,9 @@ Vorbereitet ist **Netlify** (Einrichtung in TESTADRESSE.md). Georg braucht ein k
 
 Bei einem anderen Anbieter die Kopfzeilen aus `netlify.toml` übernehmen. Wichtig sind die für `/*` und `/bilder/*`, sie schützen die Anmeldung auf der Bearbeitungsseite.
 
-Ausweg, falls das Gratis-Guthaben nicht reicht: GitHub Pages liefert die Website aus, Netlify dient nur noch der Anmeldung. Der Ablauf dafür liegt in `.github/workflows/website.yml`. GitHub Pages ist nicht für Webshops gedacht, das ist beim CD-Verkauf vorher zu klären.
+Ausweg, falls das Gratis-Guthaben nicht reicht: GitHub Pages liefert die Website aus, Netlify dient nur noch der Anmeldung. Der Ablauf dafür liegt in `.github/workflows/website.yml`. Nur mit eigener Domain, denn unter github.io teilen sich alle Seiten eines Kontos den Browser-Speicher, in dem die Anmeldung liegt. Eigene Kopfzeilen gibt es dort nicht. GitHub Pages ist nicht für Webshops gedacht, das ist beim CD-Verkauf vorher zu klären.
 
-**Tarif:** Vor dem Umzug entscheiden, ob der Gratis-Tarif reicht (Grenzen in TESTADRESSE.md). Netlify warnt per E-Mail, bevor das Guthaben leer ist. Jemand muss diese E-Mails lesen.
+**Tarif:** Vor dem Umzug entscheiden, ob der Gratis-Tarif reicht (Grenzen in TESTADRESSE.md). Er zeigt Netlifys Schild. Mit einem Bezahltarif ohne Schild auch die Ausnahme `'unsafe-inline'` in `vorlagen/rahmen.mjs` und `bauen.mjs` streichen, das schützt die Anmeldung besser. Netlify warnt per E-Mail, bevor das Guthaben leer ist. Jemand muss diese E-Mails lesen.
 
 **Wem das Konto gehört:** Netlify und das Verzeichnis auf GitHub laufen über Nojo. Vor dem Umzug entscheiden, ob beides auf Georg übergeht oder ob Nojo es für ihn betreibt, dann mit einer kurzen Vereinbarung.
 

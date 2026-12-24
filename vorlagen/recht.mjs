@@ -91,7 +91,7 @@ export const HOSTER = {
   netlify: {
     wer: "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA",
     dauer: " Netlify verarbeitet diese Daten als Auftragsverarbeiter. Nach Angaben von Netlify sind Zugriffsprotokolle 30 Tage lang abrufbar und liegen bis zu 13 Monate im Archiv, Protokolle zu Sicherheit und Missbrauch bis zu sechs Jahre.",
-    browser: " Auf dieser Adresse blendet Netlify ein eigenes Schild ein. Wenn Sie es ausblenden, merkt sich Ihr Browser diese Auswahl, übertragen wird sie nicht.",
+    browser: " Auf dieser Adresse blendet Netlify ein eigenes Schild ein. Es legt nichts in Ihrem Browser ab, erst ein Klick darauf führt zu Netlify.",
     link: `<a href="https://www.netlify.com/privacy/">Datenschutzerklärung von Netlify</a>`,
     ausland: "Netlify kann Daten in den USA und anderen Ländern verarbeiten. Netlify ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert. Fällt diese Grundlage weg, gelten nach dem Vertrag mit Netlify die Standardvertragsklauseln der EU.",
   },

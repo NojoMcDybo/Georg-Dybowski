@@ -14,6 +14,7 @@
 #stand button{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;border-radius:50%;color:#5C3B0E;background:none;font:400 24px/1 system-ui,sans-serif;cursor:pointer}
 #stand :is(a,button):focus-visible{outline:3px solid #8A5512;outline-offset:-4px}
 #stand .fehler{border-left:6px solid #A33A1A}
+#stand .unklar{border-left:6px solid #B8762A}
 #stand .warten::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#B8762A;transform-origin:0 50%;animation:voran 70s cubic-bezier(.2,.7,.3,1) both}
 @keyframes voran{from{transform:scaleX(0)}to{transform:scaleX(.92)}}
 @media (prefers-reduced-motion:reduce){#stand .warten::after{animation:none;transform:scaleX(.5)}}
