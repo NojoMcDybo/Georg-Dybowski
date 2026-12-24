@@ -4,6 +4,7 @@
   "versandhinweis": "inklusive aller Steuern, Porto und Versand",
   "zahlung": "",
   "versandgebiet": "nur innerhalb Deutschlands",
+  "verpackung": false,
   "hoerproben_zeigen": true,
   "cds": [
     {

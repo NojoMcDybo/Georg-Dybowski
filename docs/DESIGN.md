@@ -19,7 +19,7 @@ Die Navigation des Prototyps: drei Welten nebeneinander, die Pille oben, die Rä
 Kontrast mindestens 4,5 : 1, große Schrift 3 : 1. Gemessen in allen Breiten.
 
 ## Schrift
-Fraunces Italic für alles, was spricht, mit den schlichten Formen von b, d, h, k, l, v, w und &, damit Namen auf Anhieb lesbar sind. Instrument Sans für alles, was erklärt. Beide liegen auf der Website, Lizenzen in HERKUNFT.md. ♯, ♭ und ⅓ fehlen in den Schriftdateien.
+Fraunces Italic für alles, was spricht, mit den schlichten Formen von b, d, h, k, l, v, w und &, damit Namen auf Anhieb lesbar sind. Die geschwungenen Formen stehen nur in den beiden großen Namen im Titelbild. Instrument Sans für alles, was erklärt. Beide liegen auf der Website, Lizenzen in HERKUNFT.md. ♯, ♭ und ⅓ fehlen in den Schriftdateien.
 
 ## Form
 Große Schrift hinter freigestellten Menschen und Instrumenten. Dünne Linien statt Kästen. Runde Knöpfe, kaum gerundete Bilder. Über Überschriften steht `//`, das Zeichen für eine kurze Pause in der Notenschrift.

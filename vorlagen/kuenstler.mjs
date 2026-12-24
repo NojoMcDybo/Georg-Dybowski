@@ -1,6 +1,7 @@
 // Mittlere Welt: Der Künstler
 import { h, pfad, liste, absaetze, bild, bildmasse, symbol, zeile, mailto, extern, istLink, kennung, akkord, vorhanden, dauer, MONATE } from "./hilfen.mjs";
 import { fuss } from "./rahmen.mjs";
+import { kaufknopf } from "./recht.mjs";
 
 const SAITEN = ["e", "B", "G", "D", "A", "E"];
 // Lage der sechs Saiten im freigestellten Gitarrenfoto (2000 × 1330 Bildpunkte): Steg oben, Bildkante unten.
@@ -38,7 +39,7 @@ function archiv(frueher, kommend) {
     const noten = zeitlich.map((k, i) => {
       const m = MUSTER[Math.min(6, zeitlich.length)], t = stimmen[Math.min(stimmen.length - 1, m[i % m.length])];
       const wann = `${k.monat ? MONATE[k.monat - 1] + " " : ""}${jahr}`;
-      return `<li><button type="button" class="note${k.tag ? " kommt" : ""}"${k.tag ? ` data-tag="${k.tag}"` : ""} style="--s:${t.saite}" data-saite="${t.saite}" data-bund="${t.bund}" data-wann="${h(wann)}" data-was="${h(k.titel)}" data-wo="${h(k.ort)}" aria-label="${h(`${wann}: ${k.titel}, ${k.ort}`)}">${t.bund}</button></li>`;
+      return `<li><button type="button" class="note${k.tag ? " kommt" : ""}"${k.tag ? ` data-tag="${k.tag}"` : ""} style="--s:${t.saite}" data-saite="${t.saite}" data-bund="${t.bund}" data-wann="${h(wann)}" data-was="${h(k.titel)}" data-wo="${h(k.ort)}" aria-label="${h(`${wann}: ${k.titel}, ${k.ort}. Bund ${t.bund}`)}">${t.bund}</button></li>`;
     }).join("");
     return `<li class="takt"><span class="jahr">${jahr}</span><ol>${noten}</ol></li>`;
   }).join("\n");
@@ -58,7 +59,7 @@ function archiv(frueher, kommend) {
 export const proben = (c) => liste(c.hoerproben).filter((p) => vorhanden(p.datei));
 // Alle Platten als Daten für den Plattenspieler, auf jeder der drei Seiten
 export const plattendaten = (cds) => `<script type="application/json" id="plattendaten">${JSON.stringify(liste(cds.cds).map((c) => ({ titel: c.titel, mit: c.mit, art: c.art, cover: pfad(c.cover), proben: proben(c).map((p) => ({ titel: p.titel, datei: pfad(p.datei), dauer: dauer(p.datei) })) }))).replace(/</g, "\\u003c")}</script>`;
-const plattenListe = (cds) => liste(cds.cds).map((c, i) => {
+const plattenListe = (cds, kontakt) => liste(cds.cds).map((c, i) => {
   return `<li class="platte" id="platte-${kennung(c.titel)}" data-nr="${i}" data-art="${h(c.art || "")}">
       ${bild(c.cover, { klasse: "cover", sizes: "(max-width: 700px) 60vw, 260px" })}
       <div class="platteninfo">
@@ -67,12 +68,12 @@ const plattenListe = (cds) => liste(cds.cds).map((c, i) => {
         ${c.text ? `<p>${h(c.text)}</p>` : ""}
         <ul class="hoerproben">${proben(c).map((p, n) => `<li><button type="button" class="probe" data-platte="${i}" data-probe="${n}" data-datei="${h(pfad(p.datei))}"><span class="probe-knopf">${symbol("spielen")}${symbol("pause")}</span><span class="probe-titel">${h(p.titel)}</span><span class="probe-zeit"></span></button><noscript><audio controls preload="none" src="${h(pfad(p.datei))}"></audio></noscript></li>`).join("")}</ul>
         ${c.besetzung ? `<p class="besetzung">${h(c.besetzung)}</p>` : ""}
-        <p class="knoepfe">${c.lieferbar ? `<a class="knopf" href="${pfad("bestellen/")}#${kennung(c.titel)}" data-bestellen>${symbol("brief")}CD bestellen · ${h(cds.preis)}</a>` : `<span class="schild">Ausverkauft</span>`}${istLink(c.anhoeren) ? extern(c.anhoeren, "knopf leise", "Ganz anhören") : ""}</p>
+        <p class="knoepfe">${kaufknopf(kontakt, cds, c, "knopf", symbol("brief"))}${istLink(c.anhoeren) ? extern(c.anhoeren, "knopf leise", "Ganz anhören") : ""}</p>
       </div>
     </li>`;
 }).join("\n");
 
-const plattenteil = (cds) => {
+const plattenteil = (cds, kontakt) => {
   const alle = liste(cds.cds), arten = [...new Set(alle.map((c) => c.art).filter(Boolean))], anzahl = alle.reduce((n, c) => n + proben(c).length, 0);
   return `<section class="platten dunkelgruen" id="platten" data-ton="gruen">
   <header class="platten-kopf">
@@ -92,7 +93,7 @@ const plattenteil = (cds) => {
     </div>
     <div class="auslage" aria-live="polite"></div>
   </div>
-  <ol class="plattenliste">${plattenListe(cds)}</ol>
+  <ol class="plattenliste">${plattenListe(cds, kontakt)}</ol>
   <p class="platten-fuss">Jede lieferbare CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}. <a href="${pfad("bestellen/")}" data-bestellen>So läuft die Bestellung</a></p>
 </section>`;
 };
@@ -139,7 +140,7 @@ export function kuenstlerwelt({ kuenstler: k, cds, kontakt }, { kommend, frueher
   </li>`).join("\n")}</ul>` : ""}
   ${frueher.length ? archiv(frueher, kommend) : ""}
 </section>
-${plattenteil(cds)}
+${plattenteil(cds, kontakt)}
 <section class="ueber" id="ueber">
   <p class="einstieg">${h(k.einstieg)}</p>
   <div class="ueber-raster">

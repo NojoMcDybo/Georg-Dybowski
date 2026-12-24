@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { seiten } from "./vorlagen/seiten.mjs";
-import { fehlend, geladen, liste } from "./vorlagen/hilfen.mjs";
+import { darfOnline, fehlend, geladen, liste } from "./vorlagen/hilfen.mjs";
 import { fehltZumBestellen } from "./vorlagen/recht.mjs";
 import { veroeffentlichungen, videos } from "./vorlagen/neueste.mjs";
 
@@ -69,7 +69,15 @@ function ablegen(erzeugt, ordner, auslassen = () => false) {
 }
 
 async function bauen() {
-  const inhalte = lesen();
+  const beginn = Date.now(), inhalte = lesen();
+  // Ohne diese Angaben wäre das Impressum unvollständig. Dann bricht der Bau ab, und die bisherige Website bleibt online.
+  // Eine E-Mail-Adresse allein genügt nicht (§ 5 Abs. 1 Nr. 2 DDG, EuGH C-298/07). Beim Ausprobieren am eigenen Rechner reicht ein Hinweis.
+  const leer = [["Name", "name"], ["Straße und Hausnummer", "strasse"], ["Postleitzahl und Ort", "ort"], ["E-Mail-Adresse", "email"], ["Telefonnummer", "telefon"]].filter(([, feld]) => !String(inhalte.kontakt?.[feld] ?? "").trim());
+  if (leer.length) {
+    const satz = `Für das Impressum fehlt: ${leer.map(([name]) => name).join(", ")}. Bitte unter „Kontakt und Links“ eintragen.`;
+    if (process.env.NETLIFY || ADRESSE || leer.some(([, feld]) => feld !== "telefon")) throw new Error(satz);
+    console.warn(satz);
+  }
   const [css, cssText] = buendeln("css"), [js, jsText] = buendeln("js");
   const vorher = liste(inhalte.veroeffentlichungen).length;
   [inhalte.veroeffentlichungen] = await Promise.all([veroeffentlichungen(inhalte), videos(inhalte.musik?.kanaele)]);
@@ -80,6 +88,8 @@ async function bauen() {
   for (const [p, bytes] of geladen) erzeugt[p.slice(1)] = bytes;
   const ordner = [["", path.join(WURZEL, "statisch")]];
 
+  // Daran erkennt die Bearbeitungsseite, dass eine Veröffentlichung angekommen ist (stand.js)
+  erzeugt["bearbeiten/stand.json"] = JSON.stringify({ zeit: beginn });
   // Auf Netlify arbeitet die Bearbeitungsseite mit dem Zweig, der dort gebaut wird
   if (process.env.NETLIFY && process.env.BRANCH)
     erzeugt["bearbeiten/config.yml"] = fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten/config.yml"), "utf8").replace(/^  branch: .*$/m, () => `  branch: ${JSON.stringify(process.env.BRANCH)}`);
@@ -87,7 +97,17 @@ async function bauen() {
   if (process.env.NETLIFY)
     erzeugt["bearbeiten/index.html"] = fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten/index.html"), "utf8").replace("script-src 'self'", "script-src 'self' 'unsafe-inline'");
   if (PROBE) uebungsfassung(erzeugt, ordner);
-  ablegen(erzeugt, ordner, (d) => stumm && d.startsWith("ton/"));
+  // Fotos und Aufnahmen gehen nur online, wenn sie auf einer Seite vorkommen. Nimmt Georg etwas aus den Formularen, ist auch die Datei weg.
+  const seitentext = [...Object.values(erzeugt).filter((t) => typeof t === "string"), fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten/index.html"), "utf8")].join("\n");
+  let unbenutzt = 0;
+  ablegen(erzeugt, ordner, (d) => {
+    if (!/^(bilder|klein|ton)\//.test(d)) return false;
+    if (!darfOnline(d)) console.warn(`Achtung, kein Foto und keine Tondatei, wird nicht veröffentlicht: ${d}`);
+    else if (seitentext.includes(d) || seitentext.includes(encodeURI(d))) return false;
+    else unbenutzt++;
+    return true;
+  });
+  if (unbenutzt) console.log(`${unbenutzt} Bilder und Tondateien kommen auf keiner Seite vor und bleiben offline.`);
   for (const f of fehlend) console.warn(`Achtung, Datei fehlt und wird ausgelassen: ${f}`);
   const offen = fehltZumBestellen(inhalte.kontakt, inhalte.cds);
   if (offen.length) console.log(`CD-Bestellung noch gesperrt, es fehlt: ${offen.join(", ")}`);
@@ -110,7 +130,7 @@ function uebungsfassung(erzeugt, ordner) {
 }
 await import("../bearbeiten/cms/start.js");
 `;
-  for (const n of ["leiste.js", "leiste.css"]) erzeugt[`ausprobieren/${n}`] = lies(n);
+  for (const n of ["leiste.js", "leiste.css", "stand.js"]) erzeugt[`ausprobieren/${n}`] = lies(n);
   erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace("cms/start.js", "laden.js");
 }
 

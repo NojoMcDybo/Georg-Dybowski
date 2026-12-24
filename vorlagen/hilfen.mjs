@@ -70,7 +70,10 @@ export function bildmasse(p) {
 const KLEINE = JSON.parse(fs.readFileSync(new URL("./kleine-bilder.json", import.meta.url), "utf8"));
 const klein = (p) => (KLEINE[p] && !geladen.has(p) && fs.statSync(path.join(WURZEL, "statisch", p), { throwIfNoEntry: false })?.size === KLEINE[p] ? p.replace("/bilder/", "/klein/") : "");
 export const fehlend = new Set(); // Dateien, die in den Inhalten stehen, aber nicht da sind
-export const vorhanden = (p) => { const da = !!p && (/^https?:/.test(p) || fs.existsSync(path.join(WURZEL, "statisch", p))); if (p && !da) fehlend.add(p); return da; };
+// In die Ordner bilder/ und ton/ lädt Georg hoch. Online geht daraus nur, was ein Foto oder eine Tondatei ist:
+// In einem fremden SVG oder HTML könnte Programmcode stecken, der seine Anmeldung ausliest.
+export const darfOnline = (d) => (/^\/?bilder\//.test(d) ? /\.(webp|jpe?g|png|gif|avif)$/i.test(d) || /^\/?bilder\/(symbol|apple-music)\.svg$/.test(d) : /^\/?ton\//.test(d) ? /\.mp3$/i.test(d) : true);
+export const vorhanden = (p) => { const da = !!p && (/^https?:/.test(p) || (darfOnline(p) && fs.existsSync(path.join(WURZEL, "statisch", p)))); if (p && !da) fehlend.add(p); return da; };
 export function bild(p, { alt = "", klasse = "", sizes = "100vw", sofort = false, mehr = "" } = {}) {
   if (!p || (!geladen.has(p) && !vorhanden(p))) return "";
   const m = bildmasse(p), kp = klein(p), k = kp && bildmasse(kp);

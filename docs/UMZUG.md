@@ -5,16 +5,18 @@ Domain und E-Mail liegen heute bei IONOS, dort läuft auch die alte WordPress-Se
 ## Anbieter
 Vorbereitet ist **Netlify** (Einrichtung in TESTADRESSE.md). Georg braucht ein kostenloses GitHub-Konto, weil seine Änderungen dort gespeichert werden.
 
+Bei einem anderen Anbieter die Kopfzeilen aus `netlify.toml` übernehmen. Wichtig sind die für `/*` und `/bilder/*`, sie schützen die Anmeldung auf der Bearbeitungsseite.
+
 Ausweg, falls das Gratis-Guthaben nicht reicht: GitHub Pages liefert die Website aus, Netlify dient nur noch der Anmeldung. Der Ablauf dafür liegt in `.github/workflows/website.yml`. GitHub Pages ist nicht für Webshops gedacht, das ist beim CD-Verkauf vorher zu klären.
 
-**Datenverkehr:** Ein Besuch mit Hörproben sind wenige Megabyte. Lädt jemand massenhaft Dateien herunter, kann das Gratis-Guthaben aber leer sein, und die Website ist bis zum nächsten Monat offline. Netlify warnt vorher per E-Mail. Hilft kurzfristig: Hörproben ausblenden oder für einen Monat den kleinsten Bezahltarif nehmen.
+**Tarif:** Vor dem Umzug entscheiden, ob der Gratis-Tarif reicht (Grenzen in TESTADRESSE.md). Netlify warnt per E-Mail, bevor das Guthaben leer ist. Jemand muss diese E-Mails lesen.
 
 **Wem das Konto gehört:** Netlify und das Verzeichnis auf GitHub laufen über Nojo. Vor dem Umzug entscheiden, ob beides auf Georg übergeht oder ob Nojo es für ihn betreibt, dann mit einer kurzen Vereinbarung.
 
 ## Das Verzeichnis privat machen (Empfehlung)
 Solange es öffentlich ist, kann jeder Fotos, Cover und Aufnahmen in voller Größe herunterladen. Privat geht im Gratis-Tarif von GitHub, dann aber ohne GitHub Pages. Reihenfolge:
 1. In Georgs Profilen die Adresse der alten Linkseite ersetzen (Schritt 7 unten), denn der Prototyp ist danach nicht mehr erreichbar.
-2. In `statisch/bearbeiten/config.yml` die Zeile `auth_scope` auf `repo` ändern, sonst kann sich niemand mehr anmelden.
+2. In `statisch/bearbeiten/config.yml` die Zeile `auth_scope` auf `repo` ändern, sonst kann sich niemand mehr anmelden. **Achtung:** Damit darf die Bearbeitungsseite auf alle privaten Verzeichnisse des Kontos zugreifen, das sich anmeldet. Also nur mit Konten anmelden, in denen sonst nichts Privates liegt.
 3. Verzeichnis umstellen. Danach prüfen, ob Netlify weiter baut, und einmal anmelden, speichern und veröffentlichen.
 
 ## Reihenfolge

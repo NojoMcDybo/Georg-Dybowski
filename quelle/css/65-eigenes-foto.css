@@ -7,14 +7,16 @@
   .held-k.mit-foto .name{left:50vw;z-index:3;font-size:min(calc(var(--h)*.22),calc((50vw - var(--rand))/3.42))}
   .held-k.mit-foto .held-text{left:50vw}
 }
-@media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){.held-k.mit-foto .figur{left:0;width:100%;aspect-ratio:auto}}
+/* Hochkant beginnt das Foto unter der Navigation und unter dem Titel, damit beide keine Gesichter verdecken */
+@media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){.held-k.mit-foto .figur{--oben:clamp(110px,14svh,128px);left:0;width:100%;aspect-ratio:auto;top:var(--oben);height:calc(var(--p) - var(--oben))}}
 
 .held-cj.mit-foto .figur-ganz{inset:0;z-index:0}
 .held-cj.mit-foto .figur-ganz::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(36,26,18,.82) 0,rgba(36,26,18,.64) 42%,rgba(36,26,18,0) 68%),linear-gradient(66deg,rgba(36,26,18,.96) 10%,rgba(36,26,18,.82) 36%,rgba(36,26,18,0) 66%),linear-gradient(0deg,#241A12 0,rgba(36,26,18,0) 30%)}
 .held-cj.mit-foto .gespraech{display:none}
 @media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){
-  .held-cj.mit-foto .figur-ganz{inset:0 0 auto;height:calc(clamp(116px,16svh,150px) + min(26.5vw,190px)*1.2 + var(--f))}
-  .held-cj.mit-foto .figur-ganz::after{background:linear-gradient(rgba(36,26,18,.86) 0,rgba(36,26,18,.64) 50%,rgba(36,26,18,0) 74%),linear-gradient(0deg,#241A12 0,rgba(36,26,18,0) 26%)}
+  .held-cj.mit-foto .figur-ganz{inset:calc(clamp(116px,16svh,150px) + min(26.5vw,190px)*1.34) 0 auto;height:calc(var(--f) - min(26.5vw,190px)*.14)}
+  .held-cj.mit-foto .figur-ganz img{-webkit-mask:linear-gradient(transparent,#000 13%,#000 76%,transparent);mask:linear-gradient(transparent,#000 13%,#000 76%,transparent)}
+  .held-cj.mit-foto .figur-ganz::after{display:none}
 }
 
 /* Social: ohne die fliegenden Cover, sie könnten ein Gesicht verdecken. Der Verlauf hält die Schrift auch auf hellen Fotos lesbar. */

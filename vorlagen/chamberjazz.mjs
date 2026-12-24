@@ -1,6 +1,7 @@
 // Linke Welt: das Ensemble ChamberJazz
 import { h, pfad, liste, absaetze, bild, symbol, zeile, mailto, extern, istLink, kennung, vorhanden, zahlwort, gross } from "./hilfen.mjs";
 import { fuss } from "./rahmen.mjs";
+import { kaufknopf } from "./recht.mjs";
 import { nachbarn, proben } from "./kuenstler.mjs";
 
 // Das eine Foto, aus dem beide Musiker freigestellt sind. Setzt Georg ein eigenes Titelfoto ein, steht es stattdessen da.
@@ -46,7 +47,7 @@ ${platten.length ? `<section class="cj-platten" id="cj-platten">
     return `<li>
     ${proben(c).length ? `<button type="button" class="auflegen" data-auflegen="${c.nr}" aria-label="${h(`${c.titel} anhören`)}"><span class="scheibe" aria-hidden="true"></span>${cover(c)}<span class="auflegen-zeichen">${symbol("spielen")}${symbol("pause")}</span></button>` : `<div class="auflegen">${cover(c)}</div>`}
     <h3>${h(c.titel)}</h3><p>${h(c.text)}</p>
-    <p class="cj-kauf">${c.lieferbar ? `<a class="textknopf" href="${pfad("bestellen/")}#${kennung(c.titel)}" data-bestellen>CD bestellen · ${h(cds.preis)}</a>` : `<span class="schild">Ausverkauft</span>`}${istLink(c.anhoeren) ? extern(c.anhoeren, "textknopf", "Ganz anhören") : ""}</p>
+    <p class="cj-kauf">${kaufknopf(kontakt, cds, c, "textknopf")}${istLink(c.anhoeren) ? extern(c.anhoeren, "textknopf", "Ganz anhören") : ""}</p>
   </li>`; }).join("\n")}</ul>
   <p class="platten-fuss">Jede lieferbare CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}. <a href="${pfad("bestellen/")}" data-bestellen>So läuft die Bestellung</a></p>
 </section>` : ""}

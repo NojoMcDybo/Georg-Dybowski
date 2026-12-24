@@ -5,11 +5,23 @@ const mail = (k) => `<a href="${h("mailto:" + k.email)}">${h(k.email)}</a>`;
 const anschrift = (k) => `${h(k.name)}<br>${h(k.strasse)}<br>${h(k.ort)}<br>Deutschland`;
 
 const nummer = (k) => (k.ustid ? `<h2>${k.ustid.includes("-") ? "Wirtschafts-Identifikationsnummer" : "Umsatzsteuer-Identifikationsnummer"}</h2><p>${h(k.ustid)}</p>` : "");
-export const impressum = (k) => `<h2>Angaben zum Anbieter</h2><p>${anschrift(k)}</p><h2>Kontakt</h2><p>${k.telefon ? `Telefon: ${h(k.telefon)}<br>` : ""}E-Mail: ${mail(k)}</p>${nummer(k)}`;
+export const impressum = (k) => `<h2>Angaben zum Anbieter</h2><p>${anschrift(k)}</p><h2>Kontakt</h2><p>${k.telefon ? `Telefon: ${h(k.telefon)}<br>` : ""}E-Mail: ${mail(k)}</p>${nummer(k)}<h2>Marken</h2><p>Apple und Apple Music sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind. Namen und Zeichen der anderen verlinkten Dienste gehören ihren Inhabern.</p>`;
 
 // Bestellen geht erst, wenn dasteht, was vor einer Bestellung auf der Website stehen muss (Art. 246a § 1 EGBGB,
-// § 312j Abs. 1 BGB). Bis dahin zeigt der Bestellzettel den Ablauf, nimmt aber keine Anfrage an.
-export const fehltZumBestellen = (k, cds) => [["Telefonnummer", k.telefon], ["Zahlungsart", cds.zahlung], ["Versandgebiet", cds.versandgebiet]].filter(([, wert]) => !String(wert ?? "").trim()).map(([name]) => name);
+// § 312j Abs. 1 BGB), und die Verpackung geklärt ist. Bis dahin zeigt der Bestellzettel den Ablauf, nimmt aber keine Anfrage an.
+const leer = (wert) => !String(wert ?? "").trim();
+// Zu jeder CD gehört, wer sie hergestellt hat (Art. 19 der Verordnung (EU) 2023/988): Georg selbst oder ein Label mit Anschrift
+export const label = (c) => (c.herausgeber === "label" ? String(c.hersteller ?? "").trim() : "");
+export const ohneHerausgeber = (c) => c.herausgeber !== "selbst" && !label(c);
+export const fehltZumBestellen = (k, cds) => {
+  const lieferbar = liste(cds.cds).filter((c) => c.lieferbar);
+  return [["Telefonnummer", leer(k.telefon)], ["Zahlungsart", leer(cds.zahlung)], ["Versandgebiet", leer(cds.versandgebiet)], ["Verpackung", !cds.verpackung], ["Herausgeber der CDs", lieferbar.length && lieferbar.every(ohneHerausgeber)]].filter(([, fehlt]) => fehlt).map(([name]) => name);
+};
+// Bestellknopf an einer Platte. Solange etwas fehlt, verspricht er nichts.
+export const kaufknopf = (k, cds, c, klasse, zeichen = "") => {
+  const geht = !ohneHerausgeber(c) && !fehltZumBestellen(k, cds).length;
+  return c.lieferbar ? `<a class="${klasse}${geht || klasse !== "knopf" ? "" : " leise"}" href="${pfad("bestellen/")}#${kennung(c.titel)}" data-bestellen>${geht ? `${zeichen}CD bestellen` : "Bald bestellbar"} · ${h(cds.preis)}</a>` : `<span class="schild">Ausverkauft</span>`;
+};
 
 // Bestellzettel. Die amtliche Mitteilung zur Gewährleistung (Durchführungsverordnung (EU) 2025/1960) muss vor der
 // Bestellung unverändert, farbig und ohne Klick zu sehen sein, deshalb steht sie vor den Bestellknöpfen.
@@ -25,13 +37,13 @@ export const bestellen = (k, cds) => {
       <li><b>Du bezahlst, und die CD kommt mit der Post.</b> Erst mit deiner Zahlung kommt der Kaufvertrag zustande.</li>
     </ol>
     <p>Jede CD kostet ${h(cds.preis)}. Das ist der Gesamtpreis ${h(cds.versandhinweis)}.${cds.zahlung ? ` Bezahlt wird ${satzende(cds.zahlung)}.` : ""}${cds.versandgebiet ? ` Ich verschicke ${satzende(cds.versandgebiet)}.` : ""}</p>
-    <p>Verkäufer${zu ? "" : " und Hersteller"} ist ${h(k.name)}, ${h(k.strasse)}, ${h(k.ort)}${k.telefon ? `, Telefon ${h(k.telefon)}` : ""}, E-Mail ${mail(k)}.${!zu && cdListe.some((c) => c.hersteller) ? " Kommt eine CD von einem anderen Hersteller, steht er bei der CD." : ""}</p>
+    <p>Verkäufer${zu ? "" : " und Hersteller"} ist ${h(k.name)}, ${h(k.strasse)}, ${h(k.ort)}${k.telefon ? `, Telefon ${h(k.telefon)}` : ""}, E-Mail ${mail(k)}.${!zu && cdListe.some(label) ? " Kommt eine CD von einem anderen Hersteller, steht er bei der CD." : ""}</p>
     <p>Du kannst innerhalb von 14 Tagen widerrufen: <a href="${pfad("widerruf.html")}">Widerrufsbelehrung und Formular</a>. Für die CD und die Musik darauf gilt das gesetzliche Gewährleistungsrecht.</p>
   </div>
   <figure class="mitteilung"><img src="${pfad("recht/gewaehrleistung.svg")}" alt="${h(MITTEILUNG)}" width="595" height="842"><figcaption><a href="https://europa.eu/youreurope/garantien" target="_blank" rel="noopener noreferrer">europa.eu/youreurope/garantien</a> · <a href="${pfad("recht/gewaehrleistung.pdf")}">Mitteilung als PDF</a></figcaption></figure>
   <ul class="bestellcds">${cdListe.map((c) => {
     const brief = `Hallo Georg,\n\nich hätte gerne diese CD:\n${c.titel} (${c.mit})\nAnzahl: 1\nPreis: ${cds.preis} ${cds.versandhinweis}\n\nMeine Lieferadresse:\n\n\nViele Grüße\n`;
-    return `<li id="${kennung(c.titel)}">${bild(c.cover, { sizes: "72px" })}<div><h2>${h(c.titel)}</h2><p class="mit">${h(c.mit)} <span class="ganz">· ${h(cds.preis)}</span></p>${c.hersteller ? `<p class="klein">Hersteller: ${h(c.hersteller)}</p>` : ""}</div>${zu ? "" : `<a class="knopf" href="${mailto(k.email, `CD: ${c.titel}`, brief)}">${symbol("brief")}Per E-Mail anfragen</a>`}</li>`;
+    return `<li id="${kennung(c.titel)}">${bild(c.cover, { sizes: "72px" })}<div><h2>${h(c.titel)}</h2><p class="mit">${h(c.mit)} <span class="ganz">· ${h(cds.preis)}</span></p>${label(c) ? `<p class="klein">Hersteller: ${h(label(c))}</p>` : ""}</div>${zu ? "" : ohneHerausgeber(c) ? `<span class="schild">Bald bestellbar</span>` : `<a class="knopf" href="${mailto(k.email, `CD: ${c.titel}`, brief)}">${symbol("brief")}Per E-Mail anfragen</a>`}</li>`;
   }).join("\n")}</ul>
   ${zu ? "" : `<p class="klein">Mehrere CDs? Schreib die anderen Titel einfach mit in die E-Mail. Es geht auch ohne Knopf: <a href="${h("mailto:" + k.email)}">${h(k.email)}</a></p>`}
 </article>`;
@@ -78,10 +90,10 @@ export const widerruf = (k, cds) => {
 export const HOSTER = {
   netlify: {
     wer: "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA",
-    dauer: " Netlify verarbeitet diese Daten als Auftragsverarbeiter. Nach Angaben von Netlify sind Zugriffsprotokolle 30 Tage lang abrufbar und liegen bis zu 13 Monate im Archiv.",
+    dauer: " Netlify verarbeitet diese Daten als Auftragsverarbeiter. Nach Angaben von Netlify sind Zugriffsprotokolle 30 Tage lang abrufbar und liegen bis zu 13 Monate im Archiv, Protokolle zu Sicherheit und Missbrauch bis zu sechs Jahre.",
     browser: " Auf dieser Adresse blendet Netlify ein eigenes Schild ein. Wenn Sie es ausblenden, merkt sich Ihr Browser diese Auswahl, übertragen wird sie nicht.",
     link: `<a href="https://www.netlify.com/privacy/">Datenschutzerklärung von Netlify</a>`,
-    ausland: "Netlify kann Daten in den USA und anderen Ländern verarbeiten. Netlify ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert und verwendet zusätzlich Standardvertragsklauseln.",
+    ausland: "Netlify kann Daten in den USA und anderen Ländern verarbeiten. Netlify ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert. Fällt diese Grundlage weg, gelten nach dem Vertrag mit Netlify die Standardvertragsklauseln der EU.",
   },
   github: {
     wer: "GitHub Pages von GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA",
@@ -100,7 +112,7 @@ export const datenschutz = (k, hoster) => `
 <h2>6. Kontakt und CD-Bestellung per E-Mail</h2><p>Bei einer Kontaktaufnahme oder Bestellung werden die übermittelten Daten (zum Beispiel Name, E-Mail-Adresse, Lieferanschrift und Nachricht) zur Bearbeitung verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO bei Bestellungen und vertragsbezogenen Anfragen, sonst Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Beantwortung). Die Lieferanschrift erhält das Versandunternehmen, soweit das für die Zustellung nötig ist. Daten zur Zahlung erhalten die beteiligten Banken und Zahlungsdienste. Ohne Namen und Lieferanschrift ist eine Bestellung nicht möglich, alle anderen Angaben sind freiwillig.</p>
 <p>Die Daten werden gelöscht, sobald der Zweck entfällt. Gesetzliche Aufbewahrungsfristen gehen vor: acht Jahre für Rechnungen und andere Buchungsbelege, sechs Jahre für geschäftliche E-Mails (§ 147 AO).</p>
 <p>${/@(gmail|googlemail)\.com$/i.test(String(k.email).trim()) ? "Das E-Mail-Postfach liegt bei Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei können Daten in die USA gelangen. Google ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert." : "Empfänger ist auch der Anbieter, bei dem das E-Mail-Postfach liegt."}</p>
-<h2>7. Bearbeitungsseite</h2><p>Unter <a href="${pfad("bearbeiten/")}" rel="nofollow">/bearbeiten/</a> ändert der Betreiber die Inhalte. Beim Öffnen werden keine Daten an andere Anbieter übertragen. Erst wer sich dort anmeldet, überträgt Daten an GitHub, Inc. und Netlify, Inc., beide USA.</p>
+<h2>7. Bearbeitungsseite</h2><p>Unter <a href="${pfad("bearbeiten/")}" rel="nofollow">/bearbeiten/</a> ändert der Betreiber die Inhalte. Beim Öffnen werden keine Daten an andere Anbieter übertragen. Erst wer sich dort anmeldet, überträgt Daten an GitHub, Inc. und Netlify, Inc., beide USA. Anmeldung, Einstellungen und Entwürfe speichert die Seite im Browser dieses Geräts, weil sie sonst nicht funktioniert.</p>
 <h2>8. Ihre Rechte</h2><p>Unter den gesetzlichen Voraussetzungen bestehen Rechte auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18) und Datenübertragbarkeit (Art. 20 DSGVO). Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO), beispielsweise bei der <a href="https://www.ldi.nrw.de/">Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen</a>.</p>
 <h2>9. Widerspruchsrecht</h2><p><strong>Sie können der Verarbeitung Ihrer Daten aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen, soweit sie auf Art. 6 Abs. 1 lit. f DSGVO beruht (Art. 21 DSGVO).</strong> Eine E-Mail an ${mail(k)} genügt.</p>
 <p>Stand: Dezember 2026</p>`;

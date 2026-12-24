@@ -7,7 +7,8 @@ Die Website ist vollständig neu gestaltet: drei Räume, sechs Saiten (DESIGN.md
 - Testadresse: https://georg-dybowski.netlify.app, öffentlich, für Suchmaschinen gesperrt
 - Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Folgen: http://localhost:4180/ausprobieren/
 - Der Prototyp liegt unverändert im Zweig `main` und auf https://nojomcdybo.github.io/Georg-Dybowski/
-- **CD-Bestellung ist noch gesperrt.** Sie öffnet sich von selbst, sobald in den Formularen Telefonnummer, Zahlungsart und Versandgebiet stehen. Was fehlt, steht oben auf der Hilfeseite und beim Bauen im Protokoll.
+- **Veröffentlichen geht erst mit Telefonnummer.** Sie gehört ins Impressum. Fehlt sie, bricht Netlify den Bau ab, und die bisherige Fassung bleibt online.
+- **CD-Bestellung ist noch gesperrt.** Sie öffnet sich von selbst, sobald in den Formularen Telefonnummer, Zahlungsart, Versandgebiet, Verpackung und bei jeder CD der Herausgeber stehen. Was fehlt, steht auf der Hilfeseite und beim Bauen im Protokoll.
 
 ## Aufbau
 - `inhalte/*.json`: alle Texte, Termine, CDs und Links. Nur das ändert Georg.
@@ -15,13 +16,14 @@ Die Website ist vollständig neu gestaltet: drei Räume, sechs Saiten (DESIGN.md
 - `statisch/`: Bilder, Hörproben, Schriften, Bearbeitungsseite. Wird unverändert übernommen.
 - `statisch/bearbeiten/config.yml`: die Formulare. Ein neues Feld immer hier, in `inhalte/` und in `vorlagen/` ergänzen.
 - `vorlagen/hilfe.mjs`: Anleitung für Georg und der Helfer für CD-Anfragen. Er benutzt dieselbe Belehrung wie die Website.
-- `bauen.mjs`: macht daraus `dist/`, einen normalen Website-Ordner für jeden Anbieter. Braucht nur Node, keine weiteren Pakete.
+- `bauen.mjs`: macht daraus `dist/`, einen normalen Website-Ordner für jeden Anbieter. Braucht nur Node, keine weiteren Pakete. Bilder und Aufnahmen gehen nur online, wenn sie auf einer Seite vorkommen.
+- `statisch/bearbeiten/stand.js`: zeigt nach dem Veröffentlichen, wann die neue Fassung online ist.
 
 Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne Veröffentlichung geht es mit `[skip ci]` in der Nachricht, oder mit `[skip netlify]`, wenn die Prüfung in echtem Safari laufen soll (`.github/workflows/safari.yml`, Nummer beim Durchlauf hochzählen).
 
 ## Mit Georg klären
-- [ ] Angaben für die CD-Bestellung: Telefonnummer, Zahlungsart, wohin er verschickt, bei jeder CD Label oder Hersteller
-- [ ] Hörproben: Bis alles geklärt ist, lassen sie sich mit einem Schalter ausblenden: CDs und Hörproben › Preis, Bestellung, Hörproben.
+- [ ] Telefonnummer fürs Impressum
+- [ ] Angaben für die CD-Bestellung: Zahlungsart, wohin er verschickt, womit er verpackt, bei jeder CD wer sie herausgegeben hat
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
 - [ ] Sind außer „Weihnachten“ alle CDs lieferbar?
 - [ ] ChamberJazz: Die Seite beschreibt ein Trio, die Konzertankündigung für Mai 2027 ein Quartett.
@@ -55,7 +57,7 @@ Die Prüfberichte liegen nur auf Nojos Rechner (`docs/PRUEFUNG.md`).
 | 24.12.2026 | CDs per E-Mail | kein Bezahlsystem | |
 | 24.12.2026 | Bestellen geht erst, wenn alle Pflichtangaben eingetragen sind | Pflichtangaben gehören vor die Bestellung | `fehltZumBestellen` in vorlagen/recht.mjs |
 | 24.12.2026 | Bearbeitungsseite liegt vollständig auf der eigenen Website | beim Öffnen gehen keine Daten an Fremde | `quelle/bearbeitung/` |
-| 24.12.2026 | Hörproben liegen auf der Website, statt Spotify einzubetten | keine Daten an Fremde, kein Cookie-Hinweis | Schalter im Formular |
+| 24.12.2026 | Hörproben liegen auf der Website, statt Spotify einzubetten | keine Daten an Fremde, kein Cookie-Hinweis | Schalter im Formular: CDs und Hörproben › Preis, Bestellung, Hörproben |
 | 24.12.2026 | Georg bearbeitet alles selbst, Anbieter noch offen | Wunsch von Nojo | Inhalte liegen als einfache Dateien vor |
 | 24.12.2026 | Testadresse bei Netlify, Speichern und Veröffentlichen getrennt | Gratis-Tarif reicht nur für höchstens 20 Veröffentlichungen im Monat | `skip_ci` in config.yml entfernen |
 | 24.12.2026 | Erst alles fertig bauen, dann Georg einladen und als Ganzes übergeben | Wunsch von Nojo | |

@@ -27,7 +27,10 @@ if (ART === "iphone") {
   const handys = Object.entries(alle).flatMap(([system, liste]) => liste.filter((d) => /^iPhone \d+$/.test(d.name)).map((d) => ({ ...d, system: +(/iOS-(\d+)/.exec(system)?.[1] || 0) }))).sort((a, b) => b.system - a.system || b.name.localeCompare(a.name, "de", { numeric: true }));
   geraet = handys[0];
   sag("Gerät:", geraet?.name, "iOS", String(geraet?.system));
-  execFileSync("xcrun", ["simctl", "bootstatus", geraet.udid, "-b"], { stdio: "ignore", timeout: 240000 });
+  // Der erste Start richtet das iPhone ein und dauert auf den Leihrechnern von GitHub manchmal zehn Minuten
+  const los = Date.now();
+  try { execFileSync("xcrun", ["simctl", "bootstatus", geraet.udid, "-b"], { stdio: "ignore", timeout: 840000 }); } catch (f) { sag("Start noch nicht gemeldet:", f.code || f.message); }
+  sag("Gestartet nach", Math.round((Date.now() - los) / 1000), "Sekunden");
   await oeffne("/links/");
   await warte(20000);
   ohneSteuerung("erster-start");
@@ -56,34 +59,41 @@ const bild = async (name) => {
   execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "70", ...(ART === "iphone" ? ["-Z", "1300"] : ["-Z", "1366"]), png, "--out", `${ORDNER}/${name}.jpg`], { stdio: "ignore" });
   fs.rmSync(png);
 };
-const auf = async (p) => { await wd("POST", `${s}/url`, { url: BASIS + p }); await js(`document.fonts.ready.then(() => 1)`); await warte(2600); };
+// Schreibt mit, was auf der Seite ankommt: So lässt sich ein langsamer Simulator von einem Fehler der Website unterscheiden
+const MITSCHRIFT = `(() => { if (window.__t) return 1; window.__t = []; for (const e of ["pointerdown", "pointerup", "pointercancel", "click", "contextmenu"]) addEventListener(e, (x) => __t.push(e + "@" + Math.round(performance.now()) + ">" + String(x.target?.closest?.("a,button")?.className ?? x.target?.nodeName).slice(0, 24)), { capture: true, passive: true }); return 1; })()`;
+const mitschrift = () => js("(window.__t || []).splice(0).join(\" \")");
+const auf = async (p) => { await wd("POST", `${s}/url`, { url: BASIS + p }); await js(`document.fonts.ready.then(() => 1)`); await js(MITSCHRIFT); await warte(2600); };
 const finger = ART === "mac" ? { type: "pointer", id: "maus", parameters: { pointerType: "mouse" } } : { type: "pointer", id: "finger", parameters: { pointerType: "touch" } };
 const tippe = async (wahl, nr = 0) => {
   const wo = await js(`(() => { const e = document.querySelectorAll(${JSON.stringify(wahl)})[${nr}]; if (!e) return null; const r = e.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 30) e.scrollIntoView({ block: "center", behavior: "instant" }); const n = e.getBoundingClientRect(); return [Math.round(n.x + n.width / 2), Math.round(n.y + n.height / 2)]; })()`);
   if (!wo) { sag("  fehlt:", wahl); return; }
   await warte(300);
+  if (ART === "iphone") { // Safaris eigener Klickbefehl: ein echter kurzer Tipp, auch wenn der Simulator lahmt
+    const e = (await wd("POST", `${s}/elements`, { using: "css selector", value: wahl }))[nr];
+    return wd("POST", `${s}/element/${Object.values(e)[0]}/click`, {});
+  }
   await wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: wo[0], y: wo[1] }, { type: "pointerDown", button: 0 }, { type: "pause", duration: 60 }, { type: "pointerUp", button: 0 }] }] });
 };
-const wische = (von, bis, y) => wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: von, y }, { type: "pointerDown", button: 0 }, ...[1, 2, 3, 4, 5, 6].map((i) => ({ type: "pointerMove", duration: 30, x: Math.round(von + ((bis - von) * i) / 6), y })), { type: "pointerUp", button: 0 }] }] });
+const wische = (von, bis, y) => wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: von, y }, { type: "pointerDown", button: 0 }, ...[1, 2, 3].map((i) => ({ type: "pointerMove", duration: 45, x: Math.round(von + ((bis - von) * i) / 3), y })), { type: "pointerUp", button: 0 }] }] });
 const durch = async (name) => { // Seite von oben bis unten
   const hoch = await js("innerHeight"), lang = await js("document.documentElement.scrollHeight");
   for (let y = 0, i = 0; y < lang && i < 18; y += Math.round(hoch * 0.88), i++) { await js(`(scrollTo({ top: ${y}, behavior: "instant" }), 1)`); await warte(750); await bild(`${name}-${String(i).padStart(2, "0")}`); }
 };
 const lage = () => js(`(() => { const d = document.documentElement; return { pfad: location.pathname, y: Math.round(scrollY), breite: innerWidth, hoehe: innerHeight, ueberlauf: d.scrollWidth - innerWidth, saiten: document.querySelectorAll(".welt .saitenspiel path").length, fehler: window.__fehler || "nicht erfasst" }; })()`);
 
-const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } catch (f) { sag(name, "GING NICHT:", f.message.slice(0, 300)); } };
+const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } catch (f) { sag(name, "GING NICHT:", f.message.slice(0, 300)); } const m = await mitschrift().catch(() => ""); if (m) sag("   angekommen:", m.slice(0, 600)); };
 try {
   if (ART === "mac") await wd("POST", `${s}/window/rect`, { x: 0, y: 0, width: 1366, height: 860 });
   // Kontrollseite ohne unsere Gestaltung: Bleibt auch sie leer, liegt es am Mac und nicht an der Website
   await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); return js("document.body.innerText"); });
   await schritt("Start", async () => { await auf("/"); await bild("start"); ohneSteuerung("start"); return lage(); });
-  await schritt("Saiten klingen", async () => { await tippe(".saitenton"); await warte(600); return js(`document.querySelector(".saitenton").getAttribute("aria-pressed")`); });
-  await schritt("Platte auflegen", async () => { await tippe(".held .knopf"); await warte(2200); await bild("platte"); return lage(); });
+  await schritt("Saiten klingen", async () => { await tippe(".saitenton"); await warte(600); return js(`document.querySelector(".saitenton").getAttribute("aria-pressed") + " markiert: " + (getSelection().toString().length)`); });
+  await schritt("Platte auflegen", async () => { await tippe(".held .knopf"); await warte(2200); await bild("platte"); ohneSteuerung("platte"); return lage(); });
   await schritt("Hörprobe", async () => { await tippe(".auslage .probe"); await warte(3800); await bild("hoerprobe"); return js(`(() => { const p = document.querySelector(".auslage .probe"); return p.className + " " + p.querySelector(".probe-zeit").textContent; })()`); });
   await schritt("Andere Welt", async () => { await tippe('.pille a[data-welt="2"]'); await warte(2200); await bild("social"); ohneSteuerung("social"); return { ...(await lage()), spieler: await js(`!document.querySelector(".spieler").hidden`) }; });
   await schritt("Zurück", async () => { await js("(history.back(), 1)"); await warte(2200); return lage(); });
-  await schritt("Pfeiltaste", async () => { await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return lage(); });
-  await schritt("Wischen", async () => { if (ART === "mac") return "nur iPhone"; await auf("/"); const h = await js("innerHeight"); await wische(330, 40, Math.round(h * 0.75)); await warte(1800); return lage(); });
+  await schritt("Pfeiltaste", async () => { if (ART === "iphone") { await tippe('.pille a[data-welt="0"]'); await warte(2200); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return { statt: "getippt", ...(await lage()) }; } await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return lage(); });
+  await schritt("Wischen", async () => { if (ART === "mac") return "nur iPhone"; await auf("/"); const h = await js("innerHeight"); await wische(330, 40, Math.round(h * 0.75)); await warte(1800); await bild("gewischt"); return lage(); });
   await schritt("Galerie", async () => { await auf("/chamberjazz/"); await tippe(".bildknopf"); await warte(1500); await bild("galerie"); const da = await js(`document.querySelector("dialog[open]")?.className`); await js(`(document.querySelector("dialog[open]")?.close(), 1)`); return da; });
   await schritt("Bestellzettel", async () => { await warte(600); await tippe("[data-bestellen]"); await warte(1600); await bild("bestellzettel"); return { ...(await lage()), zettel: await js(`document.querySelector("dialog[open]")?.className`) }; });
   for (const [p, n] of [["/", "seite-start"], ["/chamberjazz/", "seite-chamberjazz"], ["/social/", "seite-social"]]) await schritt(n, async () => { await auf(p); await durch(n); return lage(); });

@@ -9,9 +9,9 @@ import { fileURLToPath } from "node:url";
 const HIER = dirname(fileURLToPath(import.meta.url)), LEER = join(HIER, "leer.js");
 const BEHALTEN = /^(de|de-at|de-ch|en|en-gb|esm)$/; // esm ist das Datumsprogramm selbst
 
-// Weggelassen wird, was diese Website nicht braucht: andere Sprachen, Landkarten, PDF-Vorschau, Farben für Programmcode
+// Weggelassen wird, was diese Website nicht braucht: andere Sprachen, Landkarten, PDF-Vorschau, Farben für Programmcode, SVG-Verkleinerung
 function weglassen(id, von) {
-  if (/^(@shikijs\/|leaflet|terra-draw|pdfjs-dist)/.test(id)) return LEER;
+  if (/^(@shikijs\/|leaflet|terra-draw|pdfjs-dist|svgo)/.test(id)) return LEER;
   if (/\/locales\/[\w-]+\.json$/.test(id)) return /\/(de|en-US)\.json$/.test(id) ? null : LEER;
   const teil = /^\.\/([a-z]{1,3}(?:-[a-z]+)?)-[\w-]{8}\.js$/.exec(id);
   if (!teil || !von || BEHALTEN.test(teil[1])) return null;
@@ -28,7 +28,18 @@ function ohneStatusabfrage(code) {
   ersetzt++;
   return { code: code.replaceAll(STATUS, KEINE_STOERUNG), map: null };
 }
-function pruefen() { if (!ersetzt) this.error("Die Statusabfrage von Sveltia sieht jetzt anders aus: ohneStatusabfrage() anpassen."); }
+// Beim Löschen einer Datei lässt Sveltia den Vermerk [skip ci] weg, die Website würde sofort neu veröffentlicht. Hier sammelt auch das Löschen nur.
+const LOESCHEN = /(\w+)===`delete`\|\|\1===`deleteMedia`\|\|/;
+let gesammelt = 0;
+function loeschenSammelt(code) {
+  if (!LOESCHEN.test(code)) return null;
+  gesammelt++;
+  return { code: code.replace(LOESCHEN, ""), map: null };
+}
+function pruefen() {
+  if (!ersetzt) this.error("Die Statusabfrage von Sveltia sieht jetzt anders aus: ohneStatusabfrage() anpassen.");
+  if (gesammelt !== 1) this.error("Das Löschen von Dateien sieht in Sveltia jetzt anders aus: loeschenSammelt() anpassen.");
+}
 
 // Sammelt die Lizenztexte aller Bausteine, die wirklich im Ergebnis stecken
 function lizenzen(_, dateien) {
@@ -52,7 +63,7 @@ function lizenzen(_, dateien) {
 
 export default defineConfig({
   base: "./",
-  plugins: [{ name: "website", enforce: "pre", resolveId: weglassen, transform: ohneStatusabfrage, buildEnd: pruefen, generateBundle: lizenzen }],
+  plugins: [{ name: "website", enforce: "pre", resolveId: weglassen, transform: ohneStatusabfrage, buildEnd: pruefen, generateBundle: lizenzen }, { name: "sammeln", enforce: "pre", transform: loeschenSammelt }],
   build: {
     outDir: "../../statisch/bearbeiten/cms",
     emptyOutDir: true,

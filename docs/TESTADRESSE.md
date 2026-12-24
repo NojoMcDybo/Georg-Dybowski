@@ -25,16 +25,26 @@ Quellen: netlify.com/pricing, docs.netlify.com (How credits work, Billing FAQ), 
 6. **Erledigt. In Netlify hinterlegen** (meldet das Formular „can't be blank“, in jedes Feld einmal tippen und löschen)**:** Project configuration › Security › OAuth › „Install Provider“ › GitHub, dort Client ID und Schlüssel eintragen.
 7. **Georg einladen:** GitHub › Georg-Dybowski › Settings › Collaborators › „Add people“. Er bekommt damit Schreibrechte für dieses Repo. Vorher schaltet er in seinem Konto die Zwei-Faktor-Anmeldung ein (ANLEITUNG-GEORG.md): Wer in sein Konto kommt, kann die Website ändern.
 8. **Erledigt. Veröffentlichen-Adresse anlegen:** Netlify, in den Einstellungen unter Build hooks. Name `Bearbeitungsseite`, Zweig `neue-website`. Die Adresse ist wie ein Schlüssel: Wer sie kennt, kann Veröffentlichungen auslösen und Punkte verbrauchen.
-9. **Auf Georgs Gerät** unter `/bearbeiten/` anmelden und die Adresse einmal eintragen: Kontomenü › Einstellungen › Entwickler › Deploy-Hook › Hook-URL. Das gilt je Browser und muss nach dem Abmelden erneut gemacht werden.
+9. **Auf Georgs Computer** unter `/bearbeiten/` anmelden und die Adresse einmal eintragen: Kontomenü › Einstellungen › Entwickler › Deploy-Hook › Hook-URL. Das gilt je Browser und muss nach dem Abmelden erneut gemacht werden.
+   **Sein Handy** übernimmt beides auf einmal: am Computer Kontomenü › „Mit Mobilgerät anmelden“, dann den QR-Code mit der Handykamera scannen. In dem Code steckt die Anmeldung, also nicht abfotografieren und niemandem zeigen.
 10. **Nojos eigene Anmeldung wieder entfernen,** wenn die Tests fertig sind: auf der Bearbeitungsseite abmelden, dann https://github.com/settings/applications › „Website Georg Dybowski“ › Revoke. Die Anmeldung gilt für alle öffentlichen Repos des Kontos, nicht nur für dieses.
+
+## Wenn ein Gerät verloren geht
+1. GitHub › Settings › Developer settings › OAuth Apps › „Website Georg Dybowski“ › „Revoke all user tokens“. Danach ist niemand mehr angemeldet.
+2. In Netlify unter Build hooks die Adresse löschen und eine neue anlegen.
+3. Auf Georgs übrigen Geräten neu anmelden und die neue Adresse eintragen (Schritt 9).
+
+## Wenn eine Veröffentlichung scheitert
+Die bisherige Website bleibt online, und es kostet keine Punkte. Georg sieht auf der Bearbeitungsseite „Das hat nicht geklappt“. Der Grund steht in Netlify unter Deploys im Protokoll, meist fehlt eine Angabe fürs Impressum. Eine E-Mail verschickt Netlify dafür im Gratis-Tarif nicht.
 
 ## Danach testen
 - [x] Anmelden mit Nojos Konto (24.12.2026)
-- [ ] Georg kann sich anmelden.
+- [ ] Georg kann sich anmelden, am Computer und per QR-Code am Handy.
 - [ ] In Georgs GitHub-Konto ist „Keep my email addresses private“ an, sonst steht seine E-Mail-Adresse öffentlich an jeder Änderung.
 - [ ] Prüfen, ob die Anmeldung nach einem Tag abgelaufen ist (GitHub-Einstellung „Expire user access tokens“).
 - [x] Nach „Speichern“ entsteht in Netlify **keine** neue Veröffentlichung.
 - [x] Nach „Änderungen veröffentlichen“ steht die Änderung online. Falls nicht: Pfeil neben „Speichern“ › „Speichern und veröffentlichen“.
+- [ ] Vorschauen für fremde Änderungen sind in Netlify aus (Branches and deploy contexts › Deploy Previews). Gebraucht werden sie nicht.
 - [ ] Wartet eine Veröffentlichung in Netlify auf Freigabe, liegt es an Georgs GitHub-Konto. Dann die Regel für „Untrusted deploys“ prüfen.
 - [x] Ein großes Handyfoto wird beim Hochladen verkleinert (5,5 MB auf 76 KB, in der Übungsfassung).
 - [ ] Das Schild „Powered by Netlify“ ist noch da. Es gehört zum Gratis-Tarif.

@@ -28,16 +28,20 @@
 }
 .held-ganz{inset:0}
 @media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){
-  .held.held-cj{--f:min(50svh,108vw);height:auto;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(90% 46svh at 56% 40svh,#9A6238 0,#6B4226 34%,#3A2719 66%,#241A12 100%)}
+  /* Hochkant: Die Figuren werden nur so hoch, dass die Knöpfe über der Adressleiste liegen. Der längere Text steht darunter. */
+  .held.held-cj{--f:min(50svh,108vw,max(232px,100svh - clamp(116px,16svh,150px) - min(26.5vw,190px)*1.2 - 122px));height:auto;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(90% 46svh at 56% 40svh,#9A6238 0,#6B4226 34%,#3A2719 66%,#241A12 100%)}
   .held-cj::after{display:none}
   .held-cj .name{position:relative;top:auto;margin-top:clamp(116px,16svh,150px);font-size:min(26.5vw,190px);line-height:.8;text-align:left;padding-left:var(--rand)}
   .held-cj .name span{display:block}
   .held-cj .name span+span{padding-left:1.02em}
+  .held-cj .figur img{-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
   .held-cj .figur{bottom:auto;top:calc(clamp(116px,16svh,150px) + min(26.5vw,190px)*1.2)}
   .held-cj .figur-l{height:var(--f);left:calc(50vw - var(--f)*.86)}
   .held-cj .figur-r{height:calc(var(--f)*1.034);left:calc(50vw + var(--f)*.12);margin-top:calc(var(--f)*-.034)}
   .gespraech{top:calc(clamp(116px,16svh,150px) + min(26.5vw,190px)*1.2 + var(--f)*.42);height:calc(var(--f)*.24)}
-  .held-cj .held-text{position:relative;left:auto;bottom:auto;width:auto;margin-top:calc(var(--f) - min(26.5vw,190px)*.42);padding:26px var(--rand) 44px;background:linear-gradient(transparent,#241A12 24px)}
+  .held-cj .held-text{position:relative;left:auto;bottom:auto;width:auto;display:flex;flex-direction:column;margin-top:calc(var(--f) - min(26.5vw,190px)*.42);padding:14px var(--rand) 44px;background:linear-gradient(transparent,#241A12 24px)}
+  .held-cj .zeile{margin-bottom:0}
+  .held-cj .unter{order:1;margin-top:1.4rem}
 }
 
 /* Klang: drei Stimmen, die sich umeinander legen */

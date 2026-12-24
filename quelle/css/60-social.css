@@ -21,7 +21,10 @@
   .held.held-s{--f:clamp(560px,84svh,760px);height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
   .held-s .figur{inset:88px 0 auto;height:var(--f)}
   .held-s .flug{top:88px}
-  .held-s .held-text{position:relative;inset:auto;padding:calc(var(--f)*.33 + 162px) var(--rand) 56px}
+  .held-s .held-text{position:relative;inset:auto;display:flex;flex-direction:column;padding:calc(var(--f)*.33 + 162px) var(--rand) 56px}
+  .held-s .name{font-size:min(2.9rem,11.5vw)}
+  .held-s .profile-kurz{margin-top:1.3rem}
+  .held-s .unter{order:1;margin-top:1.4rem} /* erst die Wege zur Musik, dann der Text */
 }
 .flug{position:absolute;left:0;top:0;z-index:3}
 .flug li{position:absolute;left:0;top:0;width:clamp(120px,14.5vw,236px);will-change:transform}
@@ -42,8 +45,8 @@
 .held-cj .saitenton,.held-s .saitenton{left:auto;right:var(--rand)}
 @media (max-width:999px) and (max-height:500px) and (min-aspect-ratio:11/10){.saitenton span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.saitenton{padding:0;width:46px;min-height:46px;justify-content:center;bottom:16px}.held .fotonachweis{display:none}} /* Die Namen stehen auch im Seitenfuß */
 @media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){
-  .held-k .saitenton{bottom:auto;top:calc(min(53svh,128vw) - 66px)}
-  .held-cj .saitenton{bottom:auto;top:calc(clamp(116px,16svh,150px) + min(26.5vw,190px)*1.2 + min(50svh,108vw) - 96px);right:12px}
+  .held-k .saitenton{bottom:auto;top:calc(var(--p) - 66px)}
+  .held-cj .saitenton{bottom:auto;top:calc(clamp(116px,16svh,150px) + min(26.5vw,190px)*1.2 + var(--f) - 96px);right:12px}
   .held-s .saitenton{bottom:auto;top:44svh;right:14px}
   @media (max-width:760px){.held-s .saitenton{top:calc(clamp(560px,84svh,760px)*.33 + 110px)}}
   .saitenton span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

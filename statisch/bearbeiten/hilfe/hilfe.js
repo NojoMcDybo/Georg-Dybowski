@@ -44,6 +44,7 @@ Viel Freude beim Hören!
 ${daten.name}`;
   }
 
+  const ohneAngabe = () => daten.cds.filter((c, i) => c.offen && parseInt(document.getElementById(`cd-${i}`).value) > 0).map((c) => `„${c.titel}“`);
   // Eine vergessene Angabe soll nicht in der E-Mail landen: Kopieren geht erst, wenn alles ausgefüllt ist
   const luecken = (nr) => [
     ["welche CD", daten.cds.some((c, i) => parseInt(document.getElementById(`cd-${i}`).value) > 0), document.getElementById("cd-0")],
@@ -62,7 +63,11 @@ ${daten.name}`;
   document.addEventListener("click", async (e) => {
     const k = e.target.closest("[data-kopiere]");
     if (!k) return;
-    const feld = document.getElementById(k.dataset.kopiere), wort = k.querySelector("span"), nr = k.dataset.kopiere.slice(-1), fehlt = luecken(nr);
+    const feld = document.getElementById(k.dataset.kopiere), wort = k.querySelector("span"), nr = k.dataset.kopiere.slice(-1), antwort = k.dataset.kopiere.startsWith("antwort");
+    // Solange Pflichtangaben fehlen, geht kein Angebot raus
+    const gesperrt = daten.fehlt.length ? `Auf der Website fehlt noch: ${daten.fehlt.join(", ")}.` : ohneAngabe().length ? `Trag zuerst ein, wer diese CD herausgegeben hat: ${ohneAngabe().join(", ")}.` : "";
+    if (antwort && gesperrt) return void (document.getElementById(`luecke-${nr}`).textContent = `Noch nicht verschicken. ${gesperrt}`);
+    const fehlt = antwort ? luecken(nr) : [];
     if (fehlt.length) {
       const nachOben = Object.assign(document.createElement("a"), { href: "#helfer", textContent: "Nach oben zum Ausfüllen" });
       document.getElementById(`luecke-${nr}`).replaceChildren(`Oben fehlt noch: ${fehlt.map((l) => l[0]).join(", ")}. `, nachOben);

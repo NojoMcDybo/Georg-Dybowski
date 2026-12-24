@@ -76,7 +76,7 @@ singletons:
               - { name: titel, label: Titel, widget: string }
               - { name: mit, label: Von, widget: string, hint: "Zum Beispiel: Georg Dybowski & Fritz Roppel" }
               - { name: art, label: Besetzung für die Auswahl, widget: select, options: [ChamberJazz, Solo, Duo, Trio, Quartett], hint: ChamberJazz-Alben erscheinen auch auf der Seite von ChamberJazz. }
-              - { name: cover, label: Cover, widget: image, choose_url: false, media_folder: /statisch/bilder/alben, public_folder: /bilder/alben, hint: Am besten quadratisch. }
+              - { name: cover, label: Cover, widget: image, choose_url: false, accept: &fotos "image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif", media_folder: /statisch/bilder/alben, public_folder: /bilder/alben, hint: Am besten quadratisch. }
               - { name: text, label: Kurzer Text, widget: text, required: false }
               - { name: besetzung, label: "Wer spielt mit?", widget: string, required: false, hint: "Zum Beispiel: Georg Dybowski (Gitarre), Fritz Roppel (Kontrabass)" }
               - name: hoerproben
@@ -90,7 +90,8 @@ singletons:
                 fields:
                   - { name: titel, label: Name des Stücks, widget: string }
                   - { name: datei, label: Datei (MP3), widget: file, choose_url: false, accept: ".mp3,audio/mpeg", media_folder: /statisch/ton, public_folder: /ton, media_libraries: { default: { config: { max_file_size: 8000000 } } }, hint: "Eine MP3-Datei mit höchstens 90 Sekunden. Nur Aufnahmen hochladen, die du veröffentlichen darfst." }
-              - { name: hersteller, label: Label oder Hersteller, widget: string, required: false, hint: "Nur ausfüllen, wenn die CD nicht von dir selbst herausgegeben wurde: Name, Anschrift und E-Mail-Adresse. Steht dann auf dem Bestellzettel." }
+              - { name: herausgeber, label: "Wer hat die CD herausgegeben?", widget: select, required: false, options: [{ label: Ich selbst, value: selbst }, { label: Ein Label, value: label }], hint: "Vorgeschrieben beim Verkauf. Ohne diese Angabe steht bei der CD „Bald bestellbar“." }
+              - { name: hersteller, label: Label mit Anschrift, widget: string, required: false, hint: "Nur bei „Ein Label“: Name, Anschrift und E-Mail-Adresse. Steht dann auf dem Bestellzettel." }
               - { name: lieferbar, label: Noch lieferbar, widget: boolean, default: true, required: false, hint: Ausschalten zeigt „Ausverkauft“ statt des Bestellknopfs. }
               - { name: anhoeren, label: Link zum ganzen Album, widget: string, required: false, hint: "Zum Beispiel bei Apple Music oder Spotify", pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
       - name: allgemein
@@ -98,8 +99,9 @@ singletons:
         fields:
           - { name: preis, label: Preis je CD, widget: string, hint: "Endpreis, den Käufer wirklich zahlen." }
           - { name: versandhinweis, label: Hinweis zum Preis, widget: string }
-          - { name: zahlung, label: "Wie wird bezahlt?", widget: string, required: false, hint: "Vervollständigt den Satz „Bezahlt wird …“. Zum Beispiel: per Überweisung, bevor ich die CD verschicke. Bestellen kann man erst, wenn das hier, das Versandgebiet und deine Telefonnummer (Kontakt und Links) ausgefüllt sind." }
+          - { name: zahlung, label: "Wie wird bezahlt?", widget: string, required: false, hint: "Vervollständigt den Satz „Bezahlt wird …“. Zum Beispiel: per Überweisung, bevor ich die CD verschicke. Was zum Bestellen noch fehlt, steht in der Hilfe." }
           - { name: versandgebiet, label: "Wohin verschickst du?", widget: string, required: false, hint: "Vervollständigt den Satz „Ich verschicke …“. Im Ausland gelten eigene Regeln, deshalb ist „nur innerhalb Deutschlands“ am einfachsten." }
+          - { name: verpackung, label: Verpackung ist geklärt, widget: boolean, default: false, required: false, hint: "Erst einschalten, wenn du weißt, womit du verschickst. Was zu tun ist, steht in der Hilfe unter „Wenn jemand eine CD möchte“." }
           - { name: hoerproben_zeigen, label: Hörproben auf der Website, widget: boolean, default: true, required: false, hint: Ausschalten nimmt alle Hörproben von der Website. Die Dateien bleiben hier erhalten. }
           - { name: titel, label: Überschrift über den Platten, widget: string }
 
@@ -114,7 +116,7 @@ singletons:
           - { name: zeile, label: Kleine Zeile, widget: string }
           - { name: untertitel, label: Satz unter dem Namen, widget: string }
           - { name: motto, label: Motto, widget: string, required: false }
-          - &eigenesbild { name: eigenes_bild, label: Eigenes Titelfoto, widget: image, choose_url: false, required: false, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler, hint: "Leer lassen: Dann bleibt das gestaltete Titelbild mit den spielbaren Saiten." }
+          - &eigenesbild { name: eigenes_bild, label: Eigenes Titelfoto, widget: image, choose_url: false, accept: *fotos, required: false, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler, hint: "Leer lassen: Dann bleibt das gestaltete Titelbild mit den spielbaren Saiten." }
           - &eigenesbildfoto { name: eigenes_bild_foto, label: Eigenes Titelfoto von, widget: string, required: false, hint: Name der Fotografin oder des Fotografen. }
       - name: ueber
         label: Über mich
@@ -131,7 +133,7 @@ singletons:
             thumbnail: bild
             summary: "{{beschreibung}}"
             fields:
-              - { name: bild, label: Bild, widget: image, choose_url: false, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler }
+              - { name: bild, label: Bild, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler }
               - &beschreibung { name: beschreibung, label: "Was ist zu sehen?", widget: string, hint: Hilft blinden Menschen und Google. }
               - &fotovon { name: foto, label: Foto von, widget: string, required: false }
       - name: mitspieler
@@ -151,7 +153,7 @@ singletons:
               - { name: name, label: Name, widget: string }
               - { name: instrument, label: Instrument oder Besetzung, widget: string }
               - { name: text, label: Kurzer Text, widget: text, required: false }
-              - { name: bild, label: Bild, widget: image, choose_url: false, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler }
+              - { name: bild, label: Bild, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler }
               - *beschreibung
               - *fotovon
               - { name: cd, label: Passende CD, widget: string, required: false, hint: "Titel der CD. Dann erscheint ein Knopf, der sie auflegt." }
@@ -196,11 +198,11 @@ singletons:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: instrument, label: Instrument, widget: string }
-              - { name: bild, label: Bild, widget: image, choose_url: false, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz, hint: Am besten hochkant. }
+              - { name: bild, label: Bild, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz, hint: Am besten hochkant. }
               - { name: text, label: Kurzer Text, widget: text, required: false }
           - { name: musiker_foto, label: Fotos der Musiker von, widget: string, required: false }
           - { name: gast, label: Satz unter dem großen Gruppenbild, widget: string, required: false, hint: Leer lassen blendet das Gruppenbild aus. }
-          - { name: gastbild, label: Großes Gruppenbild, widget: image, choose_url: false, required: false, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz }
+          - { name: gastbild, label: Großes Gruppenbild, widget: image, choose_url: false, accept: *fotos, required: false, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz }
           - { name: gastbild_foto, label: Gruppenbild von, widget: string, required: false }
       - name: abende
         label: Besondere Abende
@@ -254,7 +256,7 @@ singletons:
             thumbnail: bild
             summary: "{{beschreibung}}"
             fields:
-              - { name: bild, label: Bild, widget: image, choose_url: false, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz }
+              - { name: bild, label: Bild, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz }
               - *beschreibung
               - *fotovon
 
@@ -299,7 +301,7 @@ singletons:
                   - { name: link, label: Link zum Video bei YouTube, widget: string, pattern: ["^https?://.+$", "Bitte mit https:// beginnen"] }
                   - { name: titel, label: Titel, widget: string, required: false, hint: Leer lassen übernimmt den Titel von YouTube. }
                   - { name: info, label: Zusatz, widget: string, required: false, hint: "Zum Beispiel: mit Andreas Heuser" }
-                  - { name: bild, label: Eigenes Vorschaubild, widget: image, choose_url: false, required: false, media_folder: /statisch/bilder/videos, public_folder: /bilder/videos, hint: Kann leer bleiben. }
+                  - { name: bild, label: Eigenes Vorschaubild, widget: image, choose_url: false, accept: *fotos, required: false, media_folder: /statisch/bilder/videos, public_folder: /bilder/videos, hint: Kann leer bleiben. }
       - name: neues
         label: Veröffentlichungen
         fields:
@@ -319,7 +321,7 @@ singletons:
               - { name: von, label: Von, widget: string, default: Georg Dybowski }
               - { name: typ, label: Art, widget: select, options: [Single, EP, Album], default: Single }
               - { name: datum, label: Erschienen am, widget: datetime, format: "YYYY-MM-DD", time_format: false }
-              - { name: bild, label: Cover, widget: image, choose_url: false, media_folder: /statisch/bilder/veroeffentlichungen, public_folder: /bilder/veroeffentlichungen }
+              - { name: bild, label: Cover, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/veroeffentlichungen, public_folder: /bilder/veroeffentlichungen }
               - { name: link, label: Link, widget: string, pattern: ["^https?://.+$", "Bitte mit https:// beginnen"] }
           - name: ausblenden
             label: Nicht zeigen
@@ -347,8 +349,8 @@ singletons:
           - { name: strasse, label: Straße (steht im Impressum), widget: string }
           - { name: ort, label: PLZ und Ort (steht im Impressum), widget: string }
           - { name: email, label: E-Mail-Adresse, widget: string, hint: Hier kommen Anfragen und CD-Bestellungen an. }
-          - { name: telefon, label: Telefon, widget: string, required: false, hint: "Steht dann im Kontakt, im Impressum und im Widerruf. Ohne Telefonnummer kann man auf der Website keine CDs bestellen, sie ist dafür vorgeschrieben." }
-          - { name: ustid, label: Umsatzsteuer- oder Wirtschafts-Identifikationsnummer, widget: string, required: false, hint: "Nur falls du eine hast, sie beginnt mit DE. Niemals die Steuernummer oder die Steuer-ID eintragen, die sind geheim.", pattern: ["^(DE ?[0-9]{9}(-[0-9]{5})?)?$", "Beginnt mit DE und hat neun Ziffern"] }
+          - { name: telefon, label: Telefon, widget: string, hint: "Vorgeschrieben im Impressum und beim CD-Verkauf. Steht auch im Kontakt. Es darf eine eigene Nummer nur für die Website sein." }
+          - { name: ustid, label: Umsatzsteuer- oder Wirtschafts-Identifikationsnummer, widget: string, required: false, hint: "Nur falls du eine hast, sie beginnt mit DE. Die Wirtschafts-Identifikationsnummer kommt über das Postfach bei ELSTER. Niemals die Steuernummer oder die Steuer-ID eintragen, die sind geheim.", pattern: ["^(DE ?[0-9]{9}(-[0-9]{5})?)?$", "Beginnt mit DE und hat neun Ziffern"] }
           - { name: einladung, label: Satz im Kontaktbereich, widget: text }
       - name: profile
         label: Profile
