@@ -21,7 +21,7 @@ beleben.push((welt) => {
     d.addEventListener("cancel", (e) => { e.preventDefault(); schliesse(); });
     d.addEventListener("keydown", (e) => { const r = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (r) { e.preventDefault(); gehe(r); } });
     let x0 = null, y0 = 0;
-    d.addEventListener("touchstart", (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    d.addEventListener("touchstart", (e) => { x0 = e.touches.length === 1 && !(visualViewport?.scale > 1.05) ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     d.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { e.preventDefault(); gehe(dx < 0 ? 1 : -1); } else if (dy > 80 && dy > Math.abs(dx) * 1.4) { e.preventDefault(); schliesse(); } });
   }
   function zeige(i) {
@@ -64,17 +64,19 @@ document.addEventListener("click", async (e) => {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || !window.HTMLDialogElement) return;
   e.preventDefault();
   try {
-    zettelText ||= await fetch(a.pathname).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status)))).then((t) => $(".bestellzettel", new DOMParser().parseFromString(t, "text/html")));
-  } catch { location.href = a.href; return; }
+    zettelText ||= await holeSeite(a.pathname).then((s) => $(".bestellzettel", s));
+  } catch (f) { if (!ohneNetz(f)) location.href = a.href; return; }
   if (!zettel) {
     zettel = document.body.appendChild(machen("dialog", "zettel kuenstler"));
     zettel.setAttribute("aria-label", "CD bestellen");
     zettel.addEventListener("click", (z) => { if (z.target === zettel || z.target.closest(".zu")) zuklappen(); });
     zettel.addEventListener("cancel", (z) => { z.preventDefault(); zuklappen(); });
   }
-  const inhalt = document.importNode(zettelText, true), eine = a.hash && $(`.bestellcds ${a.hash}`, inhalt);
+  const inhalt = document.importNode(zettelText, true), eine = a.hash && $(`.bestellcds #${CSS.escape(a.hash.slice(1))}`, inhalt);
   if (eine) { for (const li of $$(".bestellcds li", inhalt)) if (li !== eine) li.remove(); inhalt.classList.add("eine"); }
-  zettel.replaceChildren(knopfMit("zu", "Schließen", kreuz), inhalt);
+  const leiste = machen("div", "leiste"); // bleibt beim Rollen oben stehen, damit der Knopf nichts verdeckt
+  leiste.append($(".zeile", inhalt), knopfMit("zu", "Schließen", kreuz));
+  zettel.replaceChildren(leiste, inhalt);
   zettel.showModal();
   zettel.scrollTop = 0;
   if (!ruhig()) zettel.animate([{ transform: "translateY(60px) rotate(1.2deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 460, easing: AN });

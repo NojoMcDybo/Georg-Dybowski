@@ -87,7 +87,7 @@ ${daten}
 }
 
 // Schlichte Seiten: Rechtliches, Links, nicht gefunden
-export function schlicht({ titel, beschreibung, adresse, inhalt, opt, kontakt, klasse = "recht", welt = "kuenstler", sperren = true, navigation = true, extra = "" }) {
+export function schlicht({ titel, beschreibung, adresse, inhalt, opt, kontakt, klasse = "recht", welt = "kuenstler", sperren = true, navigation = true, extra = "", nachweis = "" }) {
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -101,7 +101,7 @@ ${navigation ? `<header class="insel" data-ton="${welt}">
 <main id="inhalt">
 ${inhalt}
 </main>
-${fuss(kontakt)}
+${fuss(kontakt, nachweis)}
 </body>
 </html>
 `;

@@ -19,6 +19,8 @@ const wd = async (methode, pfad, inhalt) => {
 
 // Bilder ohne Fernsteuerung: der echte Bildschirm mit den Leisten von Safari
 const ohneSteuerung = (name) => { try { ART === "iphone" ? execFileSync("xcrun", ["simctl", "io", geraet.udid, "screenshot", "--type=jpeg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }) : execFileSync("screencapture", ["-x", "-t", "jpg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }); } catch (f) { sag("Bildschirmfoto:", f.message.slice(0, 120)); } };
+// Der Simulator braucht nach dem Start eine Weile, bis er Adressen öffnet
+const oeffne = async (p) => { for (let i = 0; i < 8; i++) { try { execFileSync("xcrun", ["simctl", "openurl", geraet.udid, BASIS + p], { stdio: "ignore", timeout: 90000 }); return; } catch (f) { if (i === 7) throw f; await warte(10000); } } };
 let geraet;
 if (ART === "iphone") {
   const alle = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8" })).devices;
@@ -26,7 +28,7 @@ if (ART === "iphone") {
   geraet = handys[0];
   sag("Gerät:", geraet?.name, "iOS", String(geraet?.system));
   execFileSync("xcrun", ["simctl", "bootstatus", geraet.udid, "-b"], { stdio: "ignore", timeout: 240000 });
-  execFileSync("xcrun", ["simctl", "openurl", geraet.udid, BASIS + "/links/"], { stdio: "ignore", timeout: 120000 });
+  await oeffne("/links/");
   await warte(20000);
   ohneSteuerung("erster-start");
 }
@@ -38,7 +40,7 @@ for (let i = 0; i < 4 && !sitzung; i++) sitzung = await wd("POST", "/session", {
 if (!sitzung) {
   // Ohne Fernsteuerung bleiben die Bilder: jede Seite an ihren Sprungmarken
   if (ART === "iphone") for (const [p, n] of [["/", "start"], ["/#konzerte", "konzerte"], ["/#platten", "platten"], ["/#ueber", "ueber"], ["/#kontakt", "kontakt"], ["/#veranstalter", "veranstalter"], ["/chamberjazz/", "chamberjazz"], ["/chamberjazz/#klang", "klang"], ["/chamberjazz/#cj-platten", "cj-platten"], ["/chamberjazz/#einladen", "einladen"], ["/chamberjazz/#bilder", "bilder"], ["/social/", "social"], ["/social/#neu", "neu"], ["/social/#videos", "videos"], ["/social/#garden-gates", "garden-gates"], ["/social/#folgen", "folgen"], ["/bestellen/", "bestellen"]]) {
-    execFileSync("xcrun", ["simctl", "openurl", geraet.udid, BASIS + p], { stdio: "ignore", timeout: 60000 });
+    await oeffne(p);
     await warte(5000); ohneSteuerung(n);
   }
   fs.writeFileSync(`${ORDNER}/protokoll.txt`, protokoll.join("\n") + "\n");

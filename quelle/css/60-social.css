@@ -126,7 +126,7 @@
 .profile li{border-top:1.5px solid var(--linie)}
 .profile li:last-child{border-bottom:1.5px solid var(--linie)}
 .profil{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr) 30px;align-items:center;gap:16px;min-height:92px;padding:10px 0;text-decoration:none;transition:padding-left .45s var(--aus)}
-.profil>svg:first-child{width:28px;height:28px;color:var(--akzent)}
+.profil>svg:first-child{width:28px;height:28px;color:#fff} /* Zeichen der Plattformen nur in Schwarz oder Weiß */
 .profil b{font:italic 400 clamp(1.6rem,1.1rem + 2vw,3rem)/1 var(--titel);color:var(--schrift)}
 .profil span{color:var(--leise)}
 .profil .sym{width:26px;height:26px;color:var(--akzent)}

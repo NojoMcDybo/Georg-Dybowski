@@ -62,9 +62,10 @@ beleben.push((welt) => {
     const zurueck = blatt.scrollLeft > 4 && !ruhig(); // Das Stück beginnt vorn
     blatt.scrollTo({ left: 0, behavior: zurueck ? "smooth" : "instant" });
     const naechste = () => {
-      if (laeuft !== lauf || welt.hidden) return halt();
+      if (laeuft !== lauf) return;
+      if (welt.hidden || Musik.spielt) return halt();
       const n = noten[i++];
-      if (!n) return setTimeout(halt, 900);
+      if (!n) return setTimeout(() => laeuft === lauf && halt(), 900);
       const erste = n === $(".note", n.closest(".takt")), r = n.getBoundingClientRect(), b = blatt.getBoundingClientRect();
       if (r.left > b.right - b.width * 0.3 || r.left < b.left) blatt.scrollBy({ left: r.left - b.left - b.width * 0.35, behavior: ruhig() ? "instant" : "smooth" });
       schlage(n, erste ? 0.85 : 0.5);

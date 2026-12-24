@@ -19,5 +19,16 @@ function ansagen(text) {
   ansageFeld.textContent = "";
   setTimeout(() => (ansageFeld.textContent = text), 60);
 }
+// Ein kurzer Hinweis unten im Bild, wenn etwas nicht geklappt hat
+function meldung(text) {
+  $(".meldung")?.remove();
+  const m = document.body.appendChild(Object.assign(document.createElement("p"), { className: "meldung", textContent: text }));
+  m.setAttribute("aria-hidden", "true");
+  ansagen(text);
+  setTimeout(() => m.remove(), 4500);
+}
+// Eine andere Seite der Website im Hintergrund holen. Fehlt das Netz, gibt es einen Hinweis, statt die Seite mit der Musik zu verlassen.
+const holeSeite = (p) => fetch(p).catch(() => Promise.reject(new Error("Netz"))).then((a) => (a.ok ? a.text() : Promise.reject(new Error(a.status)))).then((t) => new DOMParser().parseFromString(t, "text/html"));
+const ohneNetz = (f) => { if (f.message !== "Netz") return false; meldung("Gerade keine Internetverbindung"); return true; };
 const naechsterTakt = () => new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 80); });
 const beiGroesse = (el, tun) => { let z; new ResizeObserver(() => { cancelAnimationFrame(z); z = requestAnimationFrame(tun); }).observe(el); };

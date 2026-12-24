@@ -109,10 +109,11 @@ class Saiten {
       if (Welten.schiebt) return void (vor = null);
       for (const x of e.getCoalescedEvents?.() || [e]) { const n = ort(x); if (vor) this.streiche(...vor, ...n); vor = n; }
     });
-    bereich.addEventListener("pointerdown", (e) => {
-      const [x, y] = vor = ort(e);
-      if (tippen && !e.target.closest("a,button")) tippen(x, y);
-    });
+    // Mit dem Finger zählt erst das Antippen. Wer nur über die Saiten scrollt, soll nicht plötzlich Ton haben.
+    let finger = false;
+    const tippe = (e) => { if (tippen && !e.target.closest("a,button")) tippen(...ort(e)); };
+    bereich.addEventListener("pointerdown", (e) => { vor = ort(e); finger = e.pointerType !== "mouse"; if (!finger) tippe(e); });
+    bereich.addEventListener("click", (e) => { if (finger) tippe(e); });
     for (const t of ["pointerleave", "pointercancel"]) bereich.addEventListener(t, () => { vor = null; });
   }
 }

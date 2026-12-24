@@ -15,6 +15,7 @@ function schieber(stelle, gleitend) {
 
 if (haupt) {
   const basis = haupt.dataset.basis, PFADE = [`${basis}chamberjazz/`, basis, `${basis}social/`], NAMEN = ["ChamberJazz", "Künstler", "Social"];
+  const weltVon = (p) => PFADE.indexOf(p.replace(/index\.html$/, ""));
   const punkte = $(".punkte"), knoepfe = $$("a", pille), rand = { l: $(".rand-l"), r: $(".rand-r") };
   const lagen = [0, 0, 0], menues = [], laedt = [];
 
@@ -24,8 +25,8 @@ if (haupt) {
   laedt[Welten.nr] = Promise.resolve(erste);
   history.scrollRestoration = "manual";
 
-  const lade = (i) => laedt[i] ||= fetch(PFADE[i]).then((a) => (a.ok ? a.text() : Promise.reject(new Error(a.status)))).then((t) => {
-    const seite = new DOMParser().parseFromString(t, "text/html"), el = document.adoptNode($(".welt", seite));
+  const lade = (i) => laedt[i] ||= holeSeite(PFADE[i]).then((seite) => {
+    const el = document.adoptNode($(".welt", seite));
     el.hidden = true;
     menues[i] = $(".punkte", seite).innerHTML;
     Welten.el[i] = el;
@@ -85,29 +86,39 @@ if (haupt) {
     else Welten.nr = ziel;
     lauf = null;
     Welten.schiebt = false;
+    tonDerInsel();
     beobachte(da);
     for (const f of Welten.beiWechsel) f(Welten.nr, da);
   }
 
-  let sperre = 0, weitWeg = true;
-  async function gehe(ziel, { anker = "", lage, verlauf = true, fokus = false } = {}) {
+  let sperre = 0, weitWeg = true, nachholen = false; // nachholen: Zurück wurde gedrückt, während noch eine Welt kam
+  async function gehe(ziel, { anker = "", lage, verlauf = true, fokus = false, sofort = false } = {}) {
     if (!PFADE[ziel] || ziel === Welten.nr || Welten.schiebt) return;
     Welten.schiebt = true;
     entspanne();
     try {
       await Promise.race([lade(ziel), new Promise((_, nein) => setTimeout(() => nein(new Error("Zeit")), 4000))]);
-    } catch { location.href = PFADE[ziel] + anker; return; }
-    merke();
-    if (verlauf) history.pushState({ lage: 0 }, "", PFADE[ziel] + anker);
+    } catch (f) {
+      Welten.schiebt = weitWeg = false;
+      if (nachholen) return folgeVerlauf();
+      if (!ohneNetz(f)) location.href = PFADE[ziel] + anker;
+      return;
+    }
+    if (nachholen) { Welten.schiebt = false; return folgeVerlauf(); }
+    clearTimeout(merkZeit);
+    if (verlauf) {
+      history.replaceState({ ...history.state, lage: scrollY }, "");
+      history.pushState({ lage: 0 }, "", PFADE[ziel] + anker);
+    }
     const neu = Welten.el[ziel];
     if (anker) { neu.hidden = false; const z = $(anker, neu); lage = z ? z.offsetTop : 0; neu.hidden = true; }
-    rahmen(ziel, true);
+    rahmen(ziel, !sofort);
     stelleDaneben(ziel, lage);
-    await naechsterTakt();
-    await gleiteZu(0, -lauf.r * lauf.breite, 950, GLEITEN);
+    if (!sofort) { await naechsterTakt(); await gleiteZu(0, -lauf.r * lauf.breite, 950, GLEITEN); }
     raeumeAuf(false);
     sperre = Date.now() + 1000;
     weitWeg = false;
+    if (nachholen) return folgeVerlauf();
     ansagen(knoepfe[ziel].textContent);
     if (fokus) { const u = $(anker ? `${anker} h2` : "h1", neu); if (u) { u.tabIndex = -1; u.focus({ preventScroll: true }); } }
     merke();
@@ -118,7 +129,7 @@ if (haupt) {
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
-    const u = new URL(a.href), ziel = u.origin === location.origin ? PFADE.indexOf(u.pathname) : -1;
+    const u = new URL(a.href), ziel = u.origin === location.origin ? weltVon(u.pathname) : -1;
     if (ziel < 0) return;
     if (ziel !== Welten.nr) { e.preventDefault(); gehe(ziel, { anker: u.hash, fokus: !a.closest(".insel,.rand") }); }
     else if (!u.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: ruhig() ? "instant" : "smooth" }); }
@@ -128,11 +139,17 @@ if (haupt) {
   // --- Zurück und Vor: jede Welt steht im Verlauf, jede Stelle merkt sich ihre Höhe ---
   let merkZeit;
   function merke() { clearTimeout(merkZeit); if (!Welten.schiebt || lauf) history.replaceState({ ...history.state, lage: scrollY }, ""); }
-  addEventListener("popstate", (e) => {
-    const ziel = PFADE.indexOf(location.pathname), lage = e.state?.lage;
+  function folgeVerlauf(sofort = false) {
+    nachholen = false;
+    const ziel = weltVon(location.pathname), lage = history.state?.lage;
     if (ziel < 0) return location.reload();
-    if (ziel !== Welten.nr) gehe(ziel, { verlauf: false, anker: lage == null ? location.hash : "", lage });
-    else if (lage != null) scrollTo({ top: lage, behavior: "instant" });
+    if (ziel !== Welten.nr) return gehe(ziel, { verlauf: false, anker: lage == null ? location.hash : "", lage, sofort });
+    if (lage != null) scrollTo({ top: lage, behavior: "instant" });
+  }
+  addEventListener("popstate", (e) => {
+    for (const f of $$("dialog[open]")) f.close();
+    // Hat der Browser den Übergang beim Zurückwischen schon selbst gezeigt, gleitet nichts ein zweites Mal
+    if (Welten.schiebt) nachholen = true; else folgeVerlauf(e.hasUAVisualTransition);
   });
 
   // --- Beim Scrollen: zweite Reihe einklappen, aktuellen Abschnitt zeigen, Ton der Insel anpassen ---
@@ -160,10 +177,12 @@ if (haupt) {
     }, { rootMargin: "-45% 0px -54% 0px" });
     ziele.forEach((z) => z && beob.observe(z));
   }
+  const tonDerInsel = () => { const el = Welten.el[Welten.nr]; insel.dataset.ton = $("[data-ton][data-oben='1']", el)?.dataset.ton || el.classList[1]; };
+  // Der Streifen, in dem die Insel schwebt. Er braucht eine echte Höhe, sonst meldet sich Safari nie.
   const tonBeob = new IntersectionObserver((e) => {
     for (const x of e) x.target.dataset.oben = x.isIntersecting ? "1" : "";
-    if (!Welten.schiebt) insel.dataset.ton = $("[data-ton][data-oben='1']", Welten.el[Welten.nr])?.dataset.ton || Welten.el[Welten.nr].classList[1];
-  }, { rootMargin: "-46px 0px -100% 0px" });
+    if (!Welten.schiebt) tonDerInsel();
+  }, { rootMargin: "-46px 0px -85% 0px" });
   beleben.push((welt) => $$("section[data-ton]", welt).forEach((s) => tonBeob.observe(s)));
 
   // --- Ränder: 70 Pixel breit, 0,72 Sekunden verweilen oder klicken, danach eine Sekunde Ruhe (alles wie im Prototyp) ---
@@ -212,9 +231,16 @@ if (haupt) {
 
   // --- Wischen: bewusst schwer auszulösen, es braucht Strecke oder deutliches Tempo. Der äußerste Rand gehört dem Browser. ---
   let w = null;
+  // Was der Finger hier schon bedient, schiebt keine Welt weg: Regler, Tonarm, Reihen zum Querrollen, Saiten, eine vergrößerte Seite
+  const gehoertAnderen = (ziel, t) => {
+    if (visualViewport?.scale > 1.05 || ziel.closest("input,.arm,.faecher,.notenblatt,.streifen,.kanal ul,.griffzone")) return true;
+    const cj = ziel.closest(".held-cj"), r = cj && $(".gespraech", cj)?.getBoundingClientRect();
+    return !!r?.height && t.clientY > r.top - 20 && t.clientY < r.bottom + 20;
+  };
   haupt.addEventListener("touchstart", (e) => {
+    if (w?.fest) return; // ein zweiter Finger oder der Handballen stört das Wischen nicht
     const t = e.touches[0];
-    w = e.touches.length > 1 || Welten.schiebt || t.clientX < 24 || t.clientX > innerWidth - 24 || e.target.closest(".spielbar,.notenblatt,.streifen,.faecher,[role=slider]") ? null : { x: t.clientX, y: t.clientY, dx: 0, zuletzt: [] };
+    w = e.touches.length > 1 || Welten.schiebt || t.clientX < 24 || t.clientX > innerWidth - 24 || gehoertAnderen(e.target, t) ? null : { x: t.clientX, y: t.clientY, dx: 0, zuletzt: [] };
   }, { passive: true });
   haupt.addEventListener("touchmove", (e) => {
     if (!w) return;
@@ -248,6 +274,7 @@ if (haupt) {
     } else schieber(Welten.nr, true);
     await gleiteZu(g.dx, weiter ? -lauf.r * lauf.breite : 0, klemme(rest * 1.1, 200, 520), AN);
     raeumeAuf(!weiter);
+    if (nachholen) folgeVerlauf();
   };
   haupt.addEventListener("touchend", loslassen);
   haupt.addEventListener("touchcancel", loslassen);
@@ -269,6 +296,7 @@ if (haupt) {
       for (const t of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(t, () => (selbst = true), { once: true, passive: true });
       document.fonts?.ready.then(() => requestAnimationFrame(() => selbst || hin()));
     }
+    merke();
   };
 }
 if (pille) {

@@ -12,6 +12,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { seiten } from "./vorlagen/seiten.mjs";
 import { fehlend, geladen, liste } from "./vorlagen/hilfen.mjs";
+import { fehltZumBestellen } from "./vorlagen/recht.mjs";
 import { veroeffentlichungen, videos } from "./vorlagen/neueste.mjs";
 
 const WURZEL = path.dirname(fileURLToPath(import.meta.url));
@@ -88,6 +89,8 @@ async function bauen() {
   if (PROBE) uebungsfassung(erzeugt, ordner);
   ablegen(erzeugt, ordner, (d) => stumm && d.startsWith("ton/"));
   for (const f of fehlend) console.warn(`Achtung, Datei fehlt und wird ausgelassen: ${f}`);
+  const offen = fehltZumBestellen(inhalte.kontakt, inhalte.cds);
+  if (offen.length) console.log(`CD-Bestellung noch gesperrt, es fehlt: ${offen.join(", ")}`);
   console.log(`Fertig: ${Object.keys(erzeugt).length} Seiten und Dateien erzeugt, ${inhalte.veroeffentlichungen.length} Veröffentlichungen (${vorher} fest eingetragen).`);
 }
 
@@ -105,10 +108,10 @@ function uebungsfassung(erzeugt, ordner) {
   await new Promise((fertig) => { const l = indexedDB.deleteDatabase("test-repo:sveltia-cms-test"); l.onsuccess = l.onerror = l.onblocked = fertig; });
   localStorage.uebungsstand = "${stand}";
 }
-await import("../bearbeiten/cms/sveltia-cms.js");
+await import("../bearbeiten/cms/start.js");
 `;
   for (const n of ["leiste.js", "leiste.css"]) erzeugt[`ausprobieren/${n}`] = lies(n);
-  erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace("cms/sveltia-cms.js", "laden.js");
+  erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace("cms/start.js", "laden.js");
 }
 
 const TYPEN = { ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".yml": "text/yaml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".ics": "text/calendar; charset=utf-8", ".wasm": "application/wasm" };

@@ -4,7 +4,9 @@ const Ton = {
   an: false, ctx: null, saiten: new Map(), hoerer: new Set(),
   bereit() {
     if (!this.ctx) {
-      const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const Klang = window.AudioContext || window.webkitAudioContext;
+      if (!Klang) return null; // sehr alte Browser: alles geht, nur die Saiten bleiben stumm
+      const c = this.ctx = new Klang();
       this.aus = c.createGain();
       this.aus.gain.value = 0.62;
       // Korpus: drei Eigenresonanzen einer Westerngitarre, dahinter ein kleiner Raum
@@ -22,6 +24,8 @@ const Ton = {
   },
   schalte(an) {
     this.an = an;
+    // Wer den Ton hier einschaltet, will ihn hören, auch wenn das iPhone stumm geschaltet ist (wie bei jeder Musik)
+    if (navigator.audioSession) navigator.audioSession.type = an ? "playback" : "auto";
     if (an) this.bereit();
     for (const f of this.hoerer) f(an);
   },
@@ -43,8 +47,9 @@ const Ton = {
     return puffer;
   },
   zupfe(midi, kraft = 0.6, spaeter = 0, seite = 0) {
-    if (!this.an) return;
-    const c = this.bereit(), q = c.createBufferSource(), g = c.createGain(), p = c.createStereoPanner?.(), filter = c.createBiquadFilter();
+    const c = this.an && this.bereit();
+    if (!c) return;
+    const q = c.createBufferSource(), g = c.createGain(), p = c.createStereoPanner?.(), filter = c.createBiquadFilter();
     q.buffer = this.saite(midi);
     filter.type = "lowpass";
     filter.frequency.value = 1400 + kraft * 5200;

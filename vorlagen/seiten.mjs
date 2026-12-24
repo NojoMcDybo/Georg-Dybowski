@@ -34,7 +34,7 @@ export function seiten(inhalte, opt) {
   const alle = liste(inhalte.termine.termine).map((t) => { const d = datum(t.beginn), id = `${d.iso}-${kennung(t.ort)}`; return { ...t, d, kennung: id, ics: `termine/${id}.ics` }; }).sort((a, b) => (a.beginn < b.beginn ? -1 : 1));
   const kommend = alle.filter((t) => t.d.iso >= tag);
   const frueher = [...alle.filter((t) => t.d.iso < tag).map((t) => ({ jahr: t.d.jahr, monat: t.d.monat, titel: t.titel, ort: t.ort })).reverse(), ...liste(inhalte["fruehere-konzerte"].konzerte)];
-  const neu = [...liste(inhalte.veroeffentlichungen)].sort((a, b) => (a.datum < b.datum ? 1 : -1));
+  const neu = [...liste(inhalte.veroeffentlichungen)].sort((a, b) => b.datum.localeCompare(a.datum) || /Garden Gates/.test(a.von) - /Garden Gates/.test(b.von)); // am selben Tag zuerst Georgs eigener Name
   const mit = { kommend, frueher, neu };
 
   // --- Angaben für Suchmaschinen ---
@@ -75,16 +75,16 @@ export function seiten(inhalte, opt) {
   fertig["bearbeiten/hilfe/index.html"] = schlicht({ klasse: "hilfe", adresse: "bearbeiten/hilfe/", opt, kontakt, titel: "Hilfe · So änderst du deine Website", beschreibung: "Anleitung für die Bearbeitungsseite.", inhalt: hilfe(inhalte), extra: HILFE_KOPF() });
 
   // Eine Seite für die Profil-Links bei Instagram, TikTok und Co.
-  const ziel = kommend[0];
+  const ziel = kommend[0], neuestes = neu.find((v) => v.datum <= tag) || neu[0];
   fertig["links/index.html"] = schlicht({
-    klasse: "links", adresse: "links/", opt, kontakt, navigation: false, sperren: false,
+    klasse: "links", adresse: "links/", opt, kontakt, navigation: false, sperren: false, nachweis: "Foto: Bettina Steinacker",
     titel: `${kontakt.name} · Musik und Links`, beschreibung: `${kontakt.name}, ${k.zeile}. Musik, Videos und Social Media auf einen Blick.`,
     inhalt: `<div class="linkkarte">
   <a class="linkbild" href="${pfad("")}">${bild("/bilder/start/georg-stehend.webp", { alt: `${kontakt.name} mit Gitarre`, sizes: "320px", sofort: true })}</a>
   <h1>${h(kontakt.name)}</h1><p>${h(k.zeile)}</p>
 </div>
 <ul class="linkliste">
-${neu[0] ? `<li>${extern(neu.find((v) => v.datum <= tag)?.link || neu[0].link, "linkzeile neu", `${bild((neu.find((v) => v.datum <= tag) || neu[0]).bild, { sizes: "56px" })}<span><small>Neu</small><b>${h((neu.find((v) => v.datum <= tag) || neu[0]).titel)}</b></span>${symbol("hinaus")}`)}</li>` : ""}
+${neuestes ? `<li>${extern(neuestes.link, "linkzeile neu", `${bild(neuestes.bild, { sizes: "96px" })}<span><small>Neu</small><b>${h(neuestes.titel)}</b><img class="abzeichen" src="${pfad("bilder/apple-music.svg")}" alt="Auf Apple Music anhören" width="140" height="40"></span>`)}</li>` : ""}
 ${ziel ? `<li><a class="linkzeile" href="${pfad("")}#konzerte">${symbol("kalender")}<span><small>Nächstes Konzert</small><b>${ziel.d.tag}. ${ziel.d.monatName} ${ziel.d.jahr}, ${h(ziel.ort)}</b></span>${symbol("pfeil")}</a></li>` : ""}
 ${[...liste(kontakt.plattformen), { name: "Garden Gates", info: "Ruhige Akustikgitarre", link: musik.gardengates_link, symbol: "Spotify" }].filter((p) => istLink(p.link)).map((p) => `<li>${extern(p.link, "linkzeile", `${marke(p.symbol || p.name)}<span><b>${h(p.name)}</b><small>${h(p.info)}</small></span>${symbol("hinaus")}`)}</li>`).join("\n")}
 <li><a class="linkzeile" href="${pfad("")}">${symbol("faecher")}<span><b>Website</b><small>Konzerte, Platten, ChamberJazz</small></span>${symbol("pfeil")}</a></li>

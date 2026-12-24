@@ -1,7 +1,7 @@
 /* Linke Welt: ChamberJazz */
 .held.held-cj{--h:min(max(600px,100svh),60vw);padding:0;height:var(--h);overflow:clip;background:radial-gradient(58% 62% at 63% 44%,#9A6238 0,#6B4226 34%,#3A2719 66%,#241A12 100%)}
 .held-cj::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#241A12);z-index:3;pointer-events:none}
-.held-cj .name{position:absolute;left:0;right:0;top:max(calc(var(--h)*.115),94px);z-index:1;text-align:center;white-space:nowrap;font-size:min(17.6vw,calc(var(--h)*.37));line-height:.9;letter-spacing:-.04em;font-weight:380;color:#F6E7D0}
+.held-cj .name{position:absolute;left:0;right:0;top:max(calc(var(--h)*.115),108px);z-index:1;text-align:center;white-space:nowrap;font-size:min(17.6vw,calc(var(--h)*.37));line-height:.9;letter-spacing:-.04em;font-weight:380;color:#F6E7D0}
 .held-cj .name span{display:inline-block}
 .gespraech{position:absolute;left:0;right:0;top:42.5%;height:17%;z-index:2}
 .saitenspiel{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -81,9 +81,9 @@
 @media (max-width:1000px){.cj-platten ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:52px}}
 @media (max-width:560px){.cj-platten ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:38px 18px}.cj-platten h3{margin-top:14px}.auflegen{max-width:340px}.auflegen-zeichen{right:8px;bottom:8px;width:44px;height:44px}}
 
-.abende li{display:grid;grid-template-columns:minmax(4.2em,1.1fr) minmax(0,3.4fr) minmax(0,2.6fr) minmax(0,4fr);gap:8px clamp(18px,3vw,56px);align-items:baseline;padding:26px 0;border-top:1.5px solid var(--linie)}
+.abende li{display:grid;grid-template-columns:minmax(6.4em,1.1fr) minmax(0,3.4fr) minmax(0,2.6fr) minmax(0,4fr);gap:8px clamp(18px,3vw,56px);align-items:baseline;padding:26px 0;border-top:1.5px solid var(--linie)}
 .abende li:last-child{border-bottom:1.5px solid var(--linie)}
-.abende .jahr{font:italic 380 clamp(2rem,1.3rem + 2vw,3.2rem)/1 var(--titel);color:var(--akzent)}
+.abende .jahr{white-space:nowrap;font:italic 380 clamp(2rem,1.3rem + 2vw,3.2rem)/1 var(--titel);color:var(--akzent)}
 @media (max-width:900px){.abende li{grid-template-columns:minmax(0,1fr);gap:5px}}
 
 .presse{display:grid;gap:clamp(48px,6vw,96px)}

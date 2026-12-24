@@ -9,7 +9,7 @@
   function schreiben() {
     const posten = daten.cds.map((c, i) => ({ ...c, n: Math.max(0, parseInt(document.getElementById(`cd-${i}`).value) || 0) })).filter((c) => c.n);
     const gesamt = posten.reduce((s, c) => s + c.n, 0) * daten.preis, hallo = `Hallo ${felder.vorname.value.trim() || "[Vorname]"},`;
-    const zeilen = posten.length ? posten.map((c) => `${c.n} × „${c.titel}“ (${c.mit})`).join("\n") : "[Anzahl] × [Titel der CD]";
+    const zeilen = posten.length ? posten.map((c) => `${c.n} × „${c.titel}“ (${c.mit})${c.hersteller ? `\n    Hersteller: ${c.hersteller}` : ""}`).join("\n") : "[Anzahl] × [Titel der CD]";
     const preis = `Gesamtpreis: ${posten.length ? euro(gesamt) : "[Preis] Euro"} ${daten.versand}`;
     eins.value = `${hallo}
 
@@ -20,6 +20,7 @@ ${preis}
 
 Zahlung: ${felder.zahlung.value.trim() || "[wie und wohin]"}
 Lieferung: ${felder.lieferung.value.trim() || "[wann]"} an die Adresse aus deiner E-Mail
+${posten.length && posten.every((c) => c.hersteller) ? "Verkäufer" : "Verkäufer und Hersteller"}: ${daten.name}, ${daten.anschrift}
 
 Mit deiner Zahlung nimmst du das Angebot an, erst damit kommt der Kaufvertrag zustande. Das Angebot gilt 14 Tage.
 
@@ -27,7 +28,6 @@ Für die CD gilt das gesetzliche Gewährleistungsrecht. Die amtliche Mitteilung 
 
 Viele Grüße
 ${daten.name}
-${daten.anschrift}
 
 ________________________________
 
@@ -44,7 +44,17 @@ Viel Freude beim Hören!
 ${daten.name}`;
   }
 
+  // Eine vergessene Angabe soll nicht in der E-Mail landen: Kopieren geht erst, wenn alles ausgefüllt ist
+  const luecken = (nr) => [
+    ["welche CD", daten.cds.some((c, i) => parseInt(document.getElementById(`cd-${i}`).value) > 0), document.getElementById("cd-0")],
+    ["der Vorname", felder.vorname.value.trim(), felder.vorname],
+    nr === "1" && ["wie bezahlt wird", felder.zahlung.value.trim(), felder.zahlung],
+    ["wann die CD ankommt", felder.lieferung.value.trim(), felder.lieferung],
+  ].filter((l) => l && !l[1]);
+
   form.addEventListener("input", (e) => {
+    for (const l of document.querySelectorAll(".luecke")) l.textContent = "";
+    for (const f of form.querySelectorAll("[aria-invalid]")) f.removeAttribute("aria-invalid");
     if (e.target === felder.zahlung) try { localStorage.setItem("zahlung", felder.zahlung.value); } catch { /* dann eben nicht */ }
     schreiben();
   });
@@ -52,7 +62,13 @@ ${daten.name}`;
   document.addEventListener("click", async (e) => {
     const k = e.target.closest("[data-kopiere]");
     if (!k) return;
-    const feld = document.getElementById(k.dataset.kopiere), wort = k.querySelector("span");
+    const feld = document.getElementById(k.dataset.kopiere), wort = k.querySelector("span"), nr = k.dataset.kopiere.slice(-1), fehlt = luecken(nr);
+    if (fehlt.length) {
+      const nachOben = Object.assign(document.createElement("a"), { href: "#helfer", textContent: "Nach oben zum Ausfüllen" });
+      document.getElementById(`luecke-${nr}`).replaceChildren(`Oben fehlt noch: ${fehlt.map((l) => l[0]).join(", ")}. `, nachOben);
+      for (const l of fehlt) l[2]?.setAttribute("aria-invalid", "true");
+      return;
+    }
     let gut = true;
     try { await navigator.clipboard.writeText(feld.value); } catch { feld.focus(); feld.select(); gut = false; }
     wort.textContent = gut ? "Kopiert" : "Markiert, jetzt Strg + C";

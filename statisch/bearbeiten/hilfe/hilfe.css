@@ -14,6 +14,19 @@
 .schritte .letzter,.schritte>li:first-child{grid-template-columns:minmax(0,1fr)}
 .schritte .letzter p,.schritte>li:first-child p{max-width:40em}
 .merke{margin-top:1.1em;padding:0!important;margin-left:58px;border-top:1.5px solid var(--saite);padding-top:.8em!important;color:var(--schrift)}
+.schritte .offen{margin-top:.7em}
+.noch{max-width:62em;margin-bottom:22px;padding:18px 22px;border-radius:12px;background:var(--saite-hell);color:#24170C}
+.hilfeseite .noch a{color:#24170C;text-decoration-color:currentColor}
+.einmal{max-width:62em;margin-bottom:26px}
+.einmal summary{min-height:44px;display:flex;align-items:center;gap:.6em;cursor:pointer;font-weight:600;color:var(--schrift);list-style:none}
+.einmal summary::-webkit-details-marker{display:none}
+.einmal summary::before{content:"+";font:300 1.6rem/1 var(--text);color:var(--akzent);width:.7em}
+.einmal[open] summary::before{content:"–"}
+.einmal p{margin-top:.6em}
+.antworten .luecke:empty{display:none}
+.luecke{font-weight:600;color:#8A2A12}
+.helfer{scroll-margin-top:100px}
+.hilfeseite [aria-invalid]{border:2px solid #8A2A12;background:#FFF6F1}
 .aufnahme{position:relative;border:1.5px solid var(--linie);border-radius:12px;background:#fafafa;box-shadow:0 24px 50px -30px rgba(42,53,44,.5)}
 .aufnahme img{width:100%;border-radius:11px}
 .ring{position:absolute;border:3px solid var(--saite);border-radius:10px;box-shadow:0 0 0 4px rgba(255,255,255,.75)}

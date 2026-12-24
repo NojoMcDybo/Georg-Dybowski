@@ -23,9 +23,10 @@ Quellen: netlify.com/pricing, docs.netlify.com (How credits work, Billing FAQ), 
    - Authorization callback URL: `https://api.netlify.com/auth/done`
    - Danach Client ID kopieren und mit „Generate a new client secret“ den Schlüssel erzeugen.
 6. **Erledigt. In Netlify hinterlegen** (meldet das Formular „can't be blank“, in jedes Feld einmal tippen und löschen)**:** Project configuration › Security › OAuth › „Install Provider“ › GitHub, dort Client ID und Schlüssel eintragen.
-7. **Georg einladen:** GitHub › Georg-Dybowski › Settings › Collaborators › „Add people“. Er bekommt damit Schreibrechte für dieses Repo.
+7. **Georg einladen:** GitHub › Georg-Dybowski › Settings › Collaborators › „Add people“. Er bekommt damit Schreibrechte für dieses Repo. Vorher schaltet er in seinem Konto die Zwei-Faktor-Anmeldung ein (ANLEITUNG-GEORG.md): Wer in sein Konto kommt, kann die Website ändern.
 8. **Erledigt. Veröffentlichen-Adresse anlegen:** Netlify, in den Einstellungen unter Build hooks. Name `Bearbeitungsseite`, Zweig `neue-website`. Die Adresse ist wie ein Schlüssel: Wer sie kennt, kann Veröffentlichungen auslösen und Punkte verbrauchen.
 9. **Auf Georgs Gerät** unter `/bearbeiten/` anmelden und die Adresse einmal eintragen: Kontomenü › Einstellungen › Entwickler › Deploy-Hook › Hook-URL. Das gilt je Browser und muss nach dem Abmelden erneut gemacht werden.
+10. **Nojos eigene Anmeldung wieder entfernen,** wenn die Tests fertig sind: auf der Bearbeitungsseite abmelden, dann https://github.com/settings/applications › „Website Georg Dybowski“ › Revoke. Die Anmeldung gilt für alle öffentlichen Repos des Kontos, nicht nur für dieses.
 
 ## Danach testen
 - [x] Anmelden mit Nojos Konto (24.12.2026)

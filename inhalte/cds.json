@@ -2,6 +2,8 @@
   "titel": "Leg eine Platte auf.",
   "preis": "15 €",
   "versandhinweis": "inklusive aller Steuern, Porto und Versand",
+  "zahlung": "",
+  "versandgebiet": "nur innerhalb Deutschlands",
   "hoerproben_zeigen": true,
   "cds": [
     {

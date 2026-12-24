@@ -30,6 +30,11 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+[[headers]]
+  for = "/bearbeiten/cms/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Bilder und Hörproben kann Georg unter gleichem Namen austauschen: einen Tag behalten, dann nachfragen.
 [[headers]]
   for = "/bilder/*"

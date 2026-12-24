@@ -11,7 +11,8 @@ const Musik = {
 
   // Aus einem Klick heraus: Der Browser erlaubt Ton nur, wenn play() sofort kommt. Deshalb läuft das Stück
   // schon stumm los, während die Platte noch fliegt, und beginnt hörbar von vorn, sobald die Nadel aufsetzt.
-  async starte(nr, probe = 0, { quelle, ab = 0 } = {}) {
+  // vonSelbst: Das nächste Stück beginnt, während jemand woanders liest. Dann rollt die Seite nicht zum Plattenspieler zurück.
+  async starte(nr, probe = 0, { quelle, ab = 0, vonSelbst = false } = {}) {
     const platte = this.platten[nr], stueck = platte?.proben[probe], lauf = ++this.lauf, neu = nr !== this.nr, a = this.audio;
     if (!platte) return;
     if (stueck) {
@@ -24,14 +25,14 @@ const Musik = {
     const vorher = this.nr;
     this.nr = nr;
     this.melde();
-    const d = this.dreher, amTisch = d?.waehlbar();
-    if (amTisch) d.insBild();
+    const d = this.dreher, amTisch = d?.waehlbar() && (!vonSelbst || d.imBild);
+    if (amTisch && !vonSelbst) d.insBild();
     if (neu) {
       if (amTisch) d.nimmAb(vorher);
       else zeigeSpieler(true);
       await fliege(nr, quelle || (() => $(".spieler").getBoundingClientRect()), amTisch ? d.ort : () => $(".spieler-platte").getBoundingClientRect(), { drehung: -32 });
+      if (this.nr === nr) d?.lege(nr); // auch nach einem Doppelklick oder Ladefehler liegt die Platte dann auf
       if (lauf !== this.lauf) return;
-      d?.lege(nr);
     }
     if (!stueck) return this.melde();
     if (amTisch) await d.setzeNadel(probe, ab);
@@ -48,8 +49,8 @@ const Musik = {
   wechseln() { if (this.probe < 0) return; if (this.audio.paused) { this.lausche(); this.audio.play().catch(() => {}); this.schwinge(); } else this.audio.pause(); },
   weiter() {
     const p = this.platten[this.nr];
-    if (p?.proben[this.probe + 1]) return this.starte(this.nr, this.probe + 1);
-    for (let i = 1; i <= this.platten.length; i++) { const n = (this.nr + i) % this.platten.length; if (this.platten[n].proben.length) return this.starte(n, 0); }
+    if (p?.proben[this.probe + 1]) return this.starte(this.nr, this.probe + 1, { vonSelbst: true });
+    for (let i = 1; i <= this.platten.length; i++) { const n = (this.nr + i) % this.platten.length; if (this.platten[n].proben.length) return this.starte(n, 0, { vonSelbst: true }); }
   },
   aus() { this.lauf++; this.audio.pause(); this.probe = -1; this.melde(); },
   springe(anteil) { if (this.probe >= 0 && this.audio.duration) this.audio.currentTime = klemme(anteil, 0, 0.999) * this.audio.duration; },
@@ -97,8 +98,8 @@ const Musik = {
   },
 };
 for (const e of ["play", "pause"]) Musik.audio.addEventListener(e, () => Musik.melde());
-Musik.audio.addEventListener("ended", () => { const p = Musik.platten[Musik.nr]; if (p?.proben[Musik.probe + 1]) Musik.starte(Musik.nr, Musik.probe + 1); else Musik.aus(); });
-Musik.audio.addEventListener("error", () => { if (Musik.audio.src) Musik.aus(); });
+Musik.audio.addEventListener("ended", () => { const p = Musik.platten[Musik.nr]; if (p?.proben[Musik.probe + 1]) Musik.starte(Musik.nr, Musik.probe + 1, { vonSelbst: true }); else Musik.aus(); });
+Musik.audio.addEventListener("error", () => { if (Musik.audio.src) { Musik.aus(); meldung("Die Hörprobe lädt gerade nicht"); } });
 
 // Eine Schallplatte mit dem Cover als Etikett
 function scheibe(nr) {

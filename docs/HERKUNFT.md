@@ -16,7 +16,7 @@ Die Rechte liegen laut Nojo vor (24.12.2026). Der Name steht am Bild oder am Sei
 ## Musik, Cover, Videobilder
 | Was | Quelle | Rechte |
 |---|---|---|
-| Hörproben in `ton/` | Prototyp und Georgs CDs | eigene Aufnahmen. **Offen: GEMA**, siehe STAND.md |
+| Hörproben in `ton/` | Prototyp und Georgs CDs, auf 90 Sekunden gekürzt | Aufnahmen von Georgs CDs, mit einem Schalter im Formular ausblendbar |
 | CD-Cover in `alben/` | Prototyp | von Georg |
 | Cover in `veroeffentlichungen/` | Apple Music, Angaben von itunes.apple.com | Georgs Veröffentlichungen. Apple erlaubt sie als Hinweis neben dem Abzeichen, nicht für den eigenen CD-Verkauf |
 | Bilder in `videos/` | Georgs YouTube-Kanäle | seine Videos |
@@ -24,12 +24,12 @@ Die Rechte liegen laut Nojo vor (24.12.2026). Der Name steht am Bild oder am Sei
 ## Schrift, Zeichen, Programme
 | Was | Quelle | Lizenz |
 |---|---|---|
-| Fraunces, Instrument Sans | Google Fonts, auf die nötigen Zeichen verkleinert | SIL Open Font License 1.1, Text in `statisch/schriften/` |
+| Fraunces (`titel.woff2`), Instrument Sans (`text.woff2`) | Google Fonts, auf die nötigen Zeichen verkleinert. In Fraunces sind die schlichten Formen von b, d, h, k, l, v, w und & (Stilsatz ss01) zum Standard gemacht | SIL Open Font License 1.1, Text in `statisch/schriften/` |
 | Symbole, Plattenspieler, Gartentor, Website-Symbol, Saitenklang | für diese Website gezeichnet und programmiert | eigen |
-| Zeichen von Spotify, YouTube und anderen in `symbole.json` | aus Georgs bisheriger Linkseite | Marken der Anbieter, nur als Link zu Georgs Profil |
+| Zeichen von Spotify, YouTube und anderen in `symbole.json` | aus Georgs bisheriger Linkseite | Marken der Anbieter, nur als Link zu Georgs Profil, einfarbig schwarz oder weiß |
 | Abzeichen „Auf Apple Music anhören“ | Apple, `bilder/apple-music.svg` | Apple-Richtlinien: unverändert, mindestens 30 Pixel hoch |
 | Mitteilung „Gesetzliche Gewährleistung“ in `recht/` | EU, Durchführungsverordnung (EU) 2025/1960 | amtlich, muss unverändert bleiben |
-| Bearbeitungsseite Sveltia CMS 5.21.0 | npm, @sveltia/cms | MIT, Text in `statisch/bearbeiten/cms/LICENSE.txt` |
+| Bearbeitungsseite Sveltia CMS 5.21.0 | npm, @sveltia/cms, selbst zusammengebaut in `quelle/bearbeitung/`: ohne Landkarten, PDF-Vorschau, weitere Sprachen und Statusabfrage bei GitHub | MIT. Lizenzen aller Bausteine in `statisch/bearbeiten/cms/LICENSE.txt`, darunter libheif und libde265 (LGPL 3) für iPhone-Fotos |
 
 ## Texte
 Texte und Pressezitate stammen aus dem Prototyp und von Georgs alten Seiten dybomusic.de und chamberjazz. Pressestimmen bleiben kurze Zitate mit Quelle.

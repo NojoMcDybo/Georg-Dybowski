@@ -152,7 +152,8 @@ beleben.push((welt) => {
     k.append(scheibe(nr), b);
     return li;
   });
-  let sicht = alle, fokus = -1, wartet, rollt = false, offen = false, gemessen = 0;
+  let sicht = alle, fokus = -2, wartet, // -1: keine Hülle vorn, -2: noch nicht eingerichtet
+     rollt = false, offen = false, gemessen = 0;
   const klein = matchMedia("(max-width:899px),(hover:none)");
 
   function lege() {
@@ -254,9 +255,10 @@ beleben.push((welt) => {
     const passt = (nr) => !chip.dataset.art || Musik.platten[nr].art === chip.dataset.art;
     for (const li of $$(".plattenliste .platte", teil)) li.hidden = !passt(li.dataset.nr);
     alle.forEach((li) => { li.hidden = !passt(li.dataset.nr); });
-    fokus = -1;
+    sicht[fokus]?.classList.remove("lugt");
+    fokus = -2;
     sicht = alle.filter((li) => !li.hidden);
-    if (rollt) { f.scrollLeft = 0; fokus = -1; }
+    if (rollt) f.scrollLeft = 0;
     messen();
     if (!rollt) zeige(-1);
     beschrifte();

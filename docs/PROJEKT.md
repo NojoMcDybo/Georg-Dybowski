@@ -22,7 +22,7 @@ Eigener Stil, siehe DESIGN.md. Die Navigation des Prototyps bleibt.
 - [x] Geld: CD-Verkauf an Privatleute
 - [x] Daten anderer: Lieferadressen per E-Mail
 - [x] Fremde Bilder: Fotografen
-- [ ] Musik: Hörproben und GEMA
+- [ ] Musik: Hörproben
 
 ## Kosten
 Einmalig 0 € · Laufend: Domain wie bisher, Hosting im Gratis-Tarif

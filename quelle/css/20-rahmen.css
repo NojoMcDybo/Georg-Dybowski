@@ -1,9 +1,9 @@
 /* Navigation aus dem Prototyp: die Pille mit den drei Welten, darunter die Abschnitte der Welt, in der man gerade ist. */
 .insel{position:fixed;top:calc(18px + env(safe-area-inset-top));left:50%;z-index:80;transform:translateX(-50%);max-width:calc(100vw - 20px);padding:5px;border-radius:27px;background:var(--glas);border:1px solid var(--glas-rand);color:var(--schrift);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 34px -14px rgba(20,14,6,.45);transition:background-color .6s,border-color .6s,color .6s}
 .insel[data-ton=kuenstler]{--glas:rgba(255,253,248,.88);--glas-rand:rgba(46,61,48,.16);--schrift:#2A352C;--knopf:#2E3D30;--knopf-schrift:#F3ECE0}
-.insel[data-ton=gruen]{--glas:rgba(29,40,31,.66);--glas-rand:rgba(255,255,255,.18);--schrift:#F3ECE0;--knopf:#F3ECE0;--knopf-schrift:#26332A}
-.insel[data-ton=chamberjazz]{--glas:rgba(38,27,18,.7);--glas-rand:rgba(255,255,255,.17);--schrift:#F6ECDD;--knopf:#E2A85C;--knopf-schrift:#24170C}
-.insel[data-ton=social]{--glas:rgba(22,26,17,.68);--glas-rand:rgba(255,255,255,.17);--schrift:#F0EADB;--knopf:#A9C592;--knopf-schrift:#14170F}
+.insel[data-ton=gruen]{--glas:rgba(29,40,31,.82);--glas-rand:rgba(255,255,255,.18);--schrift:#F3ECE0;--knopf:#F3ECE0;--knopf-schrift:#26332A}
+.insel[data-ton=chamberjazz]{--glas:rgba(38,27,18,.82);--glas-rand:rgba(255,255,255,.17);--schrift:#F6ECDD;--knopf:#E2A85C;--knopf-schrift:#24170C}
+.insel[data-ton=social]{--glas:rgba(22,26,17,.82);--glas-rand:rgba(255,255,255,.17);--schrift:#F0EADB;--knopf:#A9C592;--knopf-schrift:#14170F}
 .pille{position:relative;display:flex;gap:2px}
 .pille a{position:relative;z-index:1;flex:1 0 auto;text-align:center;padding:10px 17px;border-radius:999px;font-size:.92rem;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none;transition:color .5s}
 .pille a[aria-current]{color:var(--knopf-schrift);background:var(--knopf)}
@@ -41,6 +41,10 @@
 }
 
 /* Mini-Spieler: erscheint, sobald der Plattenspieler aus dem Bild ist */
+/* Kurzer Hinweis, wenn etwas nicht geklappt hat (meldung in 10-helfer.js) */
+.meldung{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:999px;background:#1D281F;color:#F3ECE0;font-weight:600;font-size:.95rem;line-height:1.35;text-align:center;box-shadow:0 0 0 1.5px rgba(243,236,224,.4),0 16px 40px -12px rgba(10,8,4,.6);animation:meldung .4s var(--aus) backwards}
+.mit-spieler .meldung{bottom:calc(92px + env(safe-area-inset-bottom))}
+@keyframes meldung{from{opacity:0;transform:translateY(14px)}}
 .spieler{position:fixed;left:50%;translate:-50% 0;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom));z-index:75;display:flex;align-items:center;gap:4px;max-width:min(430px,calc(100vw - 28px));padding:7px 10px 7px 7px;border-radius:999px;background:#1D281F;color:#F3ECE0;box-shadow:0 16px 40px -12px rgba(10,8,4,.6);overflow:hidden}
 .spieler-platte{flex:none;width:52px;height:52px;border-radius:50%}
 .spieler .scheibe{width:52px;height:52px}

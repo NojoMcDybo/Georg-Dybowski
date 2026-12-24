@@ -36,7 +36,7 @@ beleben.push((welt) => {
   welt.append(svg);
   const zone = figur.appendChild(Object.assign(document.createElement("div"), { className: "griffzone" }));
   function messen() {
-    if (welt.hidden || !welt.offsetWidth) return;
+    if (welt.hidden || !welt.offsetWidth || welt.classList.contains("geht")) return;
     const w = welt.getBoundingClientRect(), f = figur.getBoundingClientRect(), m = f.height / hoch, l = f.left - w.left, o = f.top - w.top, verbunden = breit.matches && !!tab?.offsetParent;
     $(".konzerte", welt).classList.toggle("verbunden", verbunden);
     let unten = o + f.height;
@@ -108,7 +108,7 @@ beleben.push((welt) => {
   const WEIT = [[1, 0.665], [3, 0.5], [5, 0.365], [1, 0.25], [3, 0.065]], ENG = [[1, 0.62], [3, 0.47], [2, 0.33]];
   let bahn = [], plaetze = WEIT;
   function messen() {
-    if (welt.hidden || !figur.offsetWidth) return;
+    if (welt.hidden || !figur.offsetWidth || welt.classList.contains("geht")) return;
     const w = figur.getBoundingClientRect(), b = bild.getBoundingClientRect(), stil = getComputedStyle(bild), m = Math.max(b.width / FOTO[0], b.height / FOTO[1]);
     const [px, py] = stil.objectPosition.split(" ").map((v) => parseFloat(v) / 100), dx = b.left - w.left + (b.width - FOTO[0] * m) * px, dy = b.top - w.top + (b.height - FOTO[1] * m) * py;
     bahn = SAITEN.map(([x1, y1, x2, y2]) => { const weiter = 1.25; return [dx + x1 * m, dy + y1 * m, dx + (x1 + (x2 - x1) * weiter) * m, dy + (y1 + (y2 - y1) * weiter) * m]; });

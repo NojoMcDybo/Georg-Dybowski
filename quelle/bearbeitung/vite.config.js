@@ -20,6 +20,16 @@ function weglassen(id, von) {
   return existsSync(datei) && /weekdays/.test(readFileSync(datei, "utf8")) ? LEER : null;
 }
 
+// Sveltia fragt beim Öffnen, ob GitHub gerade gestört ist. Damit dabei nichts an fremde Server geht, bekommt es immer dieselbe Antwort.
+const STATUS = "https://www.githubstatus.com/api/v2/status.json", KEINE_STOERUNG = 'data:application/json,{"status":{"indicator":"none"}}';
+let ersetzt = 0;
+function ohneStatusabfrage(code) {
+  if (!code.includes(STATUS)) return null;
+  ersetzt++;
+  return { code: code.replaceAll(STATUS, KEINE_STOERUNG), map: null };
+}
+function pruefen() { if (!ersetzt) this.error("Die Statusabfrage von Sveltia sieht jetzt anders aus: ohneStatusabfrage() anpassen."); }
+
 // Sammelt die Lizenztexte aller Bausteine, die wirklich im Ergebnis stecken
 function lizenzen(_, dateien) {
   const pakete = new Set();
@@ -35,17 +45,19 @@ function lizenzen(_, dateien) {
   }
   const schriften = join(HIER, "node_modules/@sveltia/cms/npm/assets");
   for (const n of readdirSync(schriften).filter((n) => n.endsWith(".LICENSE.txt"))) teile.push(`Schrift ${n.replace(".LICENSE.txt", "")}\n\n${readFileSync(join(schriften, n), "utf8").trim()}`);
+  // Im Paket von Sveltia stecken weitere Bausteine schon fertig verpackt. Nach einer neuen Fassung diese Liste erneuern.
+  teile.push(readFileSync(join(HIER, "lizenzen-eingebaut.txt"), "utf8").trim());
   this.emitFile({ type: "asset", fileName: "LICENSE.txt", source: teile.join(`\n\n${"=".repeat(72)}\n\n`) + "\n" });
 }
 
 export default defineConfig({
   base: "./",
-  plugins: [{ name: "website", enforce: "pre", resolveId: weglassen, generateBundle: lizenzen }],
+  plugins: [{ name: "website", enforce: "pre", resolveId: weglassen, transform: ohneStatusabfrage, buildEnd: pruefen, generateBundle: lizenzen }],
   build: {
     outDir: "../../statisch/bearbeiten/cms",
     emptyOutDir: true,
     sourcemap: false,
     chunkSizeWarningLimit: 4000,
-    rolldownOptions: { input: "main.js", output: { entryFileNames: "sveltia-cms.js" } },
+    rolldownOptions: { input: "main.js", output: { entryFileNames: "start.js" } },
   },
 });

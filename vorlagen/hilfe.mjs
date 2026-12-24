@@ -1,7 +1,7 @@
 // Hilfeseite für Georg unter /bearbeiten/hilfe/: So ändert er die Website, und so beantwortet er eine CD-Anfrage.
 // Adresse, Preis und Belehrung kommen aus denselben Quellen wie auf der Website und veralten deshalb nie.
 import { h, pfad, liste, bild, symbol, zeile, mailto } from "./hilfen.mjs";
-import { widerruf } from "./recht.mjs";
+import { widerruf, fehltZumBestellen } from "./recht.mjs";
 
 const formular = (n) => `${pfad("bearbeiten/")}#/collections/_singletons/entries/${n}`;
 const BEREICHE = [
@@ -17,8 +17,8 @@ const FAELLE = [
   ["Ein neues Konzert", "termine", "Klicke auf „Termin hinzufügen“. Titel, Datum und Ort genügen. Der nächste Termin steht von selbst groß auf der Startseite, und aus dem Datum wird ein Akkord. Steht ChamberJazz im Titel oder in der Beschreibung, erscheint das Konzert auch auf der Seite von ChamberJazz."],
   ["Ein Konzert fällt aus oder wird verschoben", "termine", "Klappe den Termin auf und ändere das Datum. Fällt er ganz aus, entfernst du ihn mit dem × rechts oben am Eintrag."],
   ["Eine CD ist ausverkauft", "cds", "Klappe die CD auf und schalte „Noch lieferbar“ aus. Statt des Bestellknopfs steht dort dann „Ausverkauft“."],
-  ["Eine neue CD", "cds", "Klicke unten auf „CD hinzufügen“. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens zwei Minuten, zwei Stücke sind ideal."],
-  ["Alle Hörproben ausschalten", "cds", "Unter „Preis und Hörproben“ gibt es einen Schalter für die ganze Website. Die Dateien bleiben erhalten, du kannst sie jederzeit wieder einschalten."],
+  ["Eine neue CD", "cds", "Klicke unten auf „CD hinzufügen“. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens 90 Sekunden, zwei Stücke sind ideal."],
+  ["Alle Hörproben ausschalten", "cds", "Unter „Preis, Bestellung, Hörproben“ gibt es einen Schalter für die ganze Website. Die Dateien bleiben gespeichert, du kannst sie jederzeit wieder einschalten."],
   ["Ein neues Foto", "kuenstler", "Klicke auf das Bild und lade ein neues hoch. Handyfotos werden von selbst verkleinert. Trage dazu ein, wer fotografiert hat, und nimm nur Fotos, die du verwenden darfst."],
   ["Ein anderes Titelbild", "kuenstler", "Unter „Titelbild“ kannst du ein eigenes Titelfoto hochladen. Bleibt das Feld leer, zeigt die Startseite das gestaltete Bild mit den spielbaren Saiten. Das geht genauso bei ChamberJazz und Social."],
   ["Ein neues Video", "musik", "Unter „Videos“ den Kanal aufklappen, „Video hinzufügen“ und den Link von YouTube einfügen. Bild und Titel holt sich die Website selbst."],
@@ -33,9 +33,9 @@ const ring = (nr, l, o, b, h) => `<span class="ring" style="left:${l}%;top:${o}%
 const aufnahme = (datei, alt, b, h, ringe) => `<figure class="aufnahme"><img src="${pfad(`bearbeiten/hilfe/${datei}`)}" alt="${alt}" width="${b}" height="${h}" loading="lazy" decoding="async">${ringe}</figure>`;
 
 export function hilfe({ kontakt: k, cds }) {
-  const lieferbar = liste(cds.cds).filter((c) => c.lieferbar), preis = parseFloat((/\d+(?:[.,]\d+)?/.exec(cds.preis) || ["0"])[0].replace(",", "."));
+  const lieferbar = liste(cds.cds).filter((c) => c.lieferbar), fehlt = fehltZumBestellen(k, cds), preis = parseFloat((/\d+(?:[.,]\d+)?/.exec(cds.preis) || ["0"])[0].replace(",", "."));
   const belehrung = nurText(/<section id="belehrung">([\s\S]*)<\/section>/.exec(widerruf(k, cds))[1]);
-  const daten = { preis, versand: cds.versandhinweis, name: k.name, anschrift: [k.strasse, k.ort, k.telefon, k.email].filter(Boolean).join(", "), belehrung, cds: lieferbar.map((c) => ({ titel: c.titel, mit: c.mit })) };
+  const daten = { preis, versand: cds.versandhinweis, name: k.name, anschrift: [k.strasse, k.ort, k.telefon, k.email].filter(Boolean).join(", "), belehrung, cds: lieferbar.map((c) => ({ titel: c.titel, mit: c.mit, hersteller: c.hersteller || undefined })) };
   return `<article class="hilfeseite">
 <header>${zeile("Hilfe")}<h1>So änderst du deine Website.</h1>
 <p class="unter">Termine, CDs, Fotos, Texte: Alles kannst du selbst ändern. Kaputt machen kannst du dabei nichts, jede ältere Fassung lässt sich zurückholen.</p>
@@ -45,7 +45,7 @@ export function hilfe({ kontakt: k, cds }) {
 <ol class="schritte">
 <li><div><h3>Anmelden</h3><p>Öffne die Bearbeitungsseite und melde dich mit deinem GitHub-Konto an. Auf deinem eigenen Gerät bleibst du angemeldet.</p></div></li>
 <li><div><h3>Bereich wählen</h3><p>Zum Beispiel „Konzerttermine“.</p></div>${aufnahme("uebersicht.webp", "Die Übersicht mit den sieben Bereichen", 1400, 756, ring(2, 25.6, 20.4, 73, 73.4))}</li>
-<li><div><h3>Ändern</h3><p>Klappe einen Eintrag auf und ändere den Text. Mit „Termin hinzufügen“ kommt etwas Neues dazu. Felder mit Sternchen müssen ausgefüllt sein.</p><h3 class="vier">Speichern</h3><p>Oben rechts. Jetzt ist die Änderung gemerkt, auf der Website ist sie <b>noch nicht</b> zu sehen.</p></div>${aufnahme("termin.webp", "Ein aufgeklappter Termin mit den Feldern Titel, Datum und Uhrzeit, Ort und Adresse", 1400, 910, ring(3, 67, 24.2, 16.8, 5.9) + ring(4, 85, 0.9, 11.2, 6.8))}</li>
+<li><div><h3>Ändern</h3><p>Klappe einen Eintrag auf und ändere den Text. Mit „Termin hinzufügen“ kommt etwas Neues dazu. Felder mit Sternchen müssen ausgefüllt sein.</p><h3 class="vier">Speichern</h3><p>Oben rechts. Jetzt ist die Änderung gemerkt, auf der Website ist sie <b>noch nicht</b> zu sehen.</p><p class="offen">Gespeichertes liegt trotzdem sofort offen bei GitHub, auch wenn du es später löschst. Trag nichts ein, was geheim bleiben soll.</p></div>${aufnahme("termin.webp", "Ein aufgeklappter Termin mit den Feldern Titel, Datum und Uhrzeit, Ort und Adresse", 1400, 910, ring(3, 67, 24.2, 16.8, 5.9) + ring(4, 85, 0.9, 11.2, 6.8))}</li>
 <li class="letzter"><div><h3>Änderungen veröffentlichen</h3><p>Erst wenn du mit allem fertig bist: Gehe zurück zur Übersicht und klicke oben auf „Änderungen veröffentlichen“. Nach etwa einer Minute ist alles online.</p>
 <p class="merke">Erst alles ändern, dann <b>einmal</b> veröffentlichen. Das geht etwa 15-mal im Monat.</p></div></li>
 </ol></section>
@@ -58,6 +58,10 @@ export function hilfe({ kontakt: k, cds }) {
 
 <section aria-labelledby="bestellung"><h2 id="bestellung">Wenn jemand eine CD möchte</h2>
 <p class="unter">Du bekommst eine E-Mail mit dem Titel und der Adresse. Fülle das hier aus, dann stehen unten die beiden Antworten fertig zum Kopieren. Nichts davon verlässt dein Gerät.</p>
+${fehlt.length ? `<p class="noch"><b>Bestellen ist auf der Website noch ausgeschaltet.</b> Es fehlt: ${fehlt.join(", ")}. Die Telefonnummer trägst du unter <a href="${formular("kontakt")}">Kontakt und Links</a> ein, das andere unter <a href="${formular("cds")}">CDs und Hörproben</a>. Beim nächsten Veröffentlichen geht es dann von selbst los.</p>` : ""}
+<details class="einmal"><summary>Einmal erledigen, bevor die erste CD rausgeht</summary>
+<p>Wer etwas verschickt, muss die Verpackung angemeldet haben. Am einfachsten nimmst du fertige, unbedruckte CD-Versandtaschen eines deutschen Lieferanten und lässt dir bestätigen, dass er sie schon bei einem Entsorgungssystem angemeldet hat. Packst du selbst mit Karton und Polster, meldest du dich vorher bei <a href="https://www.verpackungsregister.org/" target="_blank" rel="noopener noreferrer">LUCID</a> an. Das Register beantwortet auch Fragen.</p>
+<p>Ist eine CD nicht von dir selbst herausgegeben, sondern von einem Label, trag es beim Eintrag der CD unter „Label oder Hersteller“ ein.</p></details>
 <form class="helfer" id="helfer">
 <fieldset><legend>Welche CD?</legend><ul class="auswahl">${lieferbar.map((c, i) => `<li><label for="cd-${i}">${bild(c.cover, { sizes: "48px" })}<span>${h(c.titel)}</span></label><input id="cd-${i}" type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="Anzahl ${h(c.titel)}"></li>`).join("\n")}</ul></fieldset>
 <div class="felder">
@@ -67,12 +71,12 @@ export function hilfe({ kontakt: k, cds }) {
 </div>
 </form>
 <ol class="antworten">
-<li><h3>Zuerst: die Antwort auf die Anfrage</h3><p>Kopiere den Text in deine Antwort-E-Mail und <b>hänge das PDF an</b>. Die Widerrufsbelehrung am Ende gehört dazu und bleibt unverändert.</p>
+<li><h3>Zuerst: die Antwort auf die Anfrage</h3><p>Kopiere den Text in deine Antwort-E-Mail und <b>hänge das PDF an</b>. Die Widerrufsbelehrung am Ende gehört dazu und bleibt unverändert. Mehrere CDs schickst du zusammen in einem Paket.</p>
 <textarea id="antwort-1" rows="14" readonly aria-label="Antwort auf die Anfrage"></textarea>
-<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-1">${symbol("kopieren")}<span>Text kopieren</span></button><a class="knopf leise" href="${pfad("recht/gewaehrleistung.pdf")}" download="Gesetzliche-Gewaehrleistung.pdf">PDF für den Anhang</a></p></li>
-<li><h3>Danach: wenn das Geld da ist</h3><p>Diese kurze Nachricht bestätigt den Kauf. Schicke sie spätestens mit der CD.</p>
+<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-1">${symbol("kopieren")}<span>Text kopieren</span></button><a class="knopf leise" href="${pfad("recht/gewaehrleistung.pdf")}" download="Gesetzliche-Gewaehrleistung.pdf">PDF für den Anhang</a></p><p class="luecke" id="luecke-1" role="status"></p></li>
+<li><h3>Danach: wenn das Geld da ist</h3><p>Diese kurze Nachricht bestätigt den Kauf. Antworte damit auf dieselbe E-Mail, dann stehen alle Einzelheiten darunter. Schicke sie spätestens mit der CD.</p>
 <textarea id="antwort-2" rows="12" readonly aria-label="Bestätigung nach der Zahlung"></textarea>
-<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-2">${symbol("kopieren")}<span>Text kopieren</span></button></p></li>
+<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-2">${symbol("kopieren")}<span>Text kopieren</span></button></p><p class="luecke" id="luecke-2" role="status"></p></li>
 </ol>
 <noscript><p>Für diesen Teil muss JavaScript eingeschaltet sein.</p></noscript></section>
 

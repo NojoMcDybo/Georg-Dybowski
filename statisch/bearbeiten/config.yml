@@ -89,14 +89,17 @@ singletons:
                 summary: "{{titel}}"
                 fields:
                   - { name: titel, label: Name des Stücks, widget: string }
-                  - { name: datei, label: Datei (MP3), widget: file, choose_url: false, accept: ".mp3,audio/mpeg", media_folder: /statisch/ton, public_folder: /ton, media_libraries: { default: { config: { max_file_size: 8000000 } } }, hint: "Eine MP3-Datei mit höchstens zwei Minuten. Nur Aufnahmen hochladen, die du veröffentlichen darfst." }
+                  - { name: datei, label: Datei (MP3), widget: file, choose_url: false, accept: ".mp3,audio/mpeg", media_folder: /statisch/ton, public_folder: /ton, media_libraries: { default: { config: { max_file_size: 8000000 } } }, hint: "Eine MP3-Datei mit höchstens 90 Sekunden. Nur Aufnahmen hochladen, die du veröffentlichen darfst." }
+              - { name: hersteller, label: Label oder Hersteller, widget: string, required: false, hint: "Nur ausfüllen, wenn die CD nicht von dir selbst herausgegeben wurde: Name, Anschrift und E-Mail-Adresse. Steht dann auf dem Bestellzettel." }
               - { name: lieferbar, label: Noch lieferbar, widget: boolean, default: true, required: false, hint: Ausschalten zeigt „Ausverkauft“ statt des Bestellknopfs. }
               - { name: anhoeren, label: Link zum ganzen Album, widget: string, required: false, hint: "Zum Beispiel bei Apple Music oder Spotify", pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
       - name: allgemein
-        label: Preis und Hörproben
+        label: Preis, Bestellung, Hörproben
         fields:
           - { name: preis, label: Preis je CD, widget: string, hint: "Endpreis, den Käufer wirklich zahlen." }
           - { name: versandhinweis, label: Hinweis zum Preis, widget: string }
+          - { name: zahlung, label: "Wie wird bezahlt?", widget: string, required: false, hint: "Vervollständigt den Satz „Bezahlt wird …“. Zum Beispiel: per Überweisung, bevor ich die CD verschicke. Bestellen kann man erst, wenn das hier, das Versandgebiet und deine Telefonnummer (Kontakt und Links) ausgefüllt sind." }
+          - { name: versandgebiet, label: "Wohin verschickst du?", widget: string, required: false, hint: "Vervollständigt den Satz „Ich verschicke …“. Im Ausland gelten eigene Regeln, deshalb ist „nur innerhalb Deutschlands“ am einfachsten." }
           - { name: hoerproben_zeigen, label: Hörproben auf der Website, widget: boolean, default: true, required: false, hint: Ausschalten nimmt alle Hörproben von der Website. Die Dateien bleiben hier erhalten. }
           - { name: titel, label: Überschrift über den Platten, widget: string }
 
@@ -230,7 +233,7 @@ singletons:
             summary: "{{quelle}}"
             fields:
               - { name: zitat, label: Zitat (ohne Anführungszeichen), widget: text }
-              - { name: quelle, label: Zeitung, widget: string }
+              - { name: quelle, label: "Zeitung, Datum, Autor", widget: string, hint: "Zum Beispiel: WAZ, 12. Mai 2014, Vorname Nachname. Was du nicht weißt, lässt du weg." }
       - name: einladung
         label: Für Veranstalter
         fields:
@@ -344,7 +347,8 @@ singletons:
           - { name: strasse, label: Straße (steht im Impressum), widget: string }
           - { name: ort, label: PLZ und Ort (steht im Impressum), widget: string }
           - { name: email, label: E-Mail-Adresse, widget: string, hint: Hier kommen Anfragen und CD-Bestellungen an. }
-          - { name: telefon, label: Telefon, widget: string, required: false, hint: "Steht dann im Kontakt, im Impressum und im Widerruf." }
+          - { name: telefon, label: Telefon, widget: string, required: false, hint: "Steht dann im Kontakt, im Impressum und im Widerruf. Ohne Telefonnummer kann man auf der Website keine CDs bestellen, sie ist dafür vorgeschrieben." }
+          - { name: ustid, label: Umsatzsteuer- oder Wirtschafts-Identifikationsnummer, widget: string, required: false, hint: "Nur falls du eine hast, sie beginnt mit DE. Niemals die Steuernummer oder die Steuer-ID eintragen, die sind geheim.", pattern: ["^(DE ?[0-9]{9}(-[0-9]{5})?)?$", "Beginnt mit DE und hat neun Ziffern"] }
           - { name: einladung, label: Satz im Kontaktbereich, widget: text }
       - name: profile
         label: Profile

@@ -7,6 +7,7 @@ Die Website ist vollständig neu gestaltet: drei Räume, sechs Saiten (DESIGN.md
 - Testadresse: https://georg-dybowski.netlify.app, öffentlich, für Suchmaschinen gesperrt
 - Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Folgen: http://localhost:4180/ausprobieren/
 - Der Prototyp liegt unverändert im Zweig `main` und auf https://nojomcdybo.github.io/Georg-Dybowski/
+- **CD-Bestellung ist noch gesperrt.** Sie öffnet sich von selbst, sobald in den Formularen Telefonnummer, Zahlungsart und Versandgebiet stehen. Was fehlt, steht oben auf der Hilfeseite und beim Bauen im Protokoll.
 
 ## Aufbau
 - `inhalte/*.json`: alle Texte, Termine, CDs und Links. Nur das ändert Georg.
@@ -16,23 +17,28 @@ Die Website ist vollständig neu gestaltet: drei Räume, sechs Saiten (DESIGN.md
 - `vorlagen/hilfe.mjs`: Anleitung für Georg und der Helfer für CD-Anfragen. Er benutzt dieselbe Belehrung wie die Website.
 - `bauen.mjs`: macht daraus `dist/`, einen normalen Website-Ordner für jeden Anbieter. Braucht nur Node, keine weiteren Pakete.
 
-Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne Veröffentlichung geht es mit `[skip ci]` in der Nachricht.
+Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne Veröffentlichung geht es mit `[skip ci]` in der Nachricht, oder mit `[skip netlify]`, wenn die Prüfung in echtem Safari laufen soll (`.github/workflows/safari.yml`, Nummer beim Durchlauf hochzählen).
 
 ## Mit Georg klären
-- [ ] **GEMA:** Ist er Mitglied, und wer hat die Stücke der Hörproben geschrieben? Mitglieder dürfen eigene Werke nach einer Anmeldung kostenlos auf der eigenen Website zeigen. Bis das klar ist, lassen sich alle Hörproben mit einem Schalter ausblenden: CDs und Hörproben › Preis und Hörproben.
-- [ ] **Steuer:** Ist er Kleinunternehmer? Dann gehört der Hinweis auf § 19 UStG auf den Bestellzettel. Bis dahin steht dort „inklusive aller Steuern“.
-- [ ] Telefonnummer für Impressum und Widerruf. Das amtliche Muster verlangt sie, wenn es eine gibt. Feld unter „Kontakt und Links“.
+- [ ] Angaben für die CD-Bestellung: Telefonnummer, Zahlungsart, wohin er verschickt, bei jeder CD Label oder Hersteller
+- [ ] Hörproben: Bis alles geklärt ist, lassen sie sich mit einem Schalter ausblenden: CDs und Hörproben › Preis, Bestellung, Hörproben.
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
 - [ ] Sind außer „Weihnachten“ alle CDs lieferbar?
 - [ ] ChamberJazz: Die Seite beschreibt ein Trio, die Konzertankündigung für Mai 2027 ein Quartett.
 - [ ] Dürfen Veranstalter Pressefotos herunterladen? Bis dahin gibt es sie auf Anfrage.
+- [ ] Konzerte seit 2022 nachtragen, ein ChamberJazz-Video auswählen, Dauer und Technik für Veranstalter
+- [ ] Datum und Autor der drei Pressezitate
 - [x] Fotorechte liegen vor (Nojo, 24.12.2026)
+
+Die Prüfberichte liegen nur auf Nojos Rechner (`docs/PRUEFUNG.md`).
 
 ## Vor dem Umzug auf dybomusic.de
 - [x] Widerrufsbelehrung und Formular nach amtlichem Muster
 - [x] EU-Mitteilung zur Gewährleistung, sichtbar vor der Bestellung
 - [x] Bestellablauf: Anfrage, Angebot mit allen Angaben, Vertrag erst mit der Zahlung
 - [x] Bearbeiten, Speichern, Foto und Hörprobe hochladen getestet
+- [x] Edge, Firefox und Safari auf dem Mac geprüft
+- [ ] Echtes iPhone in die Hand nehmen: Wischen, Hörprobe, Stummschalter
 - [ ] Dasselbe mit Georgs Konto auf seinem Gerät (TESTADRESSE.md Schritt 7 und 9)
 - [ ] Georg schickt mit jedem Angebot die Belehrung und das PDF mit (Hilfeseite)
 
@@ -47,6 +53,8 @@ Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne V
 | 24.12.2026 | Navigation des Prototyps bleibt: drei Welten nebeneinander | Wunsch von Nojo | |
 | 24.12.2026 | Eine Gestaltung ausgearbeitet statt zwei oder drei Varianten | Nojo wollte die Seite komplett sehen | Stand davor: Commit 601817b |
 | 24.12.2026 | CDs per E-Mail | kein Bezahlsystem | |
+| 24.12.2026 | Bestellen geht erst, wenn alle Pflichtangaben eingetragen sind | Pflichtangaben gehören vor die Bestellung | `fehltZumBestellen` in vorlagen/recht.mjs |
+| 24.12.2026 | Bearbeitungsseite liegt vollständig auf der eigenen Website | beim Öffnen gehen keine Daten an Fremde | `quelle/bearbeitung/` |
 | 24.12.2026 | Hörproben liegen auf der Website, statt Spotify einzubetten | keine Daten an Fremde, kein Cookie-Hinweis | Schalter im Formular |
 | 24.12.2026 | Georg bearbeitet alles selbst, Anbieter noch offen | Wunsch von Nojo | Inhalte liegen als einfache Dateien vor |
 | 24.12.2026 | Testadresse bei Netlify, Speichern und Veröffentlichen getrennt | Gratis-Tarif reicht nur für höchstens 20 Veröffentlichungen im Monat | `skip_ci` in config.yml entfernen |
