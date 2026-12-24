@@ -176,3 +176,4 @@ cite{display:block;font:500 1rem Inter,system-ui,sans-serif;letter-spacing:0;col
 }
 html:not(.js) .cdinfo[hidden]{display:block}
 .recht h3{font-size:1.1rem;margin:24px 0 6px}.recht article p{margin-bottom:12px}.formular{list-style:"–  ";padding-left:20px;margin:12px 0}.formular li{margin-bottom:12px}.fuss nav{flex-wrap:wrap;gap:0 24px}
+@media(max-width:860px){.fuss{padding-bottom:84px}} /* Platz für das Netlify-Schild im Gratis-Tarif */

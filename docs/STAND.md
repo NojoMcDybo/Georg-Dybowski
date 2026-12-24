@@ -1,9 +1,9 @@
 # Stand
 
-**Zuletzt:** 24.12.2026 · **Nächster Checkpoint:** Ansehen und Anbieter wählen
+**Zuletzt:** 24.12.2026 · **Nächster Checkpoint:** Georg meldet sich an und ändert etwas
 
 ## Jetzt
-Die neue Website und die Bearbeitungsseite liegen im Zweig `neue-website`. Als Website ist noch nichts online.
+Die neue Website und die Bearbeitungsseite liegen im Zweig `neue-website`. Testadresse: https://georg-dybowski.netlify.app (öffentlich, für Suchmaschinen gesperrt).
 Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Folgen: http://localhost:4180/ausprobieren/
 
 ## Aufbau
@@ -13,7 +13,7 @@ Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Fo
 - `bauen.mjs`: macht daraus `dist/`, einen normalen Website-Ordner für jeden Anbieter
 
 ## Wartet auf eine Entscheidung
-- Testadresse bei Netlify einrichten, siehe TESTADRESSE.md ab Schritt 2. Der Zweig `neue-website` liegt auf GitHub.
+- Testadresse bei Netlify einrichten, siehe TESTADRESSE.md ab Schritt 5.
 
 ## Mit Georg klären
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?

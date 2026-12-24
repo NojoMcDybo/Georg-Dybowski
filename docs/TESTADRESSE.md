@@ -13,9 +13,10 @@ Quellen: netlify.com/pricing, docs.netlify.com (How credits work, Billing FAQ), 
 
 ## Einrichten
 1. **Zweig hochladen:** erledigt am 24.12.2026. `neue-website` liegt öffentlich lesbar auf GitHub.
-2. **Netlify-Konto** auf netlify.com mit GitHub anlegen, Tarif „Free“.
-3. **Projekt anlegen:** vorhandenes Projekt aus GitHub importieren, `Georg-Dybowski` wählen. Als Zweig `neue-website` einstellen. Bauen und Ordner stehen schon in `netlify.toml`.
-4. **Namen vergeben**, zum Beispiel `georg-dybowski`. Die Testadresse ist dann `https://georg-dybowski.netlify.app`.
+2. **Erledigt. Netlify-Konto** auf netlify.com mit GitHub anlegen, Tarif „Free“.
+3. **Erledigt. Projekt anlegen:** vorhandenes Projekt aus GitHub importieren, `Georg-Dybowski` wählen. Als Zweig `neue-website` einstellen. Bauen und Ordner stehen schon in `netlify.toml`.
+4. **Erledigt. Testadresse:** `https://georg-dybowski.netlify.app`. Neue Projekte sind zuerst privat. Unter Manage › Who can see it steht jetzt „Previews only“: Website öffentlich, Vorschauen privat.
+   Netlify zeigt im Gratis-Tarif unten rechts ein Schild „Powered by Netlify“. Es setzt keine Cookies und lädt nichts von fremden Servern (geprüft 24.12.2026).
 5. **Anmeldung bei GitHub eintragen:** https://github.com/settings/applications/new
    - Application name: `Website Georg Dybowski`
    - Homepage URL: die Testadresse
