@@ -3,19 +3,45 @@
   command = "node bauen.mjs"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "24"
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
 
 [[headers]]
   for = "/bearbeiten/*"
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# Diese Dateinamen enthalten eine Prüfsumme oder ändern sich nie: Browser dürfen sie ein Jahr behalten.
+[[headers]]
+  for = "/fest/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/schriften/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Bilder und Hörproben kann Georg unter gleichem Namen austauschen: einen Tag behalten, dann nachfragen.
+[[headers]]
+  for = "/bilder/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/klein/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/ton/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

@@ -10,6 +10,10 @@
 <body>
 <noscript>Zum Bearbeiten muss JavaScript eingeschaltet sein.</noscript>
 <!-- Sveltia CMS 5.21.0 (MIT). Das Programm liegt fest in dieser Fassung auf der Website; Schrift, Symbole und deutsche Texte lädt es von jsdelivr und unpkg. -->
+<a id="hilfe" href="../bearbeiten/hilfe/" target="_blank">Hilfe</a>
+<style>#hilfe{position:fixed;left:20px;bottom:20px;z-index:10;padding:12px 22px;border-radius:99px;background:#8A5512;color:#fff;font:600 17px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}#hilfe[hidden]{display:none}#hilfe:focus-visible{outline:3px solid #E2A85C;outline-offset:3px}@media (max-width:767px){#hilfe{left:auto;right:16px;bottom:84px}}</style>
+<!-- Der Hilfe-Knopf steht auf der Übersicht und der Anmeldeseite, in den Formularen wäre er im Weg -->
+<script>setInterval(() => { document.getElementById("hilfe").hidden = location.hash.includes("/entries/"); }, 400);</script>
 <script src="cms/sveltia-cms.js"></script>
 </body>
 </html>

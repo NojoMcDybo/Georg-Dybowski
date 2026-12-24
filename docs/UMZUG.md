@@ -13,7 +13,7 @@ Ausweg, falls das Gratis-Guthaben nicht reicht: GitHub Pages liefert die Website
 3. Die alte WordPress-Seite vollständig sichern.
 4. `SEITEN_ADRESSE=https://dybomusic.de` setzen. Erst damit dürfen Suchmaschinen die Seite aufnehmen.
 5. In Netlify dybomusic.de und www.dybomusic.de eintragen. Dann bei IONOS nur die Einträge für die Website ändern: A auf `75.2.60.5` (oder den Wert, den Netlify anzeigt), AAAA löschen, www als CNAME auf die netlify.app-Adresse. **MX- und SPF-Einträge nicht anfassen**, sonst kommt keine E-Mail mehr an.
-6. Prüfen: https, www, Handy, E-Mail-Empfang, alte Adressen wie /events/ und /cd-shop/. Für diese gibt es schon Weiterleitungen.
+6. Prüfen: https, www, Handy, E-Mail-Empfang, alte Adressen wie /events/ und /cd-shop/. Für diese gibt es schon Weiterleitungen. In `docs/ANLEITUNG-GEORG.md` die Adresse ändern.
 7. Der Zweig `main` zeigt bis dahin noch den Prototyp samt der Linkseite https://nojomcdybo.github.io/Georg-Dybowski/links/. Steht dieser Link in Georgs Profilen, dort zuerst auf https://dybomusic.de/links/ ändern, erst danach `neue-website` in `main` übernehmen.
 8. WordPress frühestens nach vier Wochen kündigen, und nur, wenn Domain und E-Mail nicht am selben Vertrag hängen.
 

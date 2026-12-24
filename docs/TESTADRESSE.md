@@ -35,5 +35,6 @@ Quellen: netlify.com/pricing, docs.netlify.com (How credits work, Billing FAQ), 
 - [x] Nach „Speichern“ entsteht in Netlify **keine** neue Veröffentlichung.
 - [x] Nach „Änderungen veröffentlichen“ steht die Änderung online. Falls nicht: Pfeil neben „Speichern“ › „Speichern und veröffentlichen“.
 - [ ] Wartet eine Veröffentlichung in Netlify auf Freigabe, liegt es an Georgs GitHub-Konto. Dann die Regel für „Untrusted deploys“ prüfen.
-- [ ] Ein großes Handyfoto wird beim Hochladen verkleinert.
+- [x] Ein großes Handyfoto wird beim Hochladen verkleinert (5,5 MB auf 76 KB, in der Übungsfassung).
+- [ ] Das Schild „Powered by Netlify“ ist noch da. Es gehört zum Gratis-Tarif.
 - [ ] Die Testadresse steht nicht in Google (sie ist dafür gesperrt).

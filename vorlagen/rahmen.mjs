@@ -15,10 +15,15 @@ export const fuss = (kontakt, nachweis = "") => `<footer class="fuss">
   <nav aria-label="Rechtliches"><a href="${pfad("impressum.html")}">Impressum</a><a href="${pfad("datenschutz.html")}">Datenschutz</a><a href="${pfad("bestellen/")}" data-bestellen>CD bestellen</a><a href="${pfad("widerruf.html")}">Widerruf</a></nav>
 </footer>`;
 
+// Riegel gegen fremde Inhalte: Der Browser lädt nur, was auf dieser Website liegt. Das deckt die Datenschutzerklärung ab.
+// Netlify setzt im Gratis-Tarif ein Schild mit eingebettetem Skript ein, nur dort sind solche Skripte erlaubt.
+const riegel = (opt) => `default-src 'self'; script-src 'self'${opt.netlify ? " 'unsafe-inline'" : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'${opt.netlify ? "" : "; form-action 'none'"}`;
+
 const kopfdaten = ({ titel, beschreibung, adresse, opt, sperren, bild, farbe, extra }) => {
   const offen = opt.adresse && !sperren;
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="${riegel(opt)}">
 <title>${h(titel)}</title>
 <meta name="description" content="${h(beschreibung)}">
 ${offen ? `<link rel="canonical" href="${h(opt.adresse)}/${adresse}">` : `<meta name="robots" content="noindex">`}

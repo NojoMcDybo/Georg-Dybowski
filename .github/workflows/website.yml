@@ -25,6 +25,8 @@ jobs:
         env:
           # Leer = Testfassung, für Suchmaschinen gesperrt. Beim Umzug als Variable auf https://dybomusic.de setzen.
           SEITEN_ADRESSE: ${{ vars.SEITEN_ADRESSE }}
+          # Solange die Website unter github.io/Georg-Dybowski/ liegt. Mit eigener Domain leer lassen.
+          SEITEN_PFAD: ${{ vars.SEITEN_PFAD }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

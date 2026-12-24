@@ -1,10 +1,11 @@
 // Setzt alle Seiten zusammen. Liefert { "pfad/datei.html": "Inhalt" }.
-import { h, pfad, liste, bild, marke, symbol, extern, istLink, kennung, datum, heute, zahlwort, BASIS } from "./hilfen.mjs";
+import { h, pfad, liste, bild, marke, symbol, extern, istLink, kennung, datum, heute, zahlwort } from "./hilfen.mjs";
 import { weltseite, schlicht } from "./rahmen.mjs";
 import { kuenstlerwelt, plattendaten, proben } from "./kuenstler.mjs";
 import { chamberjazzwelt } from "./chamberjazz.mjs";
 import { socialwelt } from "./social.mjs";
 import { impressum, bestellen, widerruf, datenschutz, HOSTER } from "./recht.mjs";
+import { hilfe, HILFE_KOPF } from "./hilfe.mjs";
 
 const schema = (daten) => `<script type="application/ld+json">${JSON.stringify(daten).replace(/</g, "\\u003c")}</script>`;
 
@@ -71,6 +72,8 @@ export function seiten(inhalte, opt) {
   fertig["widerruf.html"] = recht("Widerruf", "widerruf.html", widerruf(kontakt, cds));
   fertig["datenschutz.html"] = recht("Datenschutzerklärung", "datenschutz.html", datenschutz(kontakt, opt.netlify ? HOSTER.netlify : HOSTER.github));
 
+  fertig["bearbeiten/hilfe/index.html"] = schlicht({ klasse: "hilfe", adresse: "bearbeiten/hilfe/", opt, kontakt, titel: "Hilfe · So änderst du deine Website", beschreibung: "Anleitung für die Bearbeitungsseite.", inhalt: hilfe(inhalte), extra: HILFE_KOPF() });
+
   // Eine Seite für die Profil-Links bei Instagram, TikTok und Co.
   const ziel = kommend[0];
   fertig["links/index.html"] = schlicht({
@@ -110,9 +113,10 @@ ${[...liste(kontakt.plattformen), { name: "Garden Gates", info: "Ruhige Akustikg
   for (const p of Object.keys(fertig))
     if (p.endsWith(".html")) fertig[p] = fertig[p].replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<[^>]*>|([^<]+)/g, (alles, _, text) => (text ? text.replace(/(?<![\p{L}\d-])(\p{Lu}-)(?=\p{Lu})/gu, "$1\u2060") : alles));
 
+  // Die Bearbeitungsseite trägt selbst „noindex“. In robots.txt gesperrt, könnten Suchmaschinen das nicht lesen.
   if (opt.adresse) {
     fertig["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "chamberjazz/", "social/", "links/"].map((p) => `<url><loc>${h(opt.adresse)}/${p}</loc></url>`).join("")}</urlset>\n`;
-    fertig["robots.txt"] = `User-agent: *\nDisallow: ${BASIS}bearbeiten/\nSitemap: ${opt.adresse}/sitemap.xml\n`;
+    fertig["robots.txt"] = `User-agent: *\nAllow: /\nSitemap: ${opt.adresse}/sitemap.xml\n`;
   }
   return fertig;
 }
