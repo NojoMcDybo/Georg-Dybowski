@@ -1,0 +1,16 @@
+// Kleine Werkzeuge für alle Teile
+const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
+const klemme = (x, a, b) => Math.max(a, Math.min(b, x)), misch = (a, b, t) => a + (b - a) * t;
+const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const maus = matchMedia("(hover:hover) and (pointer:fine)");
+const GLEITEN = "cubic-bezier(.76,0,.24,1)", AN = "cubic-bezier(.22,.72,.2,1)";
+document.documentElement.classList.add("js");
+
+// Jeder Teil meldet hier an, was er in einer Welt zum Leben erweckt. Läuft für die erste Welt sofort,
+// für die Nachbarn, sobald sie dazukommen.
+const beleben = [];
+const belebe = (welt) => { for (const f of beleben) try { f(welt); } catch (e) { console.error(e); } };
+
+const sichtbar = (el, tun, rand = "0px") => new IntersectionObserver((e) => tun(e.at(-1).isIntersecting), { rootMargin: rand }).observe(el);
+const naechsterTakt = () => new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 80); });
+const beiGroesse = (el, tun) => { let z; new ResizeObserver(() => { cancelAnimationFrame(z); z = requestAnimationFrame(tun); }).observe(el); };

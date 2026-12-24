@@ -1,0 +1,91 @@
+/* Grund: Schriften, Farben der drei Welten, Text, Knöpfe. Das Profil dazu steht in docs/DESIGN.md. */
+@font-face{font-family:Fraunces;src:url(/schriften/fraunces-kursiv.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}
+@font-face{font-family:Instrument;src:url(/schriften/text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --saite:#B8762A; --saite-hell:#E2A85C;            /* Phosphorbronze: Saiten und alles, was klingt */
+  --gruen:#2E3D30; --creme:#F3ECE0;
+  --rand:clamp(20px,4.4vw,76px);                     /* Abstand zum Bildschirmrand */
+  --luft:clamp(96px,10vw,152px);                     /* Abstand zwischen zwei Abschnitten */
+  --titel:"Fraunces",Georgia,"Times New Roman",serif;
+  --text:"Instrument",system-ui,"Segoe UI",sans-serif;
+  --gleiten:cubic-bezier(.76,0,.24,1);               /* Weltwechsel, aus dem Prototyp */
+  --aus:cubic-bezier(.22,.72,.2,1);                  /* alles, was ankommt, aus dem Prototyp */
+  --feder:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+}
+/* Drei Räume, drei Lichter */
+.kuenstler{--grund:#F1E9DC;--hell:#FAF6EF;--tief:#E4D6C0;--schrift:#2A352C;--fliess:#3A362D;--leise:#5E564A;--akzent:#7F4B0E;--linie:rgba(46,61,48,.2);--knopf:#2E3D30;--knopf-schrift:#F3ECE0;--glas:rgba(255,253,248,.62);--glas-rand:rgba(46,61,48,.16)}
+.chamberjazz{--grund:#241A12;--hell:#3A2A1C;--tief:#1A120C;--schrift:#F6ECDD;--fliess:#E6D9C6;--leise:#C4AE92;--akzent:#E2A85C;--linie:rgba(226,168,92,.26);--knopf:#E2A85C;--knopf-schrift:#24170C;--glas:rgba(48,35,24,.62);--glas-rand:rgba(255,255,255,.16)}
+.social{--grund:#14170F;--hell:#20271A;--tief:#0D0F0A;--schrift:#F0EADB;--fliess:#D9D3C2;--leise:#ABA793;--akzent:#A9C592;--linie:rgba(169,197,146,.24);--knopf:#A9C592;--knopf-schrift:#14170F;--glas:rgba(28,33,22,.6);--glas-rand:rgba(255,255,255,.16)}
+.dunkelgruen{--grund:#263328;--hell:#33443A;--tief:#1D281F;--schrift:#F3ECE0;--fliess:#E1DACB;--leise:#B9BFA9;--akzent:#E2A85C;--linie:rgba(243,236,224,.2);--knopf:#F3ECE0;--knopf-schrift:#26332A}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:112px;scrollbar-gutter:stable;background:#14170F}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:400 1.0625rem/1.62 var(--text);color:var(--fliess);background:var(--grund);overflow-x:clip;min-height:100svh;-webkit-font-smoothing:antialiased;transition:background-color .95s var(--gleiten)}
+img,svg,canvas{display:block;max-width:100%}
+img{height:auto}
+ul,ol{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+button,a,summary,[tabindex]{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--saite-hell);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+::selection{background:var(--saite-hell);color:#1d140a}
+.ganz{white-space:nowrap}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sprung{position:fixed;left:12px;top:-80px;z-index:200;background:var(--knopf);color:var(--knopf-schrift);padding:12px 18px;border-radius:12px;transition:top .2s}
+.sprung:focus{top:12px}
+
+h1,h2,h3,h4,.einstieg,.name{font-family:var(--titel);font-style:italic;font-weight:400;font-optical-sizing:auto;color:var(--schrift);text-wrap:balance}
+h2{font-size:clamp(2.5rem,1.35rem + 4.5vw,5.4rem);line-height:.98;letter-spacing:-.024em}
+h3{font-size:clamp(1.45rem,1.25rem + .7vw,1.9rem);line-height:1.14;letter-spacing:-.012em}
+p{text-wrap:pretty}
+.zeile{font-size:.95rem;font-weight:500;color:var(--akzent);margin-bottom:.9em}
+.zeile span{opacity:.7;margin-right:.15em}
+.unter{font-size:clamp(1.08rem,1rem + .35vw,1.28rem);line-height:1.5;color:var(--fliess)}
+.klein{font-size:.9rem;color:var(--leise)}
+.mit,.wo{color:var(--leise)}
+.einstieg{font-size:clamp(1.8rem,1.1rem + 2.7vw,3.5rem);line-height:1.14;letter-spacing:-.018em}
+.schild{display:inline-block;font-size:.92rem;font-weight:500;padding:.36em .95em;border-radius:999px;border:1.5px solid var(--linie);color:var(--schrift)}
+
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.7em}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:.62em 1.35em;border-radius:999px;background:var(--knopf);color:var(--knopf-schrift);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;transition:transform .35s var(--feder),background-color .25s,box-shadow .25s}
+.knopf .sym{width:1.25em;height:1.25em;flex:none;margin-left:-.25em}
+.knopf.leise{background:transparent;color:var(--schrift);box-shadow:inset 0 0 0 1.5px var(--linie)}
+.knoepfe.klein .knopf{min-height:46px;font-size:.95rem;color:var(--schrift)}
+.knoepfe.klein .knopf:not(.leise){color:var(--knopf-schrift)}
+.textknopf{display:inline-flex;align-items:center;gap:.45em;min-height:44px;font-weight:600;color:var(--schrift);text-decoration:underline;text-decoration-color:var(--saite);text-decoration-thickness:1.5px;text-underline-offset:.3em}
+.textknopf .sym{width:1.1em;height:1.1em;color:var(--akzent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.4em 1.1em;border-radius:999px;font-size:.95rem;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--linie);color:var(--schrift);transition:background-color .25s,color .25s}
+.chip[aria-pressed=true]{background:var(--knopf);color:var(--knopf-schrift);box-shadow:none}
+.chip .sym{width:1.2em;height:1.2em}
+@media (hover:hover){
+  .knopf:hover{transform:translateY(-2px)}
+  .knopf.leise:hover,.chip:hover{box-shadow:inset 0 0 0 1.5px var(--saite)}
+  .textknopf:hover{text-decoration-thickness:3px}
+}
+.knopf:active{transform:scale(.97)}
+.sym-pause{display:none}
+.spielt>.sym-pause,.spielt .probe-knopf .sym-pause,.spielt .auflegen-zeichen .sym-pause{display:block}
+.spielt>.sym-spielen,.spielt .probe-knopf .sym-spielen,.spielt .auflegen-zeichen .sym-spielen{display:none}
+
+/* Seitlich verschiebbare Streifen: schmaler Balken ohne Pfeile */
+.notenblatt::-webkit-scrollbar,.streifen::-webkit-scrollbar{height:26px}
+.notenblatt::-webkit-scrollbar-track,.streifen::-webkit-scrollbar-track{margin-inline:var(--rand)}
+.notenblatt::-webkit-scrollbar-thumb,.streifen::-webkit-scrollbar-thumb{border:solid transparent;border-width:20px 0 2px;border-radius:4px;background:var(--linie) padding-box;background-clip:padding-box}
+.notenblatt:hover::-webkit-scrollbar-thumb,.streifen:hover::-webkit-scrollbar-thumb{background-color:var(--saite)}
+@supports not selector(::-webkit-scrollbar){.notenblatt,.streifen{scrollbar-width:thin;scrollbar-color:var(--saite) transparent}}
+
+/* Grundgerüst einer Welt */
+.welt{position:relative;isolation:isolate;background:var(--grund);color:var(--fliess);outline:0}
+.welt>section{position:relative;padding:var(--luft) var(--rand);scroll-margin-top:-112px} /* gleicht scroll-padding-top aus: Abschnitte beginnen ganz oben, sie haben selbst genug Luft */
+.welt>section>header{display:grid;gap:1.4rem;margin-bottom:clamp(36px,5vw,72px)}
+figure{position:relative}
+figcaption,.fotonachweis{font-size:.82rem;line-height:1.4;color:var(--leise)}
+figcaption{margin-top:.7em}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

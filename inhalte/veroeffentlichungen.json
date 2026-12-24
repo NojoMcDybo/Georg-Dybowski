@@ -1,0 +1,785 @@
+[
+  {
+    "id": 6831583566,
+    "titel": "Maria durch ein Dornwald ging",
+    "von": "ChamberJazz & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-12-11",
+    "link": "https://music.apple.com/de/album/maria-durch-ein-dornwald-ging-single/6831583566",
+    "bild": "/bilder/veroeffentlichungen/6831583566.webp"
+  },
+  {
+    "id": 6830169039,
+    "titel": "Sugar and Cinnamon",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-12-11",
+    "link": "https://music.apple.com/de/album/sugar-and-cinnamon-single/6830169039",
+    "bild": "/bilder/veroeffentlichungen/6830169039.webp"
+  },
+  {
+    "id": 6843005855,
+    "titel": "A Christmas Blessing",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-12-05",
+    "link": "https://music.apple.com/de/album/a-christmas-blessing-single/6843005855",
+    "bild": "/bilder/veroeffentlichungen/6843005855.webp"
+  },
+  {
+    "id": 6818755197,
+    "titel": "Two of Us (The Guitar Sketchbook, Vol. 1)",
+    "von": "Georg Dybowski",
+    "typ": "EP",
+    "datum": "2026-11-27",
+    "link": "https://music.apple.com/de/album/two-of-us-the-guitar-sketchbook-vol-1-ep/6818755197",
+    "bild": "/bilder/veroeffentlichungen/6818755197.webp"
+  },
+  {
+    "id": 6805048395,
+    "titel": "Sad Song",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-11-13",
+    "link": "https://music.apple.com/de/album/sad-song-single/6805048395",
+    "bild": "/bilder/veroeffentlichungen/6805048395.webp"
+  },
+  {
+    "id": 6808948055,
+    "titel": "Meeting You Again",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-11-06",
+    "link": "https://music.apple.com/de/album/meeting-you-again-single/6808948055",
+    "bild": "/bilder/veroeffentlichungen/6808948055.webp"
+  },
+  {
+    "id": 6804871280,
+    "titel": "Moonlight Waltz",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-10-16",
+    "link": "https://music.apple.com/de/album/moonlight-waltz-single/6804871280",
+    "bild": "/bilder/veroeffentlichungen/6804871280.webp"
+  },
+  {
+    "id": 6805471072,
+    "titel": "Deeper and Deeper",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-10-16",
+    "link": "https://music.apple.com/de/album/deeper-and-deeper-single/6805471072",
+    "bild": "/bilder/veroeffentlichungen/6805471072.webp"
+  },
+  {
+    "id": 6802300444,
+    "titel": "Lyric Pieces, Op. 12: No. 2, Vals",
+    "von": "Georg Dybowski & Andreas Heuser",
+    "typ": "Single",
+    "datum": "2026-10-02",
+    "link": "https://music.apple.com/de/album/lyric-pieces-op-12-no-2-vals-single/6802300444",
+    "bild": "/bilder/veroeffentlichungen/6802300444.webp"
+  },
+  {
+    "id": 6792328066,
+    "titel": "Friends",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-09-18",
+    "link": "https://music.apple.com/de/album/friends-single/6792328066",
+    "bild": "/bilder/veroeffentlichungen/6792328066.webp"
+  },
+  {
+    "id": 6797500731,
+    "titel": "Walzer für Gregor",
+    "von": "Garden Gates & Andreas Heuser",
+    "typ": "Single",
+    "datum": "2026-09-18",
+    "link": "https://music.apple.com/de/album/walzer-f%C3%BCr-gregor-single/6797500731",
+    "bild": "/bilder/veroeffentlichungen/6797500731.webp"
+  },
+  {
+    "id": 6785884613,
+    "titel": "Breath",
+    "von": "Georg Dybowski & Cuthead",
+    "typ": "Single",
+    "datum": "2026-09-04",
+    "link": "https://music.apple.com/de/album/breath-single/6785884613",
+    "bild": "/bilder/veroeffentlichungen/6785884613.webp"
+  },
+  {
+    "id": 6800976486,
+    "titel": "Waiting for You",
+    "von": "Georg Dybowski",
+    "typ": "Album",
+    "datum": "2026-08-27",
+    "link": "https://music.apple.com/de/album/waiting-for-you/6800976486",
+    "bild": "/bilder/veroeffentlichungen/6800976486.webp"
+  },
+  {
+    "id": 6782893093,
+    "titel": "You Dry My Tears",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-08-21",
+    "link": "https://music.apple.com/de/album/you-dry-my-tears-single/6782893093",
+    "bild": "/bilder/veroeffentlichungen/6782893093.webp"
+  },
+  {
+    "id": 1895128065,
+    "titel": "In a Vacuum",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-08-14",
+    "link": "https://music.apple.com/de/album/in-a-vacuum-single/1895128065",
+    "bild": "/bilder/veroeffentlichungen/1895128065.webp"
+  },
+  {
+    "id": 6784870071,
+    "titel": "Cornelius",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-07-31",
+    "link": "https://music.apple.com/de/album/cornelius-single/6784870071",
+    "bild": "/bilder/veroeffentlichungen/6784870071.webp"
+  },
+  {
+    "id": 6769749303,
+    "titel": "Donna Poldina",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-07-24",
+    "link": "https://music.apple.com/de/album/donna-poldina-single/6769749303",
+    "bild": "/bilder/veroeffentlichungen/6769749303.webp"
+  },
+  {
+    "id": 1881965634,
+    "titel": "Matters of the Heart",
+    "von": "Georg Dybowski & Mike McKee",
+    "typ": "Single",
+    "datum": "2026-07-17",
+    "link": "https://music.apple.com/de/album/matters-of-the-heart-single/1881965634",
+    "bild": "/bilder/veroeffentlichungen/1881965634.webp"
+  },
+  {
+    "id": 1895731633,
+    "titel": "Friendly Conversation",
+    "von": "Andreas Heuser & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-07-10",
+    "link": "https://music.apple.com/de/album/friendly-conversation-single/1895731633",
+    "bild": "/bilder/veroeffentlichungen/1895731633.webp"
+  },
+  {
+    "id": 1894242663,
+    "titel": "Between Your Words",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-07-03",
+    "link": "https://music.apple.com/de/album/between-your-words-single/1894242663",
+    "bild": "/bilder/veroeffentlichungen/1894242663.webp"
+  },
+  {
+    "id": 1894242678,
+    "titel": "Space",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-06-26",
+    "link": "https://music.apple.com/de/album/space-single/1894242678",
+    "bild": "/bilder/veroeffentlichungen/1894242678.webp"
+  },
+  {
+    "id": 1882708841,
+    "titel": "Fuel the Fire",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-06-19",
+    "link": "https://music.apple.com/de/album/fuel-the-fire-single/1882708841",
+    "bild": "/bilder/veroeffentlichungen/1882708841.webp"
+  },
+  {
+    "id": 1881350035,
+    "titel": "Come With Me",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-06-05",
+    "link": "https://music.apple.com/de/album/come-with-me-single/1881350035",
+    "bild": "/bilder/veroeffentlichungen/1881350035.webp"
+  },
+  {
+    "id": 1878415777,
+    "titel": "Quiet Nights in Spain",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-05-22",
+    "link": "https://music.apple.com/de/album/quiet-nights-in-spain-single/1878415777",
+    "bild": "/bilder/veroeffentlichungen/1878415777.webp"
+  },
+  {
+    "id": 1890792101,
+    "titel": "Thought of You Again",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-05-15",
+    "link": "https://music.apple.com/de/album/thought-of-you-again-single/1890792101",
+    "bild": "/bilder/veroeffentlichungen/1890792101.webp"
+  },
+  {
+    "id": 1895115925,
+    "titel": "Synergy",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Album",
+    "datum": "2026-05-15",
+    "link": "https://music.apple.com/de/album/synergy/1895115925",
+    "bild": "/bilder/veroeffentlichungen/1895115925.webp"
+  },
+  {
+    "id": 1868687627,
+    "titel": "Nothing More To Say",
+    "von": "Cuthead & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-05-08",
+    "link": "https://music.apple.com/de/album/nothing-more-to-say-single/1868687627",
+    "bild": "/bilder/veroeffentlichungen/1868687627.webp"
+  },
+  {
+    "id": 1872054686,
+    "titel": "Garden Waltz",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-04-24",
+    "link": "https://music.apple.com/de/album/garden-waltz-single/1872054686",
+    "bild": "/bilder/veroeffentlichungen/1872054686.webp"
+  },
+  {
+    "id": 1868704701,
+    "titel": "Under the Trees",
+    "von": "Georg Dybowski & Andreas Heuser",
+    "typ": "Single",
+    "datum": "2026-04-17",
+    "link": "https://music.apple.com/de/album/under-the-trees-single/1868704701",
+    "bild": "/bilder/veroeffentlichungen/1868704701.webp"
+  },
+  {
+    "id": 1888295190,
+    "titel": "Lichterschatten",
+    "von": "ChamberJazz & Georg Dybowski",
+    "typ": "Album",
+    "datum": "2026-04-10",
+    "link": "https://music.apple.com/de/album/lichterschatten/1888295190",
+    "bild": "/bilder/veroeffentlichungen/1888295190.webp"
+  },
+  {
+    "id": 1877100478,
+    "titel": "Here We Are",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-04-03",
+    "link": "https://music.apple.com/de/album/here-we-are-single/1877100478",
+    "bild": "/bilder/veroeffentlichungen/1877100478.webp"
+  },
+  {
+    "id": 1874566868,
+    "titel": "Un Peu",
+    "von": "Garden Gates",
+    "typ": "Single",
+    "datum": "2026-03-27",
+    "link": "https://music.apple.com/de/album/un-peu-single/1874566868",
+    "bild": "/bilder/veroeffentlichungen/1874566868.webp"
+  },
+  {
+    "id": 1868026315,
+    "titel": "Heimreisen",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-03-20",
+    "link": "https://music.apple.com/de/album/heimreisen-single/1868026315",
+    "bild": "/bilder/veroeffentlichungen/1868026315.webp"
+  },
+  {
+    "id": 1862460793,
+    "titel": "2&1",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-02-20",
+    "link": "https://music.apple.com/de/album/2-1-single/1862460793",
+    "bild": "/bilder/veroeffentlichungen/1862460793.webp"
+  },
+  {
+    "id": 1873067241,
+    "titel": "Allegro in A Minor",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-02-13",
+    "link": "https://music.apple.com/de/album/allegro-in-a-minor-single/1873067241",
+    "bild": "/bilder/veroeffentlichungen/1873067241.webp"
+  },
+  {
+    "id": 1850241548,
+    "titel": "Winter Light",
+    "von": "Andreas Heuser & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-01-23",
+    "link": "https://music.apple.com/de/album/winter-light-single/1850241548",
+    "bild": "/bilder/veroeffentlichungen/1850241548.webp"
+  },
+  {
+    "id": 1861455215,
+    "titel": "Last Dance",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-01-16",
+    "link": "https://music.apple.com/de/album/last-dance-single/1861455215",
+    "bild": "/bilder/veroeffentlichungen/1861455215.webp"
+  },
+  {
+    "id": 1859164801,
+    "titel": "Another One for D.",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2026-01-02",
+    "link": "https://music.apple.com/de/album/another-one-for-d-single/1859164801",
+    "bild": "/bilder/veroeffentlichungen/1859164801.webp"
+  },
+  {
+    "id": 1855987869,
+    "titel": "Etude in E Minor",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-12-19",
+    "link": "https://music.apple.com/de/album/etude-in-e-minor-single/1855987869",
+    "bild": "/bilder/veroeffentlichungen/1855987869.webp"
+  },
+  {
+    "id": 1841158434,
+    "titel": "Winter’s Castle",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-12-05",
+    "link": "https://music.apple.com/de/album/winters-castle-single/1841158434",
+    "bild": "/bilder/veroeffentlichungen/1841158434.webp"
+  },
+  {
+    "id": 1848239554,
+    "titel": "Stillness at Dawn",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-11-21",
+    "link": "https://music.apple.com/de/album/stillness-at-dawn-single/1848239554",
+    "bild": "/bilder/veroeffentlichungen/1848239554.webp"
+  },
+  {
+    "id": 1834357355,
+    "titel": "Now and Then",
+    "von": "Georg Dybowski & Andreas Heuser",
+    "typ": "Single",
+    "datum": "2025-11-07",
+    "link": "https://music.apple.com/de/album/now-and-then-single/1834357355",
+    "bild": "/bilder/veroeffentlichungen/1834357355.webp"
+  },
+  {
+    "id": 1838871437,
+    "titel": "As We Grow",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-10-24",
+    "link": "https://music.apple.com/de/album/as-we-grow-single/1838871437",
+    "bild": "/bilder/veroeffentlichungen/1838871437.webp"
+  },
+  {
+    "id": 1837131303,
+    "titel": "Step by Step",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-10-17",
+    "link": "https://music.apple.com/de/album/step-by-step-single/1837131303",
+    "bild": "/bilder/veroeffentlichungen/1837131303.webp"
+  },
+  {
+    "id": 1836382152,
+    "titel": "Spanish Romance",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-09-26",
+    "link": "https://music.apple.com/de/album/spanish-romance-single/1836382152",
+    "bild": "/bilder/veroeffentlichungen/1836382152.webp"
+  },
+  {
+    "id": 1828677388,
+    "titel": "Un Peu",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-09-12",
+    "link": "https://music.apple.com/de/album/un-peu-single/1828677388",
+    "bild": "/bilder/veroeffentlichungen/1828677388.webp"
+  },
+  {
+    "id": 1838426512,
+    "titel": "Mobile",
+    "von": "ChamberJazz",
+    "typ": "Album",
+    "datum": "2025-09-06",
+    "link": "https://music.apple.com/de/album/mobile/1838426512",
+    "bild": "/bilder/veroeffentlichungen/1838426512.webp"
+  },
+  {
+    "id": 1828644462,
+    "titel": "Lagrima",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-08-29",
+    "link": "https://music.apple.com/de/album/lagrima-single/1828644462",
+    "bild": "/bilder/veroeffentlichungen/1828644462.webp"
+  },
+  {
+    "id": 1826596298,
+    "titel": "For All Time",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-08-15",
+    "link": "https://music.apple.com/de/album/for-all-time-single/1826596298",
+    "bild": "/bilder/veroeffentlichungen/1826596298.webp"
+  },
+  {
+    "id": 1825109064,
+    "titel": "Cherry Blossom",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-08-01",
+    "link": "https://music.apple.com/de/album/cherry-blossom-single/1825109064",
+    "bild": "/bilder/veroeffentlichungen/1825109064.webp"
+  },
+  {
+    "id": 1810066814,
+    "titel": "Understanding",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-07-18",
+    "link": "https://music.apple.com/de/album/understanding-single/1810066814",
+    "bild": "/bilder/veroeffentlichungen/1810066814.webp"
+  },
+  {
+    "id": 1821306689,
+    "titel": "What If",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-07-04",
+    "link": "https://music.apple.com/de/album/what-if-single/1821306689",
+    "bild": "/bilder/veroeffentlichungen/1821306689.webp"
+  },
+  {
+    "id": 1810051223,
+    "titel": "Walking in Spain",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-06-20",
+    "link": "https://music.apple.com/de/album/walking-in-spain-single/1810051223",
+    "bild": "/bilder/veroeffentlichungen/1810051223.webp"
+  },
+  {
+    "id": 1813540344,
+    "titel": "Lucent",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-06-06",
+    "link": "https://music.apple.com/de/album/lucent-single/1813540344",
+    "bild": "/bilder/veroeffentlichungen/1813540344.webp"
+  },
+  {
+    "id": 1804099187,
+    "titel": "A Sad Song",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-05-23",
+    "link": "https://music.apple.com/de/album/a-sad-song-single/1804099187",
+    "bild": "/bilder/veroeffentlichungen/1804099187.webp"
+  },
+  {
+    "id": 1808965823,
+    "titel": "Weker’s Blues (feat. Fritz Roppel)",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-05-09",
+    "link": "https://music.apple.com/de/album/wekers-blues-feat-fritz-roppel-single/1808965823",
+    "bild": "/bilder/veroeffentlichungen/1808965823.webp"
+  },
+  {
+    "id": 1802666396,
+    "titel": "Happenstance",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-04-25",
+    "link": "https://music.apple.com/de/album/happenstance-single/1802666396",
+    "bild": "/bilder/veroeffentlichungen/1802666396.webp"
+  },
+  {
+    "id": 1801851283,
+    "titel": "Song for Hans-Georg",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-04-11",
+    "link": "https://music.apple.com/de/album/song-for-hans-georg-single/1801851283",
+    "bild": "/bilder/veroeffentlichungen/1801851283.webp"
+  },
+  {
+    "id": 1797928483,
+    "titel": "Fireside",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-03-28",
+    "link": "https://music.apple.com/de/album/fireside-single/1797928483",
+    "bild": "/bilder/veroeffentlichungen/1797928483.webp"
+  },
+  {
+    "id": 1797282515,
+    "titel": "Merci",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-03-14",
+    "link": "https://music.apple.com/de/album/merci-single/1797282515",
+    "bild": "/bilder/veroeffentlichungen/1797282515.webp"
+  },
+  {
+    "id": 1792779259,
+    "titel": "Unwilling",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-02-28",
+    "link": "https://music.apple.com/de/album/unwilling-single/1792779259",
+    "bild": "/bilder/veroeffentlichungen/1792779259.webp"
+  },
+  {
+    "id": 1791039478,
+    "titel": "Il pallone rosso",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-02-14",
+    "link": "https://music.apple.com/de/album/il-pallone-rosso-single/1791039478",
+    "bild": "/bilder/veroeffentlichungen/1791039478.webp"
+  },
+  {
+    "id": 1788422862,
+    "titel": "Travel Home",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-01-24",
+    "link": "https://music.apple.com/de/album/travel-home-single/1788422862",
+    "bild": "/bilder/veroeffentlichungen/1788422862.webp"
+  },
+  {
+    "id": 1785336536,
+    "titel": "All Because of You",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2025-01-10",
+    "link": "https://music.apple.com/de/album/all-because-of-you-single/1785336536",
+    "bild": "/bilder/veroeffentlichungen/1785336536.webp"
+  },
+  {
+    "id": 1783948768,
+    "titel": "Silent Night (feat. Many Miketta)",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-12-22",
+    "link": "https://music.apple.com/de/album/silent-night-feat-many-miketta-single/1783948768",
+    "bild": "/bilder/veroeffentlichungen/1783948768.webp"
+  },
+  {
+    "id": 1781517574,
+    "titel": "Blue Christmas",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-12-13",
+    "link": "https://music.apple.com/de/album/blue-christmas-single/1781517574",
+    "bild": "/bilder/veroeffentlichungen/1781517574.webp"
+  },
+  {
+    "id": 1779034479,
+    "titel": "All the Reasons Why",
+    "von": "Mike McKee & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-11-29",
+    "link": "https://music.apple.com/de/album/all-the-reasons-why-single/1779034479",
+    "bild": "/bilder/veroeffentlichungen/1779034479.webp"
+  },
+  {
+    "id": 1775706570,
+    "titel": "Farewell, James",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-11-15",
+    "link": "https://music.apple.com/de/album/farewell-james-single/1775706570",
+    "bild": "/bilder/veroeffentlichungen/1775706570.webp"
+  },
+  {
+    "id": 1773635280,
+    "titel": "Versailles",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-11-01",
+    "link": "https://music.apple.com/de/album/versailles-single/1773635280",
+    "bild": "/bilder/veroeffentlichungen/1773635280.webp"
+  },
+  {
+    "id": 1772060179,
+    "titel": "NurDur",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-10-18",
+    "link": "https://music.apple.com/de/album/nurdur-single/1772060179",
+    "bild": "/bilder/veroeffentlichungen/1772060179.webp"
+  },
+  {
+    "id": 1765806395,
+    "titel": "Watching the birds",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "EP",
+    "datum": "2024-09-20",
+    "link": "https://music.apple.com/de/album/watching-the-birds-ep/1765806395",
+    "bild": "/bilder/veroeffentlichungen/1765806395.webp"
+  },
+  {
+    "id": 1768109826,
+    "titel": "Light in the forest",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-09-18",
+    "link": "https://music.apple.com/de/album/light-in-the-forest-single/1768109826",
+    "bild": "/bilder/veroeffentlichungen/1768109826.webp"
+  },
+  {
+    "id": 1757139200,
+    "titel": "Love & Peace",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-08-09",
+    "link": "https://music.apple.com/de/album/love-peace-single/1757139200",
+    "bild": "/bilder/veroeffentlichungen/1757139200.webp"
+  },
+  {
+    "id": 1749625640,
+    "titel": "Hometown Blues",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-06-28",
+    "link": "https://music.apple.com/de/album/hometown-blues-single/1749625640",
+    "bild": "/bilder/veroeffentlichungen/1749625640.webp"
+  },
+  {
+    "id": 1749009297,
+    "titel": "Another Day (feat. Fritz Roppel)",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-06-14",
+    "link": "https://music.apple.com/de/album/another-day-feat-fritz-roppel-single/1749009297",
+    "bild": "/bilder/veroeffentlichungen/1749009297.webp"
+  },
+  {
+    "id": 1750991552,
+    "titel": "Mobile (feat. Fritz Roppel)",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-06-09",
+    "link": "https://music.apple.com/de/album/mobile-feat-fritz-roppel-single/1750991552",
+    "bild": "/bilder/veroeffentlichungen/1750991552.webp"
+  },
+  {
+    "id": 1744266389,
+    "titel": "Time Is Running",
+    "von": "Jimmy Quango & Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-05-28",
+    "link": "https://music.apple.com/de/album/time-is-running-single/1744266389",
+    "bild": "/bilder/veroeffentlichungen/1744266389.webp"
+  },
+  {
+    "id": 1744087626,
+    "titel": "Lichter der Stadt (feat. Georg Dybowski)",
+    "von": "ChamberJazz",
+    "typ": "Single",
+    "datum": "2024-05-24",
+    "link": "https://music.apple.com/de/album/lichter-der-stadt-feat-georg-dybowski-single/1744087626",
+    "bild": "/bilder/veroeffentlichungen/1744087626.webp"
+  },
+  {
+    "id": 1744100325,
+    "titel": "Kairos (feat. Fritz Roppel)",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-05-11",
+    "link": "https://music.apple.com/de/album/kairos-feat-fritz-roppel-single/1744100325",
+    "bild": "/bilder/veroeffentlichungen/1744100325.webp"
+  },
+  {
+    "id": 1738945113,
+    "titel": "Provence",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-04-26",
+    "link": "https://music.apple.com/de/album/provence-single/1738945113",
+    "bild": "/bilder/veroeffentlichungen/1738945113.webp"
+  },
+  {
+    "id": 1735815638,
+    "titel": "Blueberries and Red Wine (feat. Fritz Roppel)",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-04-12",
+    "link": "https://music.apple.com/de/album/blueberries-and-red-wine-feat-fritz-roppel-single/1735815638",
+    "bild": "/bilder/veroeffentlichungen/1735815638.webp"
+  },
+  {
+    "id": 1733459709,
+    "titel": "White Trees",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-03-22",
+    "link": "https://music.apple.com/de/album/white-trees-single/1733459709",
+    "bild": "/bilder/veroeffentlichungen/1733459709.webp"
+  },
+  {
+    "id": 1736859038,
+    "titel": "Space",
+    "von": "ChamberJazz",
+    "typ": "Single",
+    "datum": "2024-03-22",
+    "link": "https://music.apple.com/de/album/space-single/1736859038",
+    "bild": "/bilder/veroeffentlichungen/1736859038.webp"
+  },
+  {
+    "id": 1731849527,
+    "titel": "Simple Doesn’t Mean Easy",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2024-03-08",
+    "link": "https://music.apple.com/de/album/simple-doesnt-mean-easy-single/1731849527",
+    "bild": "/bilder/veroeffentlichungen/1731849527.webp"
+  },
+  {
+    "id": 1669083711,
+    "titel": "Nichts für immer (feat. ChamberJazz)",
+    "von": "Finn Keidel",
+    "typ": "Single",
+    "datum": "2023-01-29",
+    "link": "https://music.apple.com/de/album/nichts-f%C3%BCr-immer-feat-chamberjazz-single/1669083711",
+    "bild": "/bilder/veroeffentlichungen/1669083711.webp"
+  },
+  {
+    "id": 1730529282,
+    "titel": "Salut",
+    "von": "Georg Dybowski",
+    "typ": "Single",
+    "datum": "2017-11-01",
+    "link": "https://music.apple.com/de/album/salut-single/1730529282",
+    "bild": "/bilder/veroeffentlichungen/1730529282.webp"
+  },
+  {
+    "id": 1734443835,
+    "titel": "Simple Doesn’t Mean Easy",
+    "von": "Georg Dybowski",
+    "typ": "Album",
+    "datum": "2017-11-01",
+    "link": "https://music.apple.com/de/album/simple-doesnt-mean-easy/1734443835",
+    "bild": "/bilder/veroeffentlichungen/1734443835.webp"
+  }
+]

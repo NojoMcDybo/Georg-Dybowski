@@ -1,0 +1,102 @@
+/* Platten: Fächer, Plattenspieler, Hörproben */
+
+/* Schallplatte aus Verläufen. Auf dem Plattenspieler werden die Rillen gezeichnet, siehe 36-plattenspieler.js. */
+.scheibe{position:relative;display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.6) 0 19.4%,transparent 20.2%),repeating-radial-gradient(circle closest-side,rgba(255,250,236,.075) 0 .7px,transparent .7px 2.6px),conic-gradient(from 38deg,#171614 0,#4a4842 7%,#171614 17%,#121110 48%,#3f3d38 57%,#171614 67%,#171614 100%);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.scheibe>img{position:absolute;inset:32.5%;width:35%;height:35%;border-radius:50%;object-fit:cover}
+.scheibe::after{content:"";position:absolute;inset:49%;border-radius:50%;background:#F3ECE0}
+.flieger{position:fixed;left:0;top:0;width:420px;height:420px;z-index:120;pointer-events:none;will-change:transform;filter:drop-shadow(0 26px 30px rgba(0,0,0,.42))}
+
+.platten{background:radial-gradient(80% 46% at 50% 30%,#34473A 0,rgba(52,71,58,0) 100%),var(--grund);color:var(--fliess);overflow:clip}
+.platten-kopf{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:26px 48px;margin-bottom:0!important}
+.platten-wahl{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.ansicht .sym-faecher,.als-liste .ansicht .sym-liste{display:none}
+.als-liste .ansicht .sym-faecher{display:block}
+html:not(.js) :is(.faecher,.tisch,.platten-wahl){display:none}
+
+.faecher{--c:clamp(140px,min(15.5vw,23svh),252px);position:relative;margin-inline:calc(var(--rand)*-1);height:calc(var(--c)*1.6);perspective:1500px;outline-offset:-8px}
+.faecher ul{position:absolute;inset:0;transform-style:preserve-3d}
+.faecher li{position:absolute;left:calc(50% - var(--c)/2);bottom:5%;width:var(--c);height:var(--c);transition:transform .55s var(--aus)}
+.huelle{position:relative;display:block;width:var(--c);height:var(--c)}
+.huelle-bild{position:relative;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 18px 38px -12px rgba(0,0,0,.6);outline:1px solid rgba(255,255,255,.09);outline-offset:-1px}
+.huelle .scheibe{position:absolute;inset:2.5%;transition:transform .5s var(--aus)}
+.lugt .huelle .scheibe{transform:translateY(-50%)}
+.zieht .huelle .scheibe{transform:translateY(-98%);transition-duration:.2s}
+.leer .huelle .scheibe{visibility:hidden}
+.huelle:focus-visible{outline:0}
+.huelle:focus-visible .huelle-bild{outline:3px solid var(--saite-hell);outline-offset:4px}
+.faecher-text{min-height:3.4em;margin-top:8px;text-align:center;line-height:1.3}
+.faecher-text b{display:block;font:italic 400 clamp(1.5rem,1.2rem + .8vw,2.05rem)/1.15 var(--titel);color:var(--schrift)}
+.faecher-text span{color:var(--leise)}
+/* Handy und Tablet: die Hüllen rollen vorbei, die mittlere steht vorn */
+.faecher.rolle{--c:clamp(170px,min(54vw,34svh),300px);height:calc(var(--c)*1.5);overflow-x:auto;overflow-y:hidden;perspective:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+.faecher.rolle::-webkit-scrollbar{display:none}
+.faecher.rolle ul{position:relative;inset:auto;display:flex;width:max-content;height:100%;align-items:end;padding-bottom:calc(var(--c)*.14);transform-style:flat}
+.faecher.rolle .lugt .scheibe{transform:translateY(-33%)}
+.faecher.rolle li{position:relative;left:auto;bottom:auto;flex:none;width:calc(var(--c)*.6);scroll-snap-align:center;transition:none}
+.faecher.rolle .huelle{position:absolute;left:calc(var(--c)*-.2)}
+
+.tisch{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,92px);align-items:center;margin-top:clamp(10px,1.4vw,24px)}
+.dreher{position:relative;width:min(100%,max(420px,64svh));justify-self:end;aspect-ratio:1/.82;border-radius:clamp(10px,1.3vw,20px);background:linear-gradient(158deg,#FBF6EB 0,#EDE2CF 46%,#D9CAB1 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -5px 0 #BBA98A,0 44px 70px -26px rgba(0,0,0,.62),0 10px 22px -8px rgba(0,0,0,.4)}
+.teller{position:absolute;left:3.5%;top:3.05%;width:77%;aspect-ratio:1;border-radius:50%;cursor:pointer;background:radial-gradient(circle closest-side,#2A2926 0 93%,transparent 93.4%),repeating-conic-gradient(#8E8B82 0 1.1deg,#33322E 1.1deg 2.4deg);box-shadow:0 1.2vw 2.4vw -.4vw rgba(60,44,20,.6),inset 0 0 0 1px rgba(0,0,0,.5)}
+.teller .scheibe{position:absolute;inset:2.5%;background:none;box-shadow:0 0 0 1px #050504,0 3px 9px rgba(0,0,0,.5);will-change:transform}
+.teller .scheibe::after{content:none}
+.teller .scheibe.weg{visibility:hidden}
+.rille{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.teller .etikett{box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.glanz{position:absolute;inset:2.5%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:conic-gradient(from 32deg,transparent 0,rgba(255,250,238,.34) 7%,transparent 17%,transparent 47%,rgba(255,250,238,.26) 56%,transparent 67%,transparent 82%,rgba(255,250,238,.07) 88%,transparent 95%);-webkit-mask:radial-gradient(circle closest-side,transparent 37.5%,#000 38.5% 98%,transparent 99%);mask:radial-gradient(circle closest-side,transparent 37.5%,#000 38.5% 98%,transparent 99%)}
+.weg+.glanz{opacity:.25}
+.dorn{position:absolute;inset:49.1%;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff,#A9A498 60%,#6b675e);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.arm{position:absolute;left:80.03%;top:4.92%;width:19.93%;overflow:visible;filter:drop-shadow(-.35vw .7vw .5vw rgba(50,34,12,.42));pointer-events:none;touch-action:none}
+.arm-dreh{transform-box:view-box;transform-origin:60px 60px;cursor:grab;pointer-events:auto}
+.hoch .arm-dreh{cursor:grabbing}
+.arm-sockel{fill:#E8DCC6;stroke:#C9B897;stroke-width:1.5}
+.arm-ring{fill:#33322E}
+.arm-rohr{fill:none;stroke:#C98F45;stroke-width:8;stroke-linecap:round}
+.arm-gewicht{fill:#2B2A27}
+.arm-kopf{fill:#F2E6D0;stroke:#F2E6D0;stroke-width:4;stroke-linejoin:round}
+.arm-nadel{stroke:#E2A85C;stroke-width:3;stroke-linecap:round}
+.arm-lager{fill:#E2A85C;stroke:#8F5D1F;stroke-width:1.5}
+.dreher-schild{position:absolute;right:6%;bottom:6.5%;font:600 clamp(.8rem,1.15vw,1.05rem)/1 var(--text);color:#4B3F2D}
+.dreher-schild i{font-size:.58em;font-style:normal;vertical-align:.62em;margin-left:1px}
+.dreher-licht{position:absolute;right:15.5%;bottom:7.4%;width:9px;height:9px;border-radius:50%;background:#9C8B6D;transition:background-color .4s,box-shadow .4s}
+.laeuft .dreher-licht{background:#E8892B;box-shadow:0 0 0 3px rgba(232,137,43,.25),0 0 12px 2px rgba(232,137,43,.6)}
+
+.auslage .platteninfo{max-width:560px}
+.platteninfo .mit{color:var(--akzent);font-weight:500}
+.auslage h3{font-size:clamp(2.1rem,1.1rem + 2.7vw,4rem);line-height:1;letter-spacing:-.024em;margin:.18em 0 .32em}
+.hoerproben{margin:1.1em 0 1em;border-top:1.5px solid var(--linie)}
+.hoerproben li{position:relative;border-bottom:1.5px solid var(--linie)}
+.probe{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:14px;width:100%;min-height:64px;padding:8px 0;color:var(--schrift)}
+.probe-knopf{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linie);transition:background-color .25s,color .25s,transform .4s var(--feder)}
+.probe-knopf .sym{width:22px;height:22px}
+.probe-titel{font-size:1.08rem;font-weight:500;line-height:1.3}
+.probe-zeit{font-size:.92rem;color:var(--leise);font-variant-numeric:tabular-nums}
+.aktiv .probe-knopf{background:var(--akzent);color:#24170C;box-shadow:none}
+@media (hover:hover){.probe:hover .probe-knopf{background:var(--akzent);color:#24170C;box-shadow:none;transform:scale(1.06)}}
+.besetzung{font-size:.95rem;color:var(--leise)}
+.stelle{-webkit-appearance:none;appearance:none;display:block;position:absolute;left:62px;right:0;bottom:-14px;width:calc(100% - 62px);height:28px;margin:0;background:transparent;cursor:pointer;z-index:1}
+.stelle::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--saite-hell) calc(var(--f,0)*100%),transparent 0)}
+.stelle::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--saite-hell) calc(var(--f,0)*100%),transparent 0)}
+.stelle::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:var(--saite-hell);border:0}
+.stelle::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--saite-hell);border:0}
+
+.js .plattenliste{display:none}
+.plattenliste{display:grid;margin-top:clamp(40px,5vw,76px);grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:clamp(36px,4vw,64px) clamp(28px,5vw,84px)}
+.als-liste :is(.faecher,.faecher-text,.tisch){display:none}
+.js .als-liste .plattenliste{display:grid}
+.plattenliste .platte{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:clamp(18px,2.2vw,32px);align-items:start}
+.plattenliste .cover{width:100%;border-radius:4px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.plattenliste h3{margin:.1em 0 .4em}
+.platten .platten-fuss{text-align:center}
+
+@media (max-width:760px){.platten-wahl{gap:8px}.platten-wahl .chips{display:contents}}
+@media (max-width:899px){
+  .tisch{grid-template-columns:1fr;gap:34px;margin-top:14px}
+  .dreher{justify-self:center;width:min(100%,560px)}
+  .auslage .platteninfo{max-width:none}
+}
+@media (max-width:560px){
+  .plattenliste .platte{grid-template-columns:1fr}
+  .plattenliste .cover{max-width:220px}
+  .auslage .knoepfe .knopf{flex:1 1 100%}
+}

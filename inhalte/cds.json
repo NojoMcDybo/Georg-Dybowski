@@ -1,76 +1,184 @@
 {
   "preis": "15 €",
-  "versandhinweis": "inklusive Porto und Versand",
+  "versandhinweis": "inklusive aller Steuern, Porto und Versand",
   "cds": [
     {
       "titel": "Quite a Tale to Tell",
       "mit": "ChamberJazz",
+      "art": "ChamberJazz",
       "cover": "/bilder/alben/quite-a-tale-to-tell.webp",
-      "platte": "/bilder/platten/quite-a-tale-to-tell.webp",
+      "text": "Das Debüt: ein Livemitschnitt des ersten ChamberJazz-Konzerts im Oberhausener Kino im Walzenlager.",
+      "besetzung": "Georg Dybowski (Gitarre), Matthias Keidel (Saxophon), Jens Taken (Bass)",
+      "hoerproben": [
+        {
+          "titel": "Another Day",
+          "datei": "/ton/quite-a-tale-to-tell--another-day.mp3"
+        },
+        {
+          "titel": "Yellow and Blue",
+          "datei": "/ton/quite-a-tale-to-tell--yellow-and-blue.mp3"
+        }
+      ],
       "lieferbar": true,
       "anhoeren": ""
     },
     {
       "titel": "Lichterschatten",
       "mit": "ChamberJazz",
+      "art": "ChamberJazz",
       "cover": "/bilder/alben/lichterschatten.webp",
-      "platte": "/bilder/platten/lichterschatten.webp",
+      "text": "Eigene Stücke für Saxophon, Stahlsaitengitarre und E-Bass, aufgenommen in der Friedenskirche Ratingen.",
+      "besetzung": "Georg Dybowski (Gitarre), Matthias Keidel (Saxophon), Jens Taken (Bass)",
+      "hoerproben": [
+        {
+          "titel": "Die Lichter der Stadt",
+          "datei": "/ton/lichterschatten--die-lichter-der-stadt.mp3"
+        },
+        {
+          "titel": "Lichterschatten",
+          "datei": "/ton/lichterschatten--lichterschatten.mp3"
+        }
+      ],
       "lieferbar": true,
       "anhoeren": "https://open.spotify.com/album/1ar7X6ndRbYZPxIJpzMS7S"
     },
     {
       "titel": "Weihnachten",
       "mit": "ChamberJazz",
+      "art": "ChamberJazz",
       "cover": "/bilder/alben/weihnachten.webp",
-      "platte": "/bilder/platten/weihnachten.webp",
+      "text": "Bekannte Weihnachtslieder, entstaubt: verspielt und tiefsinnig, frech und fröhlich, aber auch melancholisch und ganz zart.",
+      "besetzung": "Georg Dybowski (Gitarre), Matthias Keidel (Saxophon), Jens Taken (Bass)",
+      "hoerproben": [
+        {
+          "titel": "Ich steh an deiner Krippen hier",
+          "datei": "/ton/weihnachten--ich-steh-an-deiner-krippen-hier.mp3"
+        },
+        {
+          "titel": "Maria durch ein Dornwald ging",
+          "datei": "/ton/weihnachten--maria-durch-ein-dornwald-ging.mp3"
+        }
+      ],
       "lieferbar": false,
       "anhoeren": ""
     },
     {
       "titel": "Mobile",
       "mit": "ChamberJazz",
+      "art": "ChamberJazz",
       "cover": "/bilder/alben/mobile.webp",
-      "platte": "/bilder/platten/mobile.webp",
+      "text": "Saxophon, Stahlsaitengitarre und E-Bass tanzen umeinander wie die Teile eines Mobiles.",
+      "besetzung": "Georg Dybowski (Gitarre), Matthias Keidel (Saxophon), Fritz Roppel (Bass)",
+      "hoerproben": [
+        {
+          "titel": "Sommerregen",
+          "datei": "/ton/mobile--sommerregen.mp3"
+        },
+        {
+          "titel": "Three in Action",
+          "datei": "/ton/mobile--three-in-action.mp3"
+        }
+      ],
       "lieferbar": true,
-      "anhoeren": ""
+      "anhoeren": "https://music.apple.com/de/album/mobile/1838426512"
     },
     {
       "titel": "Simple Doesn’t Mean Easy",
       "mit": "Georg Dybowski",
+      "art": "Solo",
       "cover": "/bilder/alben/simple-doesnt-mean-easy.webp",
-      "platte": "/bilder/platten/simple-doesnt-mean-easy.webp",
+      "text": "Akustische Fingerstyle-Stücke, live gespielt, ohne Overdubs.",
+      "besetzung": "Georg Dybowski (Gitarre)",
+      "hoerproben": [
+        {
+          "titel": "Bonsoir Jacques",
+          "datei": "/ton/simple-doesnt-mean-easy--bonsoir-jacques.mp3"
+        },
+        {
+          "titel": "Walzer für T.W.",
+          "datei": "/ton/simple-doesnt-mean-easy--walzer-fuer-tw.mp3"
+        }
+      ],
       "lieferbar": true,
-      "anhoeren": ""
+      "anhoeren": "https://music.apple.com/de/album/simple-doesnt-mean-easy/1734443835"
     },
     {
       "titel": "Once and Again",
-      "mit": "Georg Dybowski / Sebastian Reimann",
+      "mit": "Georg Dybowski & Sebastian Reimann",
+      "art": "Duo",
       "cover": "/bilder/alben/once-and-again.webp",
-      "platte": "",
+      "text": "Groovige und doch romantische Stücke für Geige und Gitarre.",
+      "besetzung": "Georg Dybowski (Gitarre), Sebastian Reimann (Geige)",
+      "hoerproben": [
+        {
+          "titel": "Café Noir",
+          "datei": "/ton/once-and-again--cafe-noir.mp3"
+        },
+        {
+          "titel": "Frau Ute",
+          "datei": "/ton/once-and-again--frau-ute.mp3"
+        }
+      ],
       "lieferbar": true,
       "anhoeren": ""
     },
     {
       "titel": "Harvest Time",
-      "mit": "Georg Dybowski / Gregorio Mangano",
+      "mit": "Georg Dybowski & Gregorio Mangano",
+      "art": "Duo",
       "cover": "/bilder/alben/harvest-time.webp",
-      "platte": "/bilder/platten/harvest-time.webp",
+      "text": "Trompete und Gitarre: melodiöse, groovige Stücke.",
+      "besetzung": "Georg Dybowski (Gitarre), Gregorio Mangano (Trompete)",
+      "hoerproben": [
+        {
+          "titel": "Gaia",
+          "datei": "/ton/harvest-time--gaia.mp3"
+        },
+        {
+          "titel": "Das Männchen auf dem Bücherbrett",
+          "datei": "/ton/harvest-time--das-maennchen-auf-dem-buecherbrett.mp3"
+        }
+      ],
       "lieferbar": true,
       "anhoeren": ""
     },
     {
-      "titel": "Sauber",
-      "mit": "Georg Dybowski",
+      "titel": "(noch)",
+      "mit": "SAUBER!",
+      "art": "Quartett",
       "cover": "/bilder/alben/sauber.webp",
-      "platte": "/bilder/platten/sauber.webp",
+      "text": "Dieses Quartett spielt Jazz, der sich gewaschen hat. Hygienisch, gepflegt und wunderbar unordentlich.",
+      "besetzung": "Georg Dybowski (Gitarre), Markus Conrads (Kontrabass), Gregorio Mangano (Trompete & Flügelhorn), Maik Ollhoff (Schlagzeug)",
+      "hoerproben": [
+        {
+          "titel": "Little Gangster",
+          "datei": "/ton/sauber--little-gangster.mp3"
+        },
+        {
+          "titel": "Lydian Steps",
+          "datei": "/ton/sauber--lydian-steps.mp3"
+        }
+      ],
       "lieferbar": true,
       "anhoeren": ""
     },
     {
       "titel": "Space Between Notes",
-      "mit": "Georg Dybowski / Fritz Roppel",
+      "mit": "Georg Dybowski & Fritz Roppel",
+      "art": "Duo",
       "cover": "/bilder/alben/space-between-notes.webp",
-      "platte": "/bilder/platten/space-between-notes.webp",
+      "text": "Eine sehr intime Konversation zwischen Gitarre und Kontrabass.",
+      "besetzung": "Georg Dybowski (Gitarre), Fritz Roppel (Kontrabass)",
+      "hoerproben": [
+        {
+          "titel": "Blueberries and Red Wine",
+          "datei": "/ton/space-between-notes--blueberries-and-red-wine.mp3"
+        },
+        {
+          "titel": "Kairos",
+          "datei": "/ton/space-between-notes--kairos.mp3"
+        }
+      ],
       "lieferbar": true,
       "anhoeren": ""
     }

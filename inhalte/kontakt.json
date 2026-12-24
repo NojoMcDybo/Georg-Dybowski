@@ -4,7 +4,7 @@
   "ort": "46236 Bottrop",
   "email": "georgmika58@gmail.com",
   "telefon": "",
-  "einladung": "Fragen zu Konzerten, Buchungen oder CDs? Schreiben Sie mir einfach.",
+  "einladung": "Fragen zu Konzerten, Buchungen oder CDs? Schreib mir einfach.",
   "plattformen": [
     {
       "name": "Spotify",
@@ -36,5 +36,25 @@
       "info": "Georg Dybowski",
       "link": "https://www.facebook.com/share/1AuDgV5VGa/"
     }
-  ]
+  ],
+  "kurztext": "Georg Dybowski ist Gitarrist und Komponist aus Bottrop. Er studierte klassische Gitarre in Dortmund und Jazzgitarre in Arnheim, Niederlande. Auf neun CDs sind vor allem eigene Kompositionen zu hören: solo, im Duo mit Fritz Roppel (Kontrabass), Sebastian Reimann (Geige) und Gregorio Mangano (Trompete), mit dem Quartett SAUBER! und mit dem Ensemble ChamberJazz, das seit 2005 kammermusikalischen, akustischen Jazz spielt.",
+  "besetzungen": [
+    {
+      "name": "Solo",
+      "info": "Akustische Gitarre, eigene Stücke"
+    },
+    {
+      "name": "Duo",
+      "info": "mit Kontrabass, Geige oder Trompete"
+    },
+    {
+      "name": "SAUBER!",
+      "info": "Jazzquartett mit Schlagzeug, Kontrabass und Trompete"
+    },
+    {
+      "name": "ChamberJazz",
+      "info": "Gitarre, Saxophon und Bass, auf Wunsch mit Trompete"
+    }
+  ],
+  "livevideo": "https://www.youtube.com/watch?v=biBth2jghTs"
 }

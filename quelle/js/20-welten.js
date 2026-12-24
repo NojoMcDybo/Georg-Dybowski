@@ -1,0 +1,281 @@
+// Drei Welten nebeneinander, wie im Prototyp: Pille, Ränder, Pfeiltasten, dazu Wischen auf dem Handy.
+// Jede Welt ist eine echte Seite. Beim ersten Lebenszeichen holt sich der Browser die Nachbarn dazu,
+// danach gleiten sie ohne Neuladen herein, und die Musik läuft weiter.
+const haupt = $(".welten"), insel = $(".insel"), pille = $(".pille");
+const Welten = { nr: haupt ? +$(".welt", haupt).dataset.welt : -1, el: [], schiebt: false, beiWechsel: [] };
+
+// Der Schieber in der Pille steht hinter der aktiven Welt; zwischen zwei Welten wandert er anteilig mit
+function schieber(stelle, gleitend) {
+  const k = $$("a", pille), a = k[Math.floor(stelle)], b = k[Math.ceil(stelle)], t = stelle % 1, s = $(".schieber", pille);
+  if (!a || !b) return;
+  s.style.transition = gleitend ? `transform .95s ${GLEITEN}, width .95s ${GLEITEN}, background-color .6s` : "";
+  s.style.setProperty("--x", `${misch(a.offsetLeft, b.offsetLeft, t)}px`);
+  s.style.setProperty("--w", `${misch(a.offsetWidth, b.offsetWidth, t)}px`);
+}
+
+if (haupt) {
+  const basis = haupt.dataset.basis, PFADE = [`${basis}chamberjazz/`, basis, `${basis}social/`], NAMEN = ["ChamberJazz", "Künstler", "Social"];
+  const punkte = $(".punkte"), knoepfe = $$("a", pille), rand = { l: $(".rand-l"), r: $(".rand-r") };
+  const lagen = [0, 0, 0], menues = [], laedt = [];
+  const ansage = document.body.appendChild(Object.assign(document.createElement("p"), { className: "nur-vorlesen" }));
+  ansage.setAttribute("aria-live", "polite");
+
+  const erste = $(".welt", haupt);
+  Welten.el[Welten.nr] = erste;
+  menues[Welten.nr] = punkte.innerHTML;
+  laedt[Welten.nr] = Promise.resolve(erste);
+  history.scrollRestoration = "manual";
+
+  const lade = (i) => laedt[i] ||= fetch(PFADE[i]).then((a) => (a.ok ? a.text() : Promise.reject(new Error(a.status)))).then((t) => {
+    const seite = new DOMParser().parseFromString(t, "text/html"), el = document.adoptNode($(".welt", seite));
+    el.hidden = true;
+    menues[i] = $(".punkte", seite).innerHTML;
+    Welten.el[i] = el;
+    if (i < Welten.nr) haupt.prepend(el); else haupt.append(el);
+    belebe(el);
+    return el;
+  }).catch((f) => { laedt[i] = null; throw f; });
+
+  // --- Rahmen auf die neue Welt umstellen ---
+  function rahmen(ziel, gleitend) {
+    const el = Welten.el[ziel];
+    knoepfe.forEach((k, i) => (i === ziel ? k.setAttribute("aria-current", "page") : k.removeAttribute("aria-current")));
+    schieber(ziel, gleitend);
+    insel.dataset.ton = el.classList[1];
+    insel.classList.remove("schmal");
+    punkte.innerHTML = menues[ziel];
+    if (gleitend && !ruhig()) punkte.animate([{ opacity: 0, transform: `translateX(${ziel > Welten.nr ? 24 : -24}px)` }, { opacity: 1, transform: "none" }], { duration: 500, delay: 260, easing: AN, fill: "backwards" });
+    document.body.className = el.classList[1];
+    document.title = el.dataset.titel;
+    $("meta[name=theme-color]").content = el.dataset.farbe;
+    for (const [s, n] of [["l", ziel - 1], ["r", ziel + 1]]) {
+      rand[s].hidden = !PFADE[n];
+      if (PFADE[n]) { rand[s].href = PFADE[n]; $("span", rand[s]).textContent = s === "l" ? `← ${NAMEN[n]}` : `${NAMEN[n]} →`; }
+    }
+  }
+
+  // --- Der Wechsel: alte Welt festhalten, neue daneben in die Seite stellen, beide schieben ---
+  let lauf = null;
+  function stelleDaneben(ziel, lage) {
+    const alt = Welten.el[Welten.nr], neu = Welten.el[ziel];
+    lagen[Welten.nr] = scrollY;
+    lauf = { ziel, alt, neu, r: Math.sign(ziel - Welten.nr), breite: haupt.clientWidth };
+    neu.hidden = false;
+    neu.classList.add("kommt");
+    neu.style.transform = `translateX(${lauf.r * lauf.breite}px)`;
+    alt.classList.add("geht");
+    alt.scrollTop = lagen[Welten.nr];
+    haupt.classList.add("schiebt");
+    scrollTo({ top: lage ?? lagen[ziel], behavior: "instant" });
+    Welten.schiebt = true;
+  }
+  const lageBei = (x) => { lauf.alt.style.transform = `translateX(${x}px)`; lauf.neu.style.transform = `translateX(${x + lauf.r * lauf.breite}px)`; };
+  async function gleiteZu(von, nach, dauer, kurve) {
+    const { alt, neu, r, breite } = lauf, o = { duration: ruhig() ? 0 : dauer, easing: kurve, fill: "both" };
+    const a = alt.animate([{ transform: `translateX(${von}px)` }, { transform: `translateX(${nach}px)` }], o);
+    const b = neu.animate([{ transform: `translateX(${von + r * breite}px)` }, { transform: `translateX(${nach + r * breite}px)` }], o);
+    // Im Hintergrund stehen Animationen still. Der Wecker sorgt dafür, dass der Wechsel trotzdem fertig wird.
+    await Promise.race([Promise.allSettled([a.finished, b.finished]), new Promise((w) => setTimeout(w, o.duration + 350))]);
+    a.cancel(); b.cancel();
+  }
+  function raeumeAuf(geblieben) {
+    const { alt, neu, ziel } = lauf, weg = geblieben ? neu : alt, da = geblieben ? alt : neu;
+    weg.hidden = true;
+    for (const e of [alt, neu]) { e.classList.remove("geht", "kommt"); e.style.transform = ""; }
+    haupt.classList.remove("schiebt");
+    if (geblieben) scrollTo({ top: lagen[Welten.nr], behavior: "instant" });
+    else Welten.nr = ziel;
+    lauf = null;
+    Welten.schiebt = false;
+    beobachte(da);
+    for (const f of Welten.beiWechsel) f(Welten.nr, da);
+  }
+
+  let sperre = 0, weitWeg = true;
+  async function gehe(ziel, { anker = "", lage, verlauf = true, fokus = false } = {}) {
+    if (!PFADE[ziel] || ziel === Welten.nr || Welten.schiebt) return;
+    Welten.schiebt = true;
+    entspanne();
+    try {
+      await Promise.race([lade(ziel), new Promise((_, nein) => setTimeout(() => nein(new Error("Zeit")), 4000))]);
+    } catch { location.href = PFADE[ziel] + anker; return; }
+    merke();
+    if (verlauf) history.pushState({ lage: 0 }, "", PFADE[ziel] + anker);
+    const neu = Welten.el[ziel];
+    if (anker) { neu.hidden = false; const z = $(anker, neu); lage = z ? z.offsetTop : 0; neu.hidden = true; }
+    rahmen(ziel, true);
+    stelleDaneben(ziel, lage);
+    await naechsterTakt();
+    await gleiteZu(0, -lauf.r * lauf.breite, 950, GLEITEN);
+    raeumeAuf(false);
+    sperre = Date.now() + 1000;
+    weitWeg = false;
+    ansage.textContent = knoepfe[ziel].textContent;
+    if (fokus) { const u = $(anker ? `${anker} h2` : "h1", neu); if (u) { u.tabIndex = -1; u.focus({ preventScroll: true }); } }
+    merke();
+  }
+  Welten.gehe = gehe;
+
+  // --- Klicks auf Links zu den Welten ---
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+    const u = new URL(a.href), ziel = u.origin === location.origin ? PFADE.indexOf(u.pathname) : -1;
+    if (ziel < 0) return;
+    if (ziel !== Welten.nr) { e.preventDefault(); gehe(ziel, { anker: u.hash, fokus: !a.closest(".insel,.rand") }); }
+    else if (!u.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: ruhig() ? "instant" : "smooth" }); }
+    else { springt = true; clearTimeout(sprungEnde); sprungEnde = setTimeout(() => (springt = false), 1600); }
+  });
+
+  // --- Zurück und Vor: jede Welt steht im Verlauf, jede Stelle merkt sich ihre Höhe ---
+  let merkZeit;
+  function merke() { clearTimeout(merkZeit); if (!Welten.schiebt || lauf) history.replaceState({ ...history.state, lage: scrollY }, ""); }
+  addEventListener("popstate", (e) => {
+    const ziel = PFADE.indexOf(location.pathname), lage = e.state?.lage;
+    if (ziel < 0) return location.reload();
+    if (ziel !== Welten.nr) gehe(ziel, { verlauf: false, anker: lage == null ? location.hash : "", lage });
+    else if (lage != null) scrollTo({ top: lage, behavior: "instant" });
+  });
+
+  // --- Beim Scrollen: zweite Reihe einklappen, aktuellen Abschnitt zeigen, Ton der Insel anpassen ---
+  let letzte = scrollY, beob, springt = false, sprungEnde; // springt: Ein Link rollt gerade zu einem Abschnitt, dann bleibt die Insel schmal und verdeckt nichts
+  document.addEventListener("scrollend", () => (springt = false));
+  addEventListener("scroll", () => {
+    if (Welten.schiebt) return;
+    const y = scrollY, d = y - letzte;
+    if (y < 140 || (d < -7 && !springt) || (maus.matches && insel.matches(":hover"))) insel.classList.remove("schmal"); else if (d > 7 || springt) insel.classList.add("schmal");
+    letzte = y;
+    entspanne();
+    clearTimeout(merkZeit);
+    merkZeit = setTimeout(merke, 260);
+  }, { passive: true });
+  insel.addEventListener("focusin", () => insel.classList.remove("schmal"));
+  insel.addEventListener("pointerenter", () => insel.classList.remove("schmal"));
+
+  function beobachte(welt) {
+    beob?.disconnect();
+    const links = $$("a", punkte), ziele = links.map((a) => $(a.hash, welt)), drin = new Set();
+    beob = new IntersectionObserver((e) => {
+      for (const x of e) x.isIntersecting ? drin.add(x.target) : drin.delete(x.target);
+      const hier = ziele.findLast((z) => drin.has(z));
+      links.forEach((a, i) => a.classList.toggle("hier", !!hier && ziele[i] === hier));
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    ziele.forEach((z) => z && beob.observe(z));
+  }
+  const tonBeob = new IntersectionObserver((e) => {
+    for (const x of e) x.target.dataset.oben = x.isIntersecting ? "1" : "";
+    if (!Welten.schiebt) insel.dataset.ton = $("[data-ton][data-oben='1']", Welten.el[Welten.nr])?.dataset.ton || Welten.el[Welten.nr].classList[1];
+  }, { rootMargin: "-46px 0px -100% 0px" });
+  beleben.push((welt) => $$("section[data-ton]", welt).forEach((s) => tonBeob.observe(s)));
+
+  // --- Ränder: 70 Pixel breit, 0,72 Sekunden verweilen oder klicken, danach eine Sekunde Ruhe (alles wie im Prototyp) ---
+  const spannung = { l: 0, r: 0 }, ziehen = { l: 0, r: 0 }, tempo = { l: 0, r: 0 };
+  let gespannt = null, seit = 0, zeigerY = 0, malt = false;
+  for (const s of "lr") { const p = $("path", rand[s]); p.after(p.cloneNode()); }
+  function maleRand() {
+    malt = false;
+    let bewegt = false;
+    for (const s of "lr") {
+      const h = rand[s].clientHeight, x0 = s === "l" ? 11 : 59, r = s === "l" ? 1 : -1, zug = gespannt === s ? ziehen[s] : 0;
+      tempo[s] = (tempo[s] + (zug - spannung[s]) * 0.2) * (gespannt === s ? 0.62 : 0.9);
+      spannung[s] += tempo[s];
+      const d = `M${x0} 0Q${x0 + r * spannung[s] * 2} ${gespannt === s ? zeigerY : h / 2} ${x0} ${h}`, [a, b] = $$("path", rand[s]);
+      a.setAttribute("d", d); b.setAttribute("d", d);
+      const anteil = gespannt === s ? klemme((performance.now() - seit) / 720, 0, 1) : 0, lang = h * 1.02;
+      b.style.strokeDasharray = `${lang * anteil} ${lang * 2}`;
+      b.style.strokeDashoffset = `${-(h - lang * anteil) / 2}`;
+      if (anteil >= 1) { entspanne(); gehe(Welten.nr - r); } // r zeigt ins Bild hinein, der Nachbar liegt dahinter
+      bewegt ||= gespannt === s || Math.abs(tempo[s]) > 0.03 || Math.abs(spannung[s]) > 0.05;
+    }
+    if (bewegt) wecke();
+  }
+  function wecke() { if (!malt) { malt = true; requestAnimationFrame(maleRand); } }
+  function entspanne() { if (!gespannt) return; rand[gespannt].classList.remove("nah"); gespannt = null; wecke(); }
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || !maus.matches || Welten.schiebt) return;
+    const b = document.documentElement.clientWidth, s = e.clientX < 70 ? "l" : e.clientX > b - 70 && e.clientX < b - 3 ? "r" : null;
+    if (!s) { weitWeg = true; return entspanne(); }
+    if (rand[s].hidden || e.buttons || Date.now() < sperre || !weitWeg || e.target.closest?.(".insel,.spieler,dialog,button,.notenblatt,.streifen,a:not(.rand)")) return entspanne();
+    zeigerY = e.clientY - rand[s].getBoundingClientRect().top;
+    ziehen[s] = klemme(s === "l" ? e.clientX - 11 : b - e.clientX - 11, 4, 46);
+    if (gespannt !== s) { entspanne(); gespannt = s; seit = performance.now(); rand[s].classList.add("nah"); lade(Welten.nr + (s === "l" ? -1 : 1)).catch(() => {}); }
+    wecke();
+  });
+  document.documentElement.addEventListener("pointerleave", entspanne);
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".rand")) entspanne(); });
+  wecke();
+
+  // --- Pfeiltasten ---
+  addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    if ($("dialog[open]") || e.target.closest?.("input,textarea,select,audio,video,[role=slider],.notenblatt,.streifen,.faecher")) return;
+    gehe(Welten.nr + (e.key === "ArrowRight" ? 1 : -1));
+  });
+
+  // --- Wischen: bewusst schwer auszulösen, es braucht Strecke oder deutliches Tempo. Der äußerste Rand gehört dem Browser. ---
+  let w = null;
+  haupt.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    w = e.touches.length > 1 || Welten.schiebt || t.clientX < 24 || t.clientX > innerWidth - 24 || e.target.closest(".spielbar,.notenblatt,.streifen,.faecher,[role=slider]") ? null : { x: t.clientX, y: t.clientY, dx: 0, zuletzt: [] };
+  }, { passive: true });
+  haupt.addEventListener("touchmove", (e) => {
+    if (!w) return;
+    const t = e.touches[0], dx = t.clientX - w.x, dy = t.clientY - w.y;
+    if (!w.fest) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 0.8) return void (w = null);
+      if (Math.abs(dx) < 14) return;
+      const ziel = Welten.nr + (dx < 0 ? 1 : -1);
+      if (Math.abs(dx) < Math.abs(dy) * 1.5 || !Welten.el[ziel]) { if (PFADE[ziel]) lade(ziel).catch(() => {}); return void (w = null); }
+      w.fest = true;
+      w.start = dx;
+      stelleDaneben(ziel);
+    }
+    if (e.cancelable) e.preventDefault();
+    w.dx = lauf.r > 0 ? klemme(dx - w.start, -lauf.breite, 0) : klemme(dx - w.start, 0, lauf.breite);
+    w.zuletzt = [...w.zuletzt.filter((z) => e.timeStamp - z[0] < 90), [e.timeStamp, t.clientX]];
+    lageBei(w.dx);
+    schieber(Welten.nr + lauf.r * Math.abs(w.dx) / lauf.breite, false);
+  }, { passive: false });
+  const loslassen = async () => {
+    const g = w;
+    w = null;
+    if (!g?.fest || !lauf) return;
+    const [a, b] = [g.zuletzt[0], g.zuletzt.at(-1)], v = a && b && b[0] > a[0] ? -lauf.r * (b[1] - a[1]) / (b[0] - a[0]) : 0;
+    const weit = Math.abs(g.dx), weiter = weit > lauf.breite * 0.4 || (weit > 60 && v > 0.45), rest = weiter ? lauf.breite - weit : weit;
+    if (weiter) {
+      const { ziel } = lauf;
+      history.replaceState({ ...history.state, lage: lagen[Welten.nr] }, "");
+      history.pushState({ lage: scrollY }, "", PFADE[ziel]);
+      rahmen(ziel, true);
+    } else schieber(Welten.nr, true);
+    await gleiteZu(g.dx, weiter ? -lauf.r * lauf.breite : 0, klemme(rest * 1.1, 200, 520), AN);
+    raeumeAuf(!weiter);
+  };
+  haupt.addEventListener("touchend", loslassen);
+  haupt.addEventListener("touchcancel", loslassen);
+
+  // --- Nachbarn holen, sobald jemand da ist ---
+  const jemandDa = () => { for (const t of ["pointermove", "touchstart", "keydown", "scroll"]) removeEventListener(t, jemandDa); if (!navigator.connection?.saveData) setTimeout(() => PFADE.forEach((_, i) => i !== Welten.nr && lade(i).catch(() => {})), 250); };
+  for (const t of ["pointermove", "touchstart", "keydown", "scroll"]) addEventListener(t, jemandDa, { passive: true });
+
+  Welten.anfang = () => {
+    belebe(erste);
+    beobachte(erste);
+    rahmen(Welten.nr, false);
+    const lage = history.state?.lage, ziel = lage == null && location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (lage != null) scrollTo({ top: lage, behavior: "instant" });
+    if (ziel) { // Link mit Abschnitt: sofort hin, und noch einmal genau, wenn Schriften und Bilder ihre Größe haben
+      const hin = () => ziel.scrollIntoView({ behavior: "instant" });
+      hin();
+      let selbst = false;
+      for (const t of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(t, () => (selbst = true), { once: true, passive: true });
+      document.fonts?.ready.then(() => requestAnimationFrame(() => selbst || hin()));
+    }
+  };
+}
+if (pille) {
+  const neu = () => schieber(Math.max(0, $$("a", pille).findIndex((a) => a.hasAttribute("aria-current"))), false);
+  addEventListener("resize", neu);
+  document.fonts?.ready.then(neu);
+  if (!haupt) $(".schieber", pille).hidden = true;
+}

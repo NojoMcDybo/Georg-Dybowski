@@ -1,17 +1,23 @@
-// Baut aus inhalte/*.json die fertige Website in dist/.
+// Baut aus inhalte/*.json die fertige Website in dist/. Keine Abhängigkeiten, nur Node.
 //   node bauen.mjs             einmal bauen
 //   node bauen.mjs --vorschau  bauen, auf Port 4180 zeigen und bei Änderungen neu bauen
 // SEITEN_ADRESSE=https://dybomusic.de setzt die echte Adresse. Ohne sie bleibt die Seite
 // für Suchmaschinen gesperrt, damit keine Testfassung in Google landet.
+// SEITEN_PFAD=Georg-Dybowski, falls die Website in einem Unterordner liegt (GitHub Pages).
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
+import { createHash } from "node:crypto";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { seiten } from "./vorlagen.mjs";
+import { seiten } from "./vorlagen/seiten.mjs";
+import { fehlend } from "./vorlagen/hilfen.mjs";
+import { neueste } from "./vorlagen/neueste.mjs";
 
 const WURZEL = path.dirname(fileURLToPath(import.meta.url));
 const ZIEL = path.join(WURZEL, "dist");
 const ADRESSE = (process.env.SEITEN_ADRESSE || "").replace(/\/+$/, "");
+const PROBE = process.argv.includes("--probe"); // von der Vorschau: Übungsfassung der Bearbeitungsseite mitbauen
 
 function lesen() {
   const inhalte = {};
@@ -26,71 +32,95 @@ function lesen() {
   return inhalte;
 }
 
-function bildPruefen(wert, fundort) {
-  if (Array.isArray(wert)) return wert.forEach((w, i) => bildPruefen(w, `${fundort} ${i + 1}`));
-  if (wert && typeof wert === "object") return Object.entries(wert).forEach(([k, w]) => bildPruefen(w, `${fundort} › ${k}`));
-  if (typeof wert === "string" && wert.startsWith("/bilder/") && !fs.existsSync(path.join(WURZEL, "statisch", wert)))
-    throw new Error(`Bild fehlt: ${wert} (${fundort})`);
+// Alle Dateien eines Ordners aus quelle/ aneinanderhängen. Der Name enthält eine Prüfsumme,
+// damit Browser die Datei lange behalten dürfen und nach einer Änderung trotzdem die neue holen.
+function buendeln(art) {
+  const ordner = path.join(WURZEL, "quelle", art);
+  let text = fs.readdirSync(ordner).filter((d) => d.endsWith(`.${art}`)).sort().map((d) => fs.readFileSync(path.join(ordner, d), "utf8")).join("\n");
+  text = art === "js" ? `(() => {\n"use strict";\n${text}\n})();\n` : text.replaceAll("url(/", `url(/${(process.env.SEITEN_PFAD || "").replace(/^\/+|\/+$/g, "")}/`.replace("//", "/"));
+  return [`fest/website.${createHash("sha256").update(text).digest("hex").slice(0, 10)}.${art}`, text];
 }
 
-export function bauen() {
+const dateien = (ordner) => (fs.existsSync(ordner) ? fs.readdirSync(ordner, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => path.relative(ordner, path.join(d.parentPath, d.name)).replaceAll("\\", "/")) : []);
+
+// Schreibt nur, was sich geändert hat, und räumt weg, was nicht mehr dazugehört
+function ablegen(erzeugt, ordner) {
+  const soll = new Set();
+  for (const [ziel, quelle] of ordner)
+    for (const d of dateien(quelle)) {
+      const von = path.join(quelle, d), rel = path.posix.join(ziel, d), nach = path.join(ZIEL, rel), a = fs.statSync(von), b = fs.statSync(nach, { throwIfNoEntry: false });
+      soll.add(rel);
+      if (b && b.size === a.size && Math.abs(b.mtimeMs - a.mtimeMs) < 2000) continue;
+      fs.mkdirSync(path.dirname(nach), { recursive: true });
+      fs.copyFileSync(von, nach);
+      fs.utimesSync(nach, a.atime, a.mtime);
+    }
+  for (const [rel, inhalt] of Object.entries(erzeugt)) {
+    const nach = path.join(ZIEL, rel);
+    soll.add(rel);
+    fs.mkdirSync(path.dirname(nach), { recursive: true });
+    fs.writeFileSync(nach, inhalt);
+  }
+  for (const rel of dateien(ZIEL)) if (!soll.has(rel)) fs.rmSync(path.join(ZIEL, rel), { force: true });
+}
+
+async function bauen() {
   const inhalte = lesen();
-  bildPruefen(inhalte, "Inhalte");
-  const fertig = seiten(inhalte, { adresse: ADRESSE, netlify: !!process.env.NETLIFY }); // erst alles erzeugen, dann das alte Ergebnis ersetzen
-  fs.rmSync(ZIEL, { recursive: true, force: true });
-  fs.cpSync(path.join(WURZEL, "statisch"), ZIEL, { recursive: true });
-  for (const [datei, html] of Object.entries(fertig)) {
-    const ziel = path.join(ZIEL, datei);
-    fs.mkdirSync(path.dirname(ziel), { recursive: true });
-    fs.writeFileSync(ziel, html);
-  }
-  if (process.env.NETLIFY && process.env.BRANCH) {
-    const datei = path.join(ZIEL, "bearbeiten/config.yml");
-    fs.writeFileSync(datei, fs.readFileSync(datei, "utf8").replace(/^  branch: .*$/m, () => `  branch: ${JSON.stringify(process.env.BRANCH)}`));
-  }
-  if (process.argv.includes("--vorschau")) probierseite();
-  console.log(`Fertig: ${Object.keys(fertig).length} Dateien in dist/`);
+  const [css, cssText] = buendeln("css"), [js, jsText] = buendeln("js");
+  const zusatz = inhalte.musik?.automatisch ? await neueste(inhalte.veroeffentlichungen) : { liste: [], bilder: {} };
+  inhalte.veroeffentlichungen = [...zusatz.liste, ...(inhalte.veroeffentlichungen || [])];
+  const erzeugt = { ...seiten(inhalte, { adresse: ADRESSE, netlify: !!process.env.NETLIFY, css, js }), ...zusatz.bilder, [css]: cssText, [js]: jsText };
+  const ordner = [["", path.join(WURZEL, "statisch")]];
+
+  // Auf Netlify arbeitet die Bearbeitungsseite mit dem Zweig, der dort gebaut wird
+  if (process.env.NETLIFY && process.env.BRANCH)
+    erzeugt["bearbeiten/config.yml"] = fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten/config.yml"), "utf8").replace(/^  branch: .*$/m, () => `  branch: ${JSON.stringify(process.env.BRANCH)}`);
+  if (PROBE) uebungsfassung(erzeugt, ordner);
+  ablegen(erzeugt, ordner);
+  for (const f of fehlend) console.warn(`Achtung, Datei fehlt und wird ausgelassen: ${f}`);
+  console.log(`Fertig: ${Object.keys(erzeugt).length} Seiten und Dateien erzeugt${zusatz.liste.length ? `, ${zusatz.liste.length} neue Veröffentlichung(en) gefunden` : ""}.`);
 }
 
 // Übungsfassung der Bearbeitungsseite: gleiche Formulare, aber Änderungen bleiben nur im eigenen Browser.
-function probierseite() {
-  const ziel = path.join(ZIEL, "ausprobieren");
-  const dateien = [];
-  for (const ordner of ["inhalte", "statisch/bilder"]) {
-    fs.cpSync(path.join(WURZEL, ordner), path.join(ziel, ordner), { recursive: true });
-    for (const d of fs.readdirSync(path.join(WURZEL, ordner), { recursive: true, withFileTypes: true }))
-      if (d.isFile()) dateien.push(path.relative(WURZEL, path.join(d.parentPath, d.name)).replaceAll("\\", "/"));
-  }
-  fs.writeFileSync(path.join(ziel, "manifest.json"), JSON.stringify({ files: dateien }));
+function uebungsfassung(erzeugt, ordner) {
+  const teile = ["inhalte", "statisch/bilder"];
+  for (const t of teile) ordner.push([`ausprobieren/${t}`, path.join(WURZEL, t)]);
   const lies = (n) => fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten", n), "utf8");
-  fs.writeFileSync(path.join(ziel, "config.yml"), lies("config.yml").replace(/^backend:\n(?: .*\n)+/m, "backend:\n  name: test-repo\n"));
-  fs.writeFileSync(path.join(ziel, "index.html"), lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace('src="cms/', 'src="../bearbeiten/cms/'));
+  erzeugt["ausprobieren/manifest.json"] = JSON.stringify({ files: teile.flatMap((t) => dateien(path.join(WURZEL, t)).map((d) => `${t}/${d}`)) });
+  erzeugt["ausprobieren/config.yml"] = lies("config.yml").replace(/^backend:\n(?: .*\n)+/m, "backend:\n  name: test-repo\n");
+  erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace('src="cms/', 'src="../bearbeiten/cms/');
 }
 
-const TYPEN = { ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".yml": "text/yaml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
+const TYPEN = { ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".yml": "text/yaml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".ics": "text/calendar; charset=utf-8" };
 
 function vorschau(port = 4180) {
   http.createServer((anfrage, antwort) => {
     let ziel = path.join(ZIEL, decodeURIComponent(new URL(anfrage.url, "http://x").pathname));
     if (!ziel.startsWith(ZIEL)) return antwort.writeHead(403).end();
-    if (fs.existsSync(ziel) && fs.statSync(ziel).isDirectory()) ziel = path.join(ziel, "index.html");
+    if (fs.statSync(ziel, { throwIfNoEntry: false })?.isDirectory()) ziel = path.join(ziel, "index.html");
     let status = 200;
     if (!fs.existsSync(ziel)) { status = 404; ziel = path.join(ZIEL, "404.html"); }
-    antwort.writeHead(status, { "Content-Type": TYPEN[path.extname(ziel)] || "application/octet-stream", "Cache-Control": "no-store" });
+    const groesse = fs.statSync(ziel).size, kopf = { "Content-Type": TYPEN[path.extname(ziel)] || "application/octet-stream", "Cache-Control": "no-store", "Accept-Ranges": "bytes" };
+    const teil = status === 200 && /^bytes=(\d*)-(\d*)$/.exec(anfrage.headers.range || "");
+    if (teil) {
+      const von = teil[1] ? +teil[1] : groesse - +teil[2], bis = teil[1] && teil[2] ? Math.min(+teil[2], groesse - 1) : groesse - 1;
+      antwort.writeHead(206, { ...kopf, "Content-Range": `bytes ${von}-${bis}/${groesse}`, "Content-Length": bis - von + 1 });
+      return fs.createReadStream(ziel, { start: von, end: bis }).pipe(antwort);
+    }
+    antwort.writeHead(status, { ...kopf, "Content-Length": groesse });
     fs.createReadStream(ziel).pipe(antwort);
   }).listen(port, "127.0.0.1", () => console.log(`Vorschau: http://localhost:${port}`));
-  let warten;
-  for (const ordner of ["inhalte", "statisch"])
-    fs.watch(path.join(WURZEL, ordner), { recursive: true }, () => {
-      clearTimeout(warten);
-      warten = setTimeout(() => { try { bauen(); } catch (f) { console.error("Fehler:", f.message); } }, 300);
-    });
+  // Jede Änderung baut in einem frischen Prozess, damit auch geänderte Vorlagen greifen
+  let warten, laeuft = false, nochmal = false;
+  const neu = () => {
+    if (laeuft) { nochmal = true; return; }
+    laeuft = true;
+    spawn(process.execPath, [fileURLToPath(import.meta.url), "--probe"], { stdio: "inherit" }).on("exit", () => { laeuft = false; if (nochmal) { nochmal = false; neu(); } });
+  };
+  for (const ordner of ["inhalte", "statisch", "quelle", "vorlagen"])
+    fs.watch(path.join(WURZEL, ordner), { recursive: true }, () => { clearTimeout(warten); warten = setTimeout(neu, 250); });
+  neu();
 }
 
-try {
-  bauen();
-} catch (fehler) {
-  console.error("Fehler:", fehler.message);
-  process.exit(1);
-}
 if (process.argv.includes("--vorschau")) vorschau();
+else bauen().catch((fehler) => { console.error("Fehler:", fehler.message); process.exit(1); });
