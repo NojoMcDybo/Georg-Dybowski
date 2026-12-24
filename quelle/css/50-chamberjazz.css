@@ -79,7 +79,7 @@
 .platten-fuss{margin-top:clamp(32px,4vw,56px);color:var(--leise)}
 .platten-fuss a{color:var(--schrift);text-underline-offset:.25em;text-decoration-color:var(--saite)}
 @media (max-width:1000px){.cj-platten ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:52px}}
-@media (max-width:560px){.cj-platten ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:38px 18px}.cj-platten h3{margin-top:14px}.auflegen{max-width:340px}.auflegen-zeichen{right:8px;bottom:8px;width:44px;height:44px}}
+@media (max-width:560px){.cj-platten ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(146px,30vw)),1fr));gap:38px 18px}.cj-platten h3{margin-top:14px;font-size:min(1.5rem,6.1vw)}.auflegen{max-width:340px}.auflegen-zeichen{right:8px;bottom:8px;width:44px;height:44px}}
 
 .abende li{display:grid;grid-template-columns:minmax(6.4em,1.1fr) minmax(0,3.4fr) minmax(0,2.6fr) minmax(0,4fr);gap:8px clamp(18px,3vw,56px);align-items:baseline;padding:26px 0;border-top:1.5px solid var(--linie)}
 .abende li:last-child{border-bottom:1.5px solid var(--linie)}
