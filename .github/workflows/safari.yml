@@ -1,0 +1,42 @@
+# Prüft die Website in echtem Safari auf dem Mac und im iPhone-Simulator (pruefen/safari.mjs).
+# Läuft, wenn sich an der Prüfung etwas ändert. Für eine neue Prüfung genügt es, die Zahl unten zu erhöhen.
+# Veröffentlicht nichts. In die Nachricht gehört [skip netlify], sonst baut Netlify mit und das kostet Punkte.
+# Durchlauf: 1
+name: Safari
+on:
+  push:
+    branches: [neue-website]
+    paths: [.github/workflows/safari.yml]
+permissions:
+  contents: read
+concurrency:
+  group: safari
+  cancel-in-progress: true
+jobs:
+  safari:
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-26]
+        art: [mac, iphone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Website bauen und zeigen
+        run: |
+          nohup node bauen.mjs --vorschau > vorschau.log 2>&1 &
+          for i in $(seq 40); do curl -sf http://localhost:4180/ > /dev/null && ls dist/fest/*.js > /dev/null 2>&1 && break; sleep 1; done
+          sleep 3
+          for f in dist/fest/*.js; do printf 'window.__fehler=[];addEventListener("error",(e)=>__fehler.push(e.message+" "+e.lineno));addEventListener("unhandledrejection",(e)=>__fehler.push(String(e.reason)));\n' | cat - "$f" > neu.js && mv neu.js "$f"; done
+      - run: sudo safaridriver --enable
+      - run: node pruefen/safari.mjs ${{ matrix.art }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.mac }}-${{ matrix.art }}
+          path: pruefen/bilder
+          retention-days: 7

@@ -1,0 +1,79 @@
+// Öffnet die Website in echtem Safari, klickt die wichtigsten Abläufe durch und macht Bilder davon.
+// Läuft bei GitHub auf einem Mac (.github/workflows/safari.yml), weil es Safari für Windows nicht gibt.
+//   node pruefen/safari.mjs mac | iphone
+import { spawn, execFileSync } from "node:child_process";
+import fs from "node:fs";
+
+const ART = process.argv[2] || "mac", BASIS = "http://localhost:4180", PORT = ART === "mac" ? 4444 : 4445, ORDNER = `pruefen/bilder/${ART}`;
+fs.mkdirSync(ORDNER, { recursive: true });
+const warte = (ms) => new Promise((r) => setTimeout(r, ms)), protokoll = [];
+const sag = (...t) => { const z = t.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); protokoll.push(z); console.log(z); };
+
+const fahrer = spawn("safaridriver", ["-p", String(PORT)], { stdio: "inherit" });
+const wd = async (methode, pfad, inhalt) => {
+  const r = await fetch(`http://localhost:${PORT}${pfad}`, { method: methode, headers: { "Content-Type": "application/json" }, body: inhalt ? JSON.stringify(inhalt) : undefined });
+  const j = await r.json();
+  if (j.value?.error) throw new Error(`${j.value.error}: ${j.value.message}`);
+  return j.value;
+};
+
+let geraet;
+if (ART === "iphone") {
+  const alle = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8" })).devices;
+  const handys = Object.entries(alle).flatMap(([system, liste]) => liste.filter((d) => /^iPhone \d+$/.test(d.name)).map((d) => ({ ...d, system: +(/iOS-(\d+)/.exec(system)?.[1] || 0) }))).sort((a, b) => b.system - a.system || b.name.localeCompare(a.name, "de", { numeric: true }));
+  geraet = handys[0];
+  sag("Gerät:", geraet?.name, "iOS", String(geraet?.system));
+  execFileSync("xcrun", ["simctl", "bootstatus", geraet.udid, "-b"], { stdio: "ignore", timeout: 240000 });
+}
+await warte(1500);
+
+const wunsch = ART === "mac" ? { browserName: "Safari" } : { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": geraet.udid };
+let sitzung;
+for (let i = 0; i < 3 && !sitzung; i++) sitzung = await wd("POST", "/session", { capabilities: { alwaysMatch: wunsch } }).catch((f) => { sag("Sitzung:", f.message); return warte(4000); });
+if (!sitzung) { fahrer.kill(); process.exit(1); }
+const s = `/session/${sitzung.sessionId}`;
+sag("Safari", sitzung.capabilities.browserVersion || "", sitzung.capabilities.platformName || "");
+
+const js = (text) => wd("POST", `${s}/execute/async`, { script: `const f = arguments[arguments.length - 1]; (async () => (${text}))().then(f, (e) => f("FEHLER " + e));`, args: [] });
+const bild = async (name) => {
+  const png = `${ORDNER}/${name}.png`;
+  fs.writeFileSync(png, Buffer.from(await wd("GET", `${s}/screenshot`), "base64"));
+  execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "70", ...(ART === "iphone" ? ["-Z", "1300"] : ["-Z", "1366"]), png, "--out", `${ORDNER}/${name}.jpg`], { stdio: "ignore" });
+  fs.rmSync(png);
+};
+const ganz = (name) => ART === "iphone" && execFileSync("xcrun", ["simctl", "io", geraet.udid, "screenshot", "--type=jpeg", `${ORDNER}/${name}.jpg`], { stdio: "ignore" }); // mit Leisten von Safari
+const auf = async (p) => { await wd("POST", `${s}/url`, { url: BASIS + p }); await js(`document.fonts.ready.then(() => 1)`); await warte(2600); };
+const finger = ART === "mac" ? { type: "pointer", id: "maus", parameters: { pointerType: "mouse" } } : { type: "pointer", id: "finger", parameters: { pointerType: "touch" } };
+const tippe = async (wahl, nr = 0) => {
+  const wo = await js(`(() => { const e = document.querySelectorAll(${JSON.stringify(wahl)})[${nr}]; if (!e) return null; const r = e.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 30) e.scrollIntoView({ block: "center", behavior: "instant" }); const n = e.getBoundingClientRect(); return [Math.round(n.x + n.width / 2), Math.round(n.y + n.height / 2)]; })()`);
+  if (!wo) { sag("  fehlt:", wahl); return; }
+  await warte(300);
+  await wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: wo[0], y: wo[1] }, { type: "pointerDown", button: 0 }, { type: "pause", duration: 60 }, { type: "pointerUp", button: 0 }] }] });
+};
+const wische = (von, bis, y) => wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: von, y }, { type: "pointerDown", button: 0 }, ...[1, 2, 3, 4, 5, 6].map((i) => ({ type: "pointerMove", duration: 30, x: Math.round(von + ((bis - von) * i) / 6), y })), { type: "pointerUp", button: 0 }] }] });
+const durch = async (name) => { // Seite von oben bis unten
+  const hoch = await js("innerHeight"), lang = await js("document.documentElement.scrollHeight");
+  for (let y = 0, i = 0; y < lang && i < 18; y += Math.round(hoch * 0.88), i++) { await js(`(scrollTo({ top: ${y}, behavior: "instant" }), 1)`); await warte(750); await bild(`${name}-${String(i).padStart(2, "0")}`); }
+};
+const lage = () => js(`(() => { const d = document.documentElement; return { pfad: location.pathname, y: Math.round(scrollY), breite: innerWidth, hoehe: innerHeight, ueberlauf: d.scrollWidth - innerWidth, saiten: document.querySelectorAll(".welt .saitenspiel path").length, fehler: window.__fehler || "nicht erfasst" }; })()`);
+
+const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } catch (f) { sag(name, "GING NICHT:", f.message.slice(0, 300)); } };
+try {
+  if (ART === "mac") await wd("POST", `${s}/window/rect`, { x: 0, y: 0, width: 1366, height: 860 });
+  await schritt("Start", async () => { await auf("/"); await bild("start"); ganz("start-ganz"); return lage(); });
+  await schritt("Saiten klingen", async () => { await tippe(".saitenton"); await warte(600); return js(`document.querySelector(".saitenton").getAttribute("aria-pressed")`); });
+  await schritt("Platte auflegen", async () => { await tippe(".held .knopf"); await warte(2200); await bild("platte"); return lage(); });
+  await schritt("Hörprobe", async () => { await tippe(".auslage .probe"); await warte(3800); await bild("hoerprobe"); return js(`(() => { const p = document.querySelector(".auslage .probe"); return p.className + " " + p.querySelector(".probe-zeit").textContent; })()`); });
+  await schritt("Andere Welt", async () => { await tippe('.pille a[data-welt="2"]'); await warte(2200); await bild("social"); ganz("social-ganz"); return { ...(await lage()), spieler: await js(`!document.querySelector(".spieler").hidden`) }; });
+  await schritt("Zurück", async () => { await js("(history.back(), 1)"); await warte(2200); return lage(); });
+  await schritt("Pfeiltaste", async () => { await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ganz("chamberjazz-ganz"); return lage(); });
+  await schritt("Wischen", async () => { if (ART === "mac") return "nur iPhone"; await auf("/"); const h = await js("innerHeight"); await wische(330, 40, Math.round(h * 0.75)); await warte(1800); return lage(); });
+  await schritt("Galerie", async () => { await auf("/chamberjazz/"); await tippe(".bildknopf"); await warte(1500); await bild("galerie"); const da = await js(`document.querySelector("dialog[open]")?.className`); await js(`(document.querySelector("dialog[open]")?.close(), 1)`); return da; });
+  await schritt("Bestellzettel", async () => { await warte(600); await tippe("[data-bestellen]"); await warte(1600); await bild("bestellzettel"); return { ...(await lage()), zettel: await js(`document.querySelector("dialog[open]")?.className`) }; });
+  for (const [p, n] of [["/", "seite-start"], ["/chamberjazz/", "seite-chamberjazz"], ["/social/", "seite-social"]]) await schritt(n, async () => { await auf(p); await durch(n); return lage(); });
+  for (const [p, n] of [["/bestellen/", "bestellen"], ["/links/", "links"], ["/bearbeiten/hilfe/", "hilfe"], ["/gibtsnicht", "nicht-gefunden"]]) await schritt(n, async () => { await auf(p); await bild(n); return lage(); });
+} finally {
+  fs.writeFileSync(`${ORDNER}/protokoll.txt`, protokoll.join("\n") + "\n");
+  await wd("DELETE", s).catch(() => {});
+  fahrer.kill();
+}
