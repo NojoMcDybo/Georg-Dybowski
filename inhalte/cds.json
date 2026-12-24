@@ -1,6 +1,8 @@
 {
+  "titel": "Leg eine Platte auf.",
   "preis": "15 €",
   "versandhinweis": "inklusive aller Steuern, Porto und Versand",
+  "hoerproben_zeigen": true,
   "cds": [
     {
       "titel": "Quite a Tale to Tell",

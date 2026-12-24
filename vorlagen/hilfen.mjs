@@ -21,6 +21,11 @@ const adresse = (u) => (/^https?:\/\//i.test(u || "") ? h(u) : "");
 export const istLink = (u) => !!adresse(u);
 export const extern = (u, klasse, inhalt, mehr = "") => (adresse(u) ? `<a class="${klasse}" href="${adresse(u)}" target="_blank" rel="noopener noreferrer"${mehr}>${inhalt}</a>` : `<div class="${klasse}">${inhalt}</div>`);
 
+// Zahlen als Wort, damit Überschriften von selbst mitwachsen: „Vier Alben“, „neun CDs“
+const WORTE = ["keine", "eine", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+export const zahlwort = (n) => WORTE[n] || String(n);
+export const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
 // --- Datum ---
 export const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -39,13 +44,13 @@ export function datum(beginn) {
 
 // --- Bilder: Breite und Höhe aus der Datei lesen, damit beim Laden nichts springt ---
 const masse = new Map();
-export const geladen = new Set(); // Cover, die erst beim Bauen aus dem Netz kommen
+export const geladen = new Map(); // Bilder, die erst beim Bauen aus dem Netz kommen: Pfad → Dateiinhalt
 export function bildmasse(p) {
   if (masse.has(p)) return masse.get(p);
   const datei = path.join(WURZEL, "statisch", p);
   let erg = null;
-  if (fs.existsSync(datei)) {
-    const b = fs.readFileSync(datei);
+  const b = geladen.get(p) || (fs.existsSync(datei) && fs.readFileSync(datei));
+  if (b && b.length > 30) {
     if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") {
       const art = b.toString("latin1", 12, 16);
       if (art === "VP8X") erg = [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
@@ -60,18 +65,22 @@ export function bildmasse(p) {
   masse.set(p, erg);
   return erg;
 }
-const klein = (p) => p.replace(/(\.\w+)$/, "@klein$1");
+// Zu manchen Bildern liegt in statisch/klein/ eine kleinere Fassung für Handys. Sie gilt nur, solange das Original
+// noch dieselbe Datei ist (Größe in Byte in kleine-bilder.json). Tauscht Georg ein Bild unter gleichem Namen, wird nur das neue benutzt.
+const KLEINE = JSON.parse(fs.readFileSync(new URL("./kleine-bilder.json", import.meta.url), "utf8"));
+const klein = (p) => (KLEINE[p] && !geladen.has(p) && fs.statSync(path.join(WURZEL, "statisch", p), { throwIfNoEntry: false })?.size === KLEINE[p] ? p.replace("/bilder/", "/klein/") : "");
 export const fehlend = new Set(); // Dateien, die in den Inhalten stehen, aber nicht da sind
 export const vorhanden = (p) => { const da = !!p && (/^https?:/.test(p) || fs.existsSync(path.join(WURZEL, "statisch", p))); if (p && !da) fehlend.add(p); return da; };
 export function bild(p, { alt = "", klasse = "", sizes = "100vw", sofort = false, mehr = "" } = {}) {
   if (!p || (!geladen.has(p) && !vorhanden(p))) return "";
-  const m = bildmasse(p), k = bildmasse(klein(p));
-  const satz = m && k ? ` srcset="${h(pfad(klein(p)))} ${k[0]}w, ${h(pfad(p))} ${m[0]}w" sizes="${h(sizes)}"` : "";
+  const m = bildmasse(p), kp = klein(p), k = kp && bildmasse(kp);
+  const satz = m && k ? ` srcset="${h(pfad(kp))} ${k[0]}w, ${h(pfad(p))} ${m[0]}w" sizes="${h(sizes)}"` : "";
   return `<img${klasse ? ` class="${klasse}"` : ""} src="${h(pfad(p))}"${satz} alt="${h(alt)}"${m ? ` width="${m[0]}" height="${m[1]}"` : ""}${sofort ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${mehr}>`;
 }
 
 // --- Länge einer mp3-Datei in Sekunden: aus dem Xing-Kopf, sonst aus der Bitrate ---
 export function dauer(p) {
+  if (!/\.mp3$/i.test(p)) return 0;
   const b = fs.readFileSync(path.join(WURZEL, "statisch", p));
   let i = b.toString("latin1", 0, 3) === "ID3" ? 10 + (((b[6] & 127) << 21) | ((b[7] & 127) << 14) | ((b[8] & 127) << 7) | (b[9] & 127)) : 0;
   while (i < b.length - 4 && !(b[i] === 0xff && (b[i + 1] & 0xe6) === 0xe2)) i++;

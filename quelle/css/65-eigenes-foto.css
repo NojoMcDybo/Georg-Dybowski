@@ -1,0 +1,23 @@
+/* Setzt Georg ein eigenes Titelfoto ein, ist es nicht freigestellt und hat keine spielbaren Saiten.
+   Dann steht es als Bild neben oder hinter dem Namen und läuft zum Rand hin weich aus. */
+.mit-foto .figur img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%}
+@media (min-width:1000px) and (min-aspect-ratio:11/10),(max-height:500px) and (min-aspect-ratio:11/10){
+  .held-k.mit-foto .figur{left:0;width:54vw;aspect-ratio:auto}
+  .held-k.mit-foto .figur img{-webkit-mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,#000 70%,transparent);mask-composite:intersect}
+  .held-k.mit-foto .name{left:50vw;z-index:3;font-size:min(calc(var(--h)*.22),calc((50vw - var(--rand))/3.42))}
+  .held-k.mit-foto .held-text{left:50vw}
+}
+@media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){.held-k.mit-foto .figur{left:0;width:100%;aspect-ratio:auto}}
+
+.held-cj.mit-foto .figur-ganz{inset:0;z-index:0}
+.held-cj.mit-foto .figur-ganz::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(36,26,18,.82) 0,rgba(36,26,18,.64) 42%,rgba(36,26,18,0) 68%),linear-gradient(66deg,rgba(36,26,18,.96) 10%,rgba(36,26,18,.82) 36%,rgba(36,26,18,0) 66%),linear-gradient(0deg,#241A12 0,rgba(36,26,18,0) 30%)}
+.held-cj.mit-foto .gespraech{display:none}
+@media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){
+  .held-cj.mit-foto .figur-ganz{inset:0 0 auto;height:calc(clamp(116px,16svh,150px) + min(26.5vw,190px)*1.2 + var(--f))}
+  .held-cj.mit-foto .figur-ganz::after{background:linear-gradient(rgba(36,26,18,.86) 0,rgba(36,26,18,.64) 50%,rgba(36,26,18,0) 74%),linear-gradient(0deg,#241A12 0,rgba(36,26,18,0) 26%)}
+}
+
+/* Social: ohne die fliegenden Cover, sie könnten ein Gesicht verdecken. Der Verlauf hält die Schrift auch auf hellen Fotos lesbar. */
+.held-s.mit-foto .figur img{object-position:50% 30%}
+.held-s.mit-foto .figur::after{background:linear-gradient(78deg,rgba(20,23,15,.95) 10%,rgba(20,23,15,.8) 48%,rgba(20,23,15,0) 84%),linear-gradient(0deg,#14170F 0,rgba(20,23,15,0) 42%)}
+@media (max-width:999px) and (min-height:501px),(max-aspect-ratio:11/10){.held-s.mit-foto .figur::after{background:linear-gradient(0deg,#14170F 4%,rgba(20,23,15,.86) 50%,rgba(20,23,15,0) 76%)}}

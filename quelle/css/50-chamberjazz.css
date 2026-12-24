@@ -46,14 +46,14 @@
 .stimmen{position:relative;height:clamp(220px,34vw,460px);margin:clamp(20px,3vw,40px) calc(var(--rand)*-1) clamp(30px,4vw,60px)}
 .stimmen canvas{width:100%;height:100%}
 .stimmen ul{position:absolute;left:var(--rand);top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around;padding:7% 0;font:italic 400 1.15rem/1 var(--titel);color:var(--leise);pointer-events:none}
-.klang-text{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,110px)}
+.klang-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px)}
 .klang-haupt{font-size:clamp(1.12rem,1rem + .45vw,1.36rem);line-height:1.55}
 .fragen{display:grid;gap:34px}
 .fragen dt{font:italic 400 clamp(1.5rem,1.2rem + .9vw,2.05rem)/1.12 var(--titel);color:var(--schrift);margin-bottom:.35em}
 .fragen dd{max-width:58ch}
-@media (max-width:860px){.klang-text{grid-template-columns:1fr}}
+@media (max-width:860px){.klang-text{grid-template-columns:minmax(0,1fr)}}
 
-.musiker ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.musiker ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
 .musiker li figure{overflow:hidden;border-radius:4px;margin-bottom:18px}
 .musiker li img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.45) sepia(.16);transition:filter .5s,transform .9s var(--aus)}
 .musiker .mit{color:var(--akzent);margin:.15em 0 .7em}
@@ -63,9 +63,9 @@
 .gast{margin:clamp(72px,9vw,150px) calc(var(--rand)*-1) 0}
 .gast img{width:100%;max-height:92vh;object-fit:cover;object-position:50% 30%}
 .gast figcaption{margin:22px var(--rand) 0;max-width:22em;font:italic 400 clamp(1.4rem,1.1rem + 1.2vw,2.1rem)/1.2 var(--titel);color:var(--schrift)}
-@media (max-width:760px){.musiker ul{grid-template-columns:1fr;gap:48px}.musiker li:nth-child(n){margin-top:0}.musiker li img{aspect-ratio:1}.gast img{height:74vw}}
+@media (max-width:760px){.musiker ul{grid-template-columns:minmax(0,1fr);gap:48px}.musiker li:nth-child(n){margin-top:0}.musiker li img{aspect-ratio:1}.gast img{height:74vw}}
 
-.cj-platten ul{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,40px)}
+.cj-platten ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,40px)}
 .cj-platten h3{margin:20px 0 .4em}
 .cj-platten li>p{font-size:1rem;line-height:1.5}
 .cj-kauf{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;margin-top:.6em}
@@ -78,19 +78,19 @@
 .auflegen.spielt .scheibe{transform:translateY(-17%)}
 .platten-fuss{margin-top:clamp(32px,4vw,56px);color:var(--leise)}
 .platten-fuss a{color:var(--schrift);text-underline-offset:.25em;text-decoration-color:var(--saite)}
-@media (max-width:1000px){.cj-platten ul{grid-template-columns:1fr 1fr;row-gap:52px}}
-@media (max-width:560px){.cj-platten ul{grid-template-columns:1fr}.auflegen{max-width:340px}}
+@media (max-width:1000px){.cj-platten ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:52px}}
+@media (max-width:560px){.cj-platten ul{grid-template-columns:minmax(0,1fr)}.auflegen{max-width:340px}}
 
-.abende li{display:grid;grid-template-columns:minmax(4.2em,1.1fr) 3.4fr 2.6fr 4fr;gap:8px clamp(18px,3vw,56px);align-items:baseline;padding:26px 0;border-top:1.5px solid var(--linie)}
+.abende li{display:grid;grid-template-columns:minmax(4.2em,1.1fr) minmax(0,3.4fr) minmax(0,2.6fr) minmax(0,4fr);gap:8px clamp(18px,3vw,56px);align-items:baseline;padding:26px 0;border-top:1.5px solid var(--linie)}
 .abende li:last-child{border-bottom:1.5px solid var(--linie)}
 .abende .jahr{font:italic 380 clamp(2rem,1.3rem + 2vw,3.2rem)/1 var(--titel);color:var(--akzent)}
-@media (max-width:900px){.abende li{grid-template-columns:1fr;gap:5px}}
+@media (max-width:900px){.abende li{grid-template-columns:minmax(0,1fr);gap:5px}}
 
 .presse{display:grid;gap:clamp(48px,6vw,96px)}
 .presse blockquote p{font:italic 380 clamp(1.8rem,1rem + 3.6vw,4.4rem)/1.06 var(--titel);letter-spacing:-.022em;color:var(--schrift);text-wrap:balance}
 .presse blockquote{max-width:15em;font-size:clamp(1rem,.6rem + 3vw,4.2rem)}
 .presse cite{display:block;margin-top:.9rem;font:500 1rem/1.4 var(--text);color:var(--akzent)}
-.presse blockquote:nth-child(2){justify-self:end;text-align:right}
+.presse blockquote:nth-child(even){justify-self:end;text-align:right}
 
 .bilder{padding-inline:0!important;overflow:hidden}
 .bilder>header{padding:0 var(--rand)}

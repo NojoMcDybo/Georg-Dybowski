@@ -21,14 +21,13 @@
   .held.held-s{--f:clamp(560px,84svh,760px);height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
   .held-s .figur{inset:88px 0 auto;height:var(--f)}
   .held-s .flug{top:88px}
-  .held-s .held-text{position:relative;inset:auto;padding:calc(var(--f)*.33 + 146px) var(--rand) 56px}
+  .held-s .held-text{position:relative;inset:auto;padding:calc(var(--f)*.33 + 162px) var(--rand) 56px}
 }
 .flug{position:absolute;left:0;top:0;z-index:3}
 .flug li{position:absolute;left:0;top:0;width:clamp(120px,14.5vw,236px);will-change:transform}
 .flug-karte{display:block;border-radius:5px;overflow:hidden;box-shadow:0 24px 50px -14px rgba(0,0,0,.85)}
 .flug-karte img{width:100%;aspect-ratio:1;object-fit:cover;transition:filter .3s}
 @media (hover:hover){.flug-karte:hover img{filter:brightness(1.12)}}
-.ohne-saiten .flug{display:none}
 .profile-kurz{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
 .profil-rund{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:rgba(240,234,219,.1);color:var(--schrift);transition:background-color .25s,color .25s,transform .4s var(--feder)}
 .profil-rund svg{width:22px;height:22px}
@@ -37,6 +36,7 @@
 
 /* Knopf für den Klang der Saiten, in allen drei Titelbildern */
 .saitenton{position:absolute;z-index:5;left:var(--rand);bottom:clamp(20px,4vh,40px);display:inline-flex;align-items:center;gap:.6em;min-height:46px;padding:.5em 1.1em .5em .8em;border-radius:999px;font-size:.95rem;font-weight:600;background:var(--glas);border:1px solid var(--glas-rand);color:var(--schrift);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.saitenton span{white-space:nowrap}
 .saitenton .sym{width:24px;height:24px;color:var(--akzent)}
 .sym-ton .aus,.saitenton[aria-pressed=true] .stumm,.saitenton[aria-pressed=false] .welle{display:none}
 .held-cj .saitenton,.held-s .saitenton{left:auto;right:var(--rand)}
@@ -50,9 +50,9 @@
   .saitenton{padding:0;width:50px;height:50px;justify-content:center}
 }
 
-.neu header{grid-template-columns:1fr auto;align-items:end}
+.neu header{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 .neu .zeile{grid-column:1/-1;margin-bottom:-.4rem}
-.wand{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(8,1fr);gap:clamp(8px,1vw,16px)}
+.wand{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,1vw,16px)}
 .wand li:first-child{grid-area:span 3/span 3}
 .wand li:nth-child(2),.wand li:nth-child(3){grid-area:span 2/span 2}
 .stueck{position:relative;display:block;height:100%;text-decoration:none;color:var(--schrift)}
@@ -65,15 +65,15 @@
 @media (hover:hover){.wand .stueck:hover .stueck-text{opacity:1;transform:none}.wand .stueck img{transition:transform .7s var(--aus)}.wand .stueck:hover img{transform:scale(1.05)}}
 .wand .stueck:focus-visible .stueck-text{opacity:1;transform:none}
 .js .wand:not(.alle,.auswahl) .spaeter{display:none}
-.wand.auswahl{grid-template-columns:repeat(6,1fr)}
+.wand.auswahl{grid-template-columns:repeat(6,minmax(0,1fr))}
 .wand.auswahl li:nth-child(n){grid-area:auto}
 .wand.auswahl li:nth-child(n) .stueck-text{display:grid;opacity:1;transform:none;padding:44px 13px 12px;font-size:.84rem}
 .wand.auswahl li:nth-child(n) .stueck-text b{font:600 .98rem/1.3 var(--text)}
 .neu-fuss{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:28px}
 .apple{display:block;border-radius:8px}
 .apple img{height:46px;width:auto}
-@media (max-width:1100px){.neu header{grid-template-columns:1fr}.wand{grid-template-columns:repeat(6,1fr)}.js .wand:not(.alle,.auswahl) .breit{display:none}.wand.auswahl{grid-template-columns:repeat(4,1fr)}} /* 26 oder 22 Stück füllen die Wand jeweils ohne Lücke */
-@media (max-width:760px){.wand{grid-template-columns:repeat(3,1fr)}.wand li:nth-child(2),.wand li:nth-child(3){grid-area:auto}.wand li:nth-child(n+2) .stueck-text{display:none}.wand.auswahl{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.neu header{grid-template-columns:minmax(0,1fr)}.wand{grid-template-columns:repeat(6,minmax(0,1fr))}.js .wand:not(.alle,.auswahl) .breit{display:none}.wand.auswahl{grid-template-columns:repeat(4,minmax(0,1fr))}} /* 26 oder 22 Stück füllen die Wand jeweils ohne Lücke */
+@media (max-width:760px){.wand{grid-template-columns:repeat(3,minmax(0,1fr))}.wand li:nth-child(2),.wand li:nth-child(3){grid-area:auto}.wand li:nth-child(n+2) .stueck-text{display:none}.wand.auswahl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .kanaele{display:grid;gap:clamp(56px,7vw,110px)}
 .kanal{min-width:0}
@@ -83,18 +83,19 @@
 @media (hover:hover){.kanal-link:hover .sym{transform:translate(4px,-4px)}}
 .kanal ul{display:flex;gap:clamp(12px,1.6vw,26px);margin-top:26px}
 .kanal li{flex:var(--r) 1 0;min-width:0}
+.kanal ul+ul{margin-top:clamp(28px,3.4vw,48px)}
 .video{display:block;text-decoration:none;color:var(--schrift)}
-.video-bild{position:relative;display:block;overflow:hidden;border-radius:5px;margin-bottom:12px}
-.video-bild img{width:100%;transition:transform .8s var(--aus)}
+.video-bild{position:relative;display:block;overflow:hidden;border-radius:5px;margin-bottom:12px;aspect-ratio:var(--r);background:#262C1F}
+.video-bild img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--aus)}
 .video b,.video>span:last-child{display:block;line-height:1.35}
 .video>span:last-child:not(.video-bild){color:var(--leise);font-size:.94rem}
 .video-zeichen{position:absolute;left:14px;bottom:14px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--akzent);color:#14170F;transition:transform .4s var(--feder)}
 .video-zeichen .sym{width:22px;height:22px}
 @media (hover:hover){.video:hover img{transform:scale(1.03)}.video:hover .video-zeichen{transform:scale(1.14)}}
-@media (max-width:1000px){.kanal ul{overflow-x:auto;margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);scrollbar-width:none;touch-action:pan-x pan-y}.kanal li{flex:0 0 calc(var(--r)*clamp(150px,48vw,250px));scroll-snap-align:start}}
+@media (max-width:1000px){.kanal .rest{display:none}.kanal ul{overflow-x:auto;margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);scrollbar-width:none;touch-action:pan-x pan-y}.kanal li{flex:0 0 calc(var(--r)*clamp(150px,48vw,250px));scroll-snap-align:start}}
 
 /* Garden Gates: Das Tor steht zu, bis man davorsteht. Dann schwingt es auf und gibt den Garten frei. */
-.garten{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,6vw,110px);align-items:center;overflow:clip;background:radial-gradient(70% 90% at 72% 50%,#465733 0,rgba(70,87,51,0) 72%)}
+.garten{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:center;overflow:clip;background:radial-gradient(70% 90% at 72% 50%,#465733 0,rgba(70,87,51,0) 72%)}
 .garten h2{font-size:clamp(3rem,1.4rem + 5.4vw,6.6rem)}
 .garten .unter{margin-top:1.1rem;max-width:20em}
 .garten .knopf svg{width:20px;height:20px}
@@ -105,23 +106,23 @@
 .fluegel-r{right:0;transform-origin:100% 50%;transform:rotateY(86deg)}
 .fluegel-r>*{transform:scaleX(-1);transform-origin:50% 50%;transform-box:view-box}
 .zu>.fluegel-l,.zu>.fluegel-r{transform:rotateY(0)}
-.tor{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,28px);transition:opacity 1.6s,filter 1.6s}
+.tor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,28px);transition:opacity 1.6s,filter 1.6s}
 .zu>.tor{opacity:.42;filter:saturate(.5)}
 .tor .stueck-text{display:grid;padding-top:10px;font-size:.92rem;line-height:1.35}
-.tor .stueck-text span{color:var(--leise)}
+.tor .stueck-text span{color:var(--fliess)}
 @media (hover:hover){.tor img{transition:transform .6s var(--aus)}.tor .stueck:hover img{transform:translateY(-6px)}}
-@media (max-width:860px){.garten{grid-template-columns:1fr}}
-@media (max-width:520px){.tor{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.garten{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tor{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 .profile li{border-top:1.5px solid var(--linie)}
 .profile li:last-child{border-bottom:1.5px solid var(--linie)}
-.profil{display:grid;grid-template-columns:44px 1.1fr 1fr 30px;align-items:center;gap:16px;min-height:92px;padding:10px 0;text-decoration:none;transition:padding-left .45s var(--aus)}
+.profil{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr) 30px;align-items:center;gap:16px;min-height:92px;padding:10px 0;text-decoration:none;transition:padding-left .45s var(--aus)}
 .profil>svg:first-child{width:28px;height:28px;color:var(--akzent)}
 .profil b{font:italic 400 clamp(1.6rem,1.1rem + 2vw,3rem)/1 var(--titel);color:var(--schrift)}
 .profil span{color:var(--leise)}
 .profil .sym{width:26px;height:26px;color:var(--akzent)}
 @media (hover:hover){.profil:hover{padding-left:16px}}
-@media (max-width:640px){.profil{grid-template-columns:38px 1fr 26px;gap:4px 12px;min-height:80px}.profil span{grid-column:2;grid-row:2;font-size:.92rem;margin-top:-8px}.profil .sym{grid-column:3;grid-row:1/3}}
+@media (max-width:640px){.profil{grid-template-columns:38px minmax(0,1fr) 26px;gap:4px 12px;min-height:80px}.profil span{grid-column:2;grid-row:2;font-size:.92rem;margin-top:-8px}.profil .sym:last-child{grid-column:3;grid-row:1/3}}
 .folgen .klein{margin-top:22px}
 
 /* Titelwörter kommen einmal scharf ins Bild, wie im Prototyp */

@@ -58,9 +58,10 @@ beleben.push((welt) => {
   beiGroesse(figur, messen);
   spiel.spielbar(zone, angetippt(spiel));
   if (tab) {
-    spiel.spielbar($("ol", tab), angetippt(spiel));
+    const ist = () => $(".konzerte", welt).classList.contains("verbunden"), tippen = angetippt(spiel); // sonst spielt die Tabulatur für sich, siehe 50-konzerte.js
+    spiel.spielbar($("ol", tab), (x, y) => ist() && tippen(x, y));
     spiel.beimZupfen = (nr) => { const b = $("b", zeilen[nr]); if (b && !ruhig()) b.animate([{ transform: "scale(1.35)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,1.6,.4,1)" }); };
-    $(".zupfen", tab).addEventListener("click", () => { if (!Ton.an) Ton.schalte(true); anschlagen(spiel, 9, false, breit.matches ? 0.86 : 0.3); });
+    $(".zupfen", tab).addEventListener("click", () => { if (!ist()) return; if (!Ton.an) Ton.schalte(true); anschlagen(spiel, 9, false, 0.86); });
   }
   tonknopf(held, spiel);
   einmalAnschlagen(zone, spiel);
@@ -69,7 +70,7 @@ beleben.push((welt) => {
 
 // --- ChamberJazz: Was links gezupft wird, beantwortet die rechte Seite ---
 beleben.push((welt) => {
-  const held = $(".held-cj", welt);
+  const held = $(".held-cj:not(.mit-foto)", welt);
   if (!held) return;
   const flaeche = $(".gespraech", held), svg = zeichenflaeche("saitenspiel"), spiel = new Saiten(svg, { grund: 5.5 });
   flaeche.append(svg);
@@ -95,12 +96,11 @@ beleben.push((welt) => {
 
 // --- Social: Die neuesten Cover gleiten auf den Saiten aus dem Schallloch und verlassen beim Scrollen den Bildschirm ---
 beleben.push((welt) => {
-  const held = $(".held-s", welt);
+  const held = $(".held-s:not(.mit-foto)", welt);
   if (!held) return;
   // Lage der Saiten im Foto takamine.webp (2200 × 1421), tiefe E-Saite oben
   const FOTO = [2200, 1421], SAITEN = [[893, 674, 2200, 23], [950, 695, 2200, 70], [1020, 715, 2200, 116], [1079, 733, 2200, 160], [1152, 745, 2200, 202], [1120, 811, 2200, 244]];
-  const figur = $(".figur", held), bild = $("img", figur), karten = $$(".flug li", held), passt = /takamine/.test(bild?.src || "");
-  if (!passt) { held.classList.add("ohne-saiten"); return; }
+  const figur = $(".figur", held), bild = $("img", figur), karten = $$(".flug li", held);
   const svg = zeichenflaeche("saitenspiel"), spiel = new Saiten(svg, { grund: 8 });
   figur.append(svg);
   const zone = figur.appendChild(Object.assign(document.createElement("div"), { className: "griffzone" }));
@@ -109,7 +109,6 @@ beleben.push((welt) => {
   let bahn = [], plaetze = WEIT;
   function messen() {
     if (welt.hidden || !figur.offsetWidth) return;
-
     const w = figur.getBoundingClientRect(), b = bild.getBoundingClientRect(), stil = getComputedStyle(bild), m = Math.max(b.width / FOTO[0], b.height / FOTO[1]);
     const [px, py] = stil.objectPosition.split(" ").map((v) => parseFloat(v) / 100), dx = b.left - w.left + (b.width - FOTO[0] * m) * px, dy = b.top - w.top + (b.height - FOTO[1] * m) * py;
     bahn = SAITEN.map(([x1, y1, x2, y2]) => { const weiter = 1.25; return [dx + x1 * m, dy + y1 * m, dx + (x1 + (x2 - x1) * weiter) * m, dy + (y1 + (y2 - y1) * weiter) * m]; });

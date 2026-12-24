@@ -4,8 +4,9 @@ import { fuss } from "./rahmen.mjs";
 
 const SAITEN = ["e", "B", "G", "D", "A", "E"];
 // Lage der sechs Saiten im freigestellten Gitarrenfoto (2000 × 1330 Bildpunkte): Steg oben, Bildkante unten.
-// Von links nach rechts: hohe e-Saite bis tiefe E-Saite. Bei einem anderen Titelbild entfällt die Zeichnung.
-const SAITEN_IM_BILD = { "/bilder/start/georg-gitarre.webp": [[576, 352, 609, 1330], [609, 352, 636, 1330], [641, 350, 664, 1330], [673, 353, 690, 1330], [706, 348, 716, 1330], [739, 344, 742, 1330]] };
+// Von links nach rechts: hohe e-Saite bis tiefe E-Saite. Setzt Georg ein eigenes Titelfoto ein, entfällt die Zeichnung.
+const TITELFOTO = { bild: "/bilder/start/georg-gitarre.webp", foto: "Matthias Zerres" };
+const SAITEN_IM_BILD = [[576, 352, 609, 1330], [609, 352, 636, 1330], [641, 350, 664, 1330], [673, 353, 690, 1330], [706, 348, 716, 1330], [739, 344, 742, 1330]];
 
 export const terminLinks = (t) => `<p class="knoepfe klein">
       <a class="knopf leise" href="${pfad(t.ics)}" download>${symbol("kalender")}In den Kalender</a>
@@ -54,7 +55,7 @@ function archiv(frueher) {
 }
 
 // --- Platten ---
-const proben = (c) => liste(c.hoerproben).filter((p) => vorhanden(p.datei));
+export const proben = (c) => liste(c.hoerproben).filter((p) => vorhanden(p.datei));
 // Alle Platten als Daten für den Plattenspieler, auf jeder der drei Seiten
 export const plattendaten = (cds) => `<script type="application/json" id="plattendaten">${JSON.stringify(liste(cds.cds).map((c) => ({ titel: c.titel, mit: c.mit, art: c.art, cover: pfad(c.cover), proben: proben(c).map((p) => ({ titel: p.titel, datei: pfad(p.datei), dauer: dauer(p.datei) })) }))).replace(/</g, "\\u003c")}</script>`;
 const plattenListe = (cds) => liste(cds.cds).map((c, i) => {
@@ -75,7 +76,7 @@ const plattenteil = (cds) => {
   const alle = liste(cds.cds), arten = [...new Set(alle.map((c) => c.art).filter(Boolean))], anzahl = alle.reduce((n, c) => n + proben(c).length, 0);
   return `<section class="platten dunkelgruen" id="platten" data-ton="gruen">
   <header class="platten-kopf">
-    <div>${zeile(`${alle.length} CDs, ${anzahl} Hörproben`)}<h2>Leg eine Platte auf.</h2></div>
+    <div>${zeile(`${alle.length} CDs${anzahl ? `, ${anzahl} Hörproben` : ""}`)}<h2>${h(cds.titel)}</h2></div>
     <div class="platten-wahl">
       <div class="chips" role="group" aria-label="Platten auswählen"><button type="button" class="chip" aria-pressed="true" data-art="">Alle</button>${arten.map((a) => `<button type="button" class="chip" aria-pressed="false" data-art="${h(a)}">${h(a)}</button>`).join("")}</div>
       <button type="button" class="chip ansicht" aria-pressed="false">${symbol("liste")}${symbol("faecher")}<span>Als Liste</span></button>
@@ -96,24 +97,26 @@ const plattenteil = (cds) => {
 </section>`;
 };
 
-// Bilder neben dem Text, abwechselnd: das erste, dritte … rechts, das zweite, vierte … links unter dem Text
-const ueberBilder = (k, seite) => liste(k.bilder).map((b, i) => (i % 2 === seite ? `<figure class="ueber-bild ueber-bild-${i + 1}">${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 92vw, 46vw" })}${b.foto ? `<figcaption>Foto: ${h(b.foto)}</figcaption>` : ""}</figure>` : "")).join("\n");
+// Bilder neben dem Text: das erste und dritte rechts, das zweite links unter dem Text, alle weiteren in einer Reihe darunter
+const ueberBild = (b, nr, sizes) => `<figure class="ueber-bild ueber-bild-${nr}">${bild(b.bild, { alt: b.beschreibung, sizes })}${b.foto ? `<figcaption>Foto: ${h(b.foto)}</figcaption>` : ""}</figure>`;
+const ueberBilder = (k, ...nummern) => nummern.map((nr) => (liste(k.bilder)[nr - 1] ? ueberBild(liste(k.bilder)[nr - 1], nr, "(max-width: 760px) 92vw, 46vw") : "")).join("\n");
 
 export function kuenstlerwelt({ kuenstler: k, cds, kontakt }, { kommend, frueher }) {
   const [naechstes, ...weitere] = kommend;
-  const masse = bildmasse(k.bild), saiten = SAITEN_IM_BILD[k.bild];
+  const eigenes = !!k.eigenes_bild && vorhanden(k.eigenes_bild), titelfoto = eigenes ? { bild: k.eigenes_bild, foto: k.eigenes_bild_foto } : TITELFOTO;
+  const mitProben = liste(cds.cds).some((c) => proben(c).length);
   const [vor, ...nach] = String(kontakt.name).split(" ");
   return `
-<section class="held held-k${saiten ? " mit-saiten" : ""}">
+<section class="held held-k ${eigenes ? "mit-foto" : "mit-saiten"}">
   <h1 class="name"><span>${h(vor)}</span> <span>${h(nach.join(" "))}</span></h1>
-  <div class="figur"${saiten ? ` data-saiten="${h(JSON.stringify(saiten))}" data-masse="${masse.join(",")}"` : ""}>${bild(k.bild, { alt: `${kontakt.name} mit seiner Jazzgitarre`, sizes: "(max-width: 760px) 190vw, 150vh", sofort: true })}</div>
+  <div class="figur"${eigenes ? "" : ` data-saiten="${h(JSON.stringify(SAITEN_IM_BILD))}" data-masse="${bildmasse(TITELFOTO.bild).join(",")}"`}>${bild(titelfoto.bild, { alt: eigenes ? kontakt.name : `${kontakt.name} mit seiner Jazzgitarre`, sizes: eigenes ? "(max-width: 999px) 100vw, 55vw" : "(max-width: 760px) 190vw, 150vh", sofort: true })}</div>
   <div class="held-text">
     ${zeile(k.zeile)}
     <p class="unter">${h(k.untertitel)}</p>
     ${k.motto ? `<p class="motto" lang="en">„${h(k.motto)}“</p>` : ""}
-    <p class="knoepfe"><a class="knopf" href="#platten">${symbol("spielen")}Platte auflegen</a><a class="knopf leise${naechstes ? " termin" : ""}" href="#konzerte"${naechstes ? ` data-tag="${naechstes.d.iso}">Konzert am ${naechstes.d.tag}. ${naechstes.d.monatName}` : ">Konzerte"}</a></p>
+    <p class="knoepfe"><a class="knopf" href="#platten">${mitProben ? `${symbol("spielen")}Platte auflegen` : "CDs ansehen"}</a><a class="knopf leise${naechstes ? " termin" : ""}" href="#konzerte"${naechstes ? ` data-tag="${naechstes.d.iso}">Konzert am ${naechstes.d.tag}. ${naechstes.d.monatName}` : ">Konzerte"}</a></p>
   </div>
-  ${k.bildnachweis ? `<p class="fotonachweis">Foto: ${h(k.bildnachweis)}</p>` : ""}
+  ${titelfoto.foto ? `<p class="fotonachweis">Foto: ${h(titelfoto.foto)}</p>` : ""}
 </section>
 <section class="konzerte" id="konzerte">
   ${naechstes ? `<article class="naechstes termin" data-tag="${naechstes.d.iso}">
@@ -140,16 +143,17 @@ ${plattenteil(cds)}
 <section class="ueber" id="ueber">
   <p class="einstieg">${h(k.einstieg)}</p>
   <div class="ueber-raster">
-    <div class="ueber-spalte"><div class="ueber-text">${zeile("Über mich")}${absaetze(k.text)}</div>${ueberBilder(k, 1)}</div>
-    <div class="ueber-spalte">${ueberBilder(k, 0)}</div>
+    <div class="ueber-spalte"><div class="ueber-text">${zeile("Über mich")}${absaetze(k.text)}</div>${ueberBilder(k, 2)}</div>
+    <div class="ueber-spalte">${ueberBilder(k, 1, 3)}</div>
   </div>
+  ${liste(k.bilder).length > 3 ? `<div class="ueber-mehr">${liste(k.bilder).slice(3).map((b, i) => ueberBild(b, i + 4, "(max-width: 760px) 92vw, 30vw")).join("\n")}</div>` : ""}
 </section>
 ${liste(k.besetzungen).length ? `<section class="mitspieler" id="mitspieler">
-  <header>${zeile("Mit wem ich spiele")}<h2>Ein Gespräch braucht zwei.</h2></header>
-  <ul>${liste(k.besetzungen).map((b) => { const nr = liste(cds.cds).findIndex((c) => c.titel === b.cd); return `<li>
+  <header>${zeile("Mit wem ich spiele")}<h2>${h(k.mitspieler_titel)}</h2></header>
+  <ul>${liste(k.besetzungen).map((b) => { const nr = b.cd ? liste(cds.cds).findIndex((c) => kennung(c.titel) === kennung(b.cd)) : -1; return `<li>
     <figure>${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 86vw, 32vw" })}${b.foto ? `<figcaption>Foto: ${h(b.foto)}</figcaption>` : ""}</figure>
     <h3>${h(b.name)}</h3><p class="mit">${h(b.instrument)}</p><p>${h(b.text)}</p>
-    ${nr >= 0 ? `<button type="button" class="textknopf" data-auflegen="${nr}">${symbol("spielen")}„${h(b.cd)}“ auflegen</button>` : ""}
+    ${nr >= 0 ? `<button type="button" class="textknopf" data-auflegen="${nr}">${proben(cds.cds[nr]).length ? `${symbol("spielen")}„${h(cds.cds[nr].titel)}“ auflegen` : `„${h(cds.cds[nr].titel)}“ ansehen`}</button>` : ""}
   </li>`; }).join("\n")}</ul>
 </section>` : ""}
 <section class="kontakt" id="kontakt">
@@ -162,7 +166,7 @@ ${liste(k.besetzungen).length ? `<section class="mitspieler" id="mitspieler">
     <a class="weg" href="${mailto(kontakt.email, "Hallo Georg")}"><b>Einfach schreiben</b><span>Ich freue mich über jede Nachricht</span>${symbol("pfeil")}</a>
   </div>
   ${kontakt.kurztext ? `<div class="veranstalter" id="veranstalter">
-    <div>${zeile("Für Veranstalter und Presse")}<h3>Solo, im Duo, zu viert.</h3>
+    <div>${zeile("Für Veranstalter und Presse")}<h3>${h(kontakt.veranstalter_titel)}</h3>
       <ul class="besetzungsliste">${liste(kontakt.besetzungen).map((b) => `<li><b>${h(b.name)}</b><span>${h(b.info)}</span></li>`).join("")}</ul>
       <p class="knoepfe klein"><a class="knopf leise" href="${mailto(kontakt.email, "Pressefotos", "Hallo Georg,\n\nich brauche druckfähige Fotos für:\n\nVeranstaltung:\nErscheint am:\n\nViele Grüße\n")}">${symbol("brief")}Pressefotos anfragen</a>${istLink(kontakt.livevideo) ? extern(kontakt.livevideo, "knopf leise", `${symbol("spielen")}Live-Video ansehen`) : ""}</p>
     </div>
@@ -170,7 +174,7 @@ ${liste(k.besetzungen).length ? `<section class="mitspieler" id="mitspieler">
   </div>` : ""}
 </section>
 ${nachbarn("ChamberJazz", "chamberjazz/", "Drei Instrumente im Gespräch", "Social", "social/", "Neue Musik, Videos, Garden Gates")}
-${fuss(kontakt, `Fotos: ${[...new Set([k.bildnachweis, ...liste(k.bilder).map((b) => b.foto), ...liste(k.besetzungen).map((b) => b.foto)].filter(Boolean))].join(", ")}`)}`;
+${fuss(kontakt, `Fotos: ${[...new Set([titelfoto.foto, ...liste(k.bilder).map((b) => b.foto), ...liste(k.besetzungen).map((b) => b.foto)].filter(Boolean))].join(", ")}`)}`;
 }
 
 // Am Ende jeder Welt: die Türen zu den Nachbarn

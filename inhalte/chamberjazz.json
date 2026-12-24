@@ -1,10 +1,8 @@
 {
   "zeile": "Das Ensemble · seit 2005",
   "untertitel": "Kammermusikalischer, akustischer Jazz: melodisch, erzählend, bewusst ohne Schlagzeug. Ein intimes Klangideal in kleiner Besetzung.",
-  "bild_links": "/bilder/chamberjazz/duo-georg.webp",
-  "bild_rechts": "/bilder/chamberjazz/duo-matthias.webp",
-  "titelbild": "/bilder/chamberjazz/duo.webp",
-  "titelbild_foto": "Rainer Schlautmann",
+  "eigenes_bild": "",
+  "eigenes_bild_foto": "",
   "einstieg": "Die drei Instrumente sind eigentlich immer im Gespräch.",
   "text": "Statt „Thema – Solo – Thema“ kommentieren und inspirieren sie sich gegenseitig. Entscheidend bleiben die Melodien, umso mehr, da ChamberJazz bewusst auf ein Schlagzeug verzichtet. Für den Groove sorgen alle zusammen, auf jedem Instrument.",
   "fragen": [
@@ -45,39 +43,40 @@
   "gast": "Mit Gregorio Mangano an der Trompete wird aus dem Trio ein Quartett.",
   "gastbild": "/bilder/chamberjazz/quartett.webp",
   "gastbild_foto": "Maic Schulte",
+  "abende_titel": "Mit Film, Büchern und Kirchenhall.",
   "abende": [
     {
-      "jahr": 2015,
+      "jahr": "2015",
       "ort": "Gasometer Oberhausen",
       "titel": "Buster Keaton im Gasometer",
       "text": "Der Stummfilm „Der Kameramann“ von 1928, dazu live die Musik von ChamberJazz."
     },
     {
-      "jahr": 2018,
+      "jahr": "2018",
       "ort": "Kreuzeskirche Essen",
       "titel": "Abschied vom Bergbau",
       "text": "Musik zum Ende des Bergbaus im Ruhrgebiet. Ausschnitte liefen in der Lokalzeit Ruhr im WDR."
     },
     {
-      "jahr": 2012,
+      "jahr": "2012",
       "ort": "Zentralbibliothek Duisburg",
       "titel": "Ein Abend mit Roger Willemsen",
       "text": "Lesung und Konzert."
     },
     {
-      "jahr": 2018,
+      "jahr": "2018",
       "ort": "Essener Dom",
       "titel": "Jazz im Dom",
       "text": "Ein Gottesdienst mit der Musik von ChamberJazz."
     },
     {
-      "jahr": 2017,
+      "jahr": "2017",
       "ort": "Ev. Stadtkirche Dinslaken",
       "titel": "Im Gespräch mit den Zwanzigern",
       "text": "Texte von Kurt Tucholsky, Erich Kästner und Siegfried Kracauer."
     },
     {
-      "jahr": 2015,
+      "jahr": "2015",
       "ort": "Medienforum des Bistums Essen",
       "titel": "Ein Ton als Geschenk",
       "text": "Geschichten für Ohr und Seele mit dem Kinderbuchautor Heinz Janisch."
@@ -97,6 +96,7 @@
       "quelle": "Solinger Tageblatt"
     }
   ],
+  "bilder_titel": "Ein Abend in Bottrop.",
   "bilder": [
     {
       "bild": "/bilder/chamberjazz/konzert.webp",

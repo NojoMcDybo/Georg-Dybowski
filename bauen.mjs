@@ -11,8 +11,8 @@ import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { seiten } from "./vorlagen/seiten.mjs";
-import { fehlend } from "./vorlagen/hilfen.mjs";
-import { neueste } from "./vorlagen/neueste.mjs";
+import { fehlend, geladen, liste } from "./vorlagen/hilfen.mjs";
+import { veroeffentlichungen, videos } from "./vorlagen/neueste.mjs";
 
 const WURZEL = path.dirname(fileURLToPath(import.meta.url));
 const ZIEL = path.join(WURZEL, "dist");
@@ -32,22 +32,25 @@ function lesen() {
   return inhalte;
 }
 
+const kurzhash = (text) => createHash("sha256").update(text).digest("hex").slice(0, 10);
+
 // Alle Dateien eines Ordners aus quelle/ aneinanderhängen. Der Name enthält eine Prüfsumme,
 // damit Browser die Datei lange behalten dürfen und nach einer Änderung trotzdem die neue holen.
 function buendeln(art) {
   const ordner = path.join(WURZEL, "quelle", art);
   let text = fs.readdirSync(ordner).filter((d) => d.endsWith(`.${art}`)).sort().map((d) => fs.readFileSync(path.join(ordner, d), "utf8")).join("\n");
   text = art === "js" ? `(() => {\n"use strict";\n${text}\n})();\n` : text.replaceAll("url(/", `url(/${(process.env.SEITEN_PFAD || "").replace(/^\/+|\/+$/g, "")}/`.replace("//", "/"));
-  return [`fest/website.${createHash("sha256").update(text).digest("hex").slice(0, 10)}.${art}`, text];
+  return [`fest/website.${kurzhash(text)}.${art}`, text];
 }
 
 const dateien = (ordner) => (fs.existsSync(ordner) ? fs.readdirSync(ordner, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => path.relative(ordner, path.join(d.parentPath, d.name)).replaceAll("\\", "/")) : []);
 
 // Schreibt nur, was sich geändert hat, und räumt weg, was nicht mehr dazugehört
-function ablegen(erzeugt, ordner) {
+function ablegen(erzeugt, ordner, auslassen = () => false) {
   const soll = new Set();
   for (const [ziel, quelle] of ordner)
     for (const d of dateien(quelle)) {
+      if (auslassen(path.posix.join(ziel, d))) continue;
       const von = path.join(quelle, d), rel = path.posix.join(ziel, d), nach = path.join(ZIEL, rel), a = fs.statSync(von), b = fs.statSync(nach, { throwIfNoEntry: false });
       soll.add(rel);
       if (b && b.size === a.size && Math.abs(b.mtimeMs - a.mtimeMs) < 2000) continue;
@@ -67,28 +70,42 @@ function ablegen(erzeugt, ordner) {
 async function bauen() {
   const inhalte = lesen();
   const [css, cssText] = buendeln("css"), [js, jsText] = buendeln("js");
-  const zusatz = inhalte.musik?.automatisch ? await neueste(inhalte.veroeffentlichungen) : { liste: [], bilder: {} };
-  inhalte.veroeffentlichungen = [...zusatz.liste, ...(inhalte.veroeffentlichungen || [])];
-  const erzeugt = { ...seiten(inhalte, { adresse: ADRESSE, netlify: !!process.env.NETLIFY, css, js }), ...zusatz.bilder, [css]: cssText, [js]: jsText };
+  const vorher = liste(inhalte.veroeffentlichungen).length;
+  [inhalte.veroeffentlichungen] = await Promise.all([veroeffentlichungen(inhalte), videos(inhalte.musik?.kanaele)]);
+  // Schalter „Hörproben zeigen“: Aus heißt, dass auch die Tondateien nicht mehr veröffentlicht werden
+  const stumm = inhalte.cds.hoerproben_zeigen === false;
+  if (stumm) for (const c of liste(inhalte.cds.cds)) c.hoerproben = [];
+  const erzeugt = { ...seiten(inhalte, { adresse: ADRESSE, netlify: !!process.env.NETLIFY, css, js }), [css]: cssText, [js]: jsText };
+  for (const [p, bytes] of geladen) erzeugt[p.slice(1)] = bytes;
   const ordner = [["", path.join(WURZEL, "statisch")]];
 
   // Auf Netlify arbeitet die Bearbeitungsseite mit dem Zweig, der dort gebaut wird
   if (process.env.NETLIFY && process.env.BRANCH)
     erzeugt["bearbeiten/config.yml"] = fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten/config.yml"), "utf8").replace(/^  branch: .*$/m, () => `  branch: ${JSON.stringify(process.env.BRANCH)}`);
   if (PROBE) uebungsfassung(erzeugt, ordner);
-  ablegen(erzeugt, ordner);
+  ablegen(erzeugt, ordner, (d) => stumm && d.startsWith("ton/"));
   for (const f of fehlend) console.warn(`Achtung, Datei fehlt und wird ausgelassen: ${f}`);
-  console.log(`Fertig: ${Object.keys(erzeugt).length} Seiten und Dateien erzeugt${zusatz.liste.length ? `, ${zusatz.liste.length} neue Veröffentlichung(en) gefunden` : ""}.`);
+  console.log(`Fertig: ${Object.keys(erzeugt).length} Seiten und Dateien erzeugt, ${inhalte.veroeffentlichungen.length} Veröffentlichungen (${vorher} fest eingetragen).`);
 }
 
 // Übungsfassung der Bearbeitungsseite: gleiche Formulare, aber Änderungen bleiben nur im eigenen Browser.
 function uebungsfassung(erzeugt, ordner) {
-  const teile = ["inhalte", "statisch/bilder"];
+  const teile = ["inhalte", "statisch/bilder", "statisch/ton"];
   for (const t of teile) ordner.push([`ausprobieren/${t}`, path.join(WURZEL, t)]);
   const lies = (n) => fs.readFileSync(path.join(WURZEL, "statisch/bearbeiten", n), "utf8");
   erzeugt["ausprobieren/manifest.json"] = JSON.stringify({ files: teile.flatMap((t) => dateien(path.join(WURZEL, t)).map((d) => `${t}/${d}`)) });
   erzeugt["ausprobieren/config.yml"] = lies("config.yml").replace(/^backend:\n(?: .*\n)+/m, "backend:\n  name: test-repo\n");
-  erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace('src="cms/', 'src="../bearbeiten/cms/');
+  // Haben sich die Inhalte geändert, fängt die Übung von vorn an, sonst zeigte sie den Stand vom ersten Besuch
+  const stand = kurzhash(dateien(path.join(WURZEL, "inhalte")).map((d) => fs.readFileSync(path.join(WURZEL, "inhalte", d), "utf8")).join("") + lies("config.yml"));
+  const laden = `<script type="module">
+if (localStorage.uebungsstand !== "${stand}") {
+  await (await navigator.storage.getDirectory()).removeEntry("sveltia-cms-test", { recursive: true }).catch(() => {});
+  await new Promise((fertig) => { const l = indexedDB.deleteDatabase("test-repo:sveltia-cms-test"); l.onsuccess = l.onerror = l.onblocked = fertig; });
+  localStorage.uebungsstand = "${stand}";
+}
+document.head.append(Object.assign(document.createElement("script"), { src: "../bearbeiten/cms/sveltia-cms.js" }));
+</script>`;
+  erzeugt["ausprobieren/index.html"] = lies("index.html").replace("</head>", '<link rel="cms-seed-url" href="manifest.json">\n</head>').replace('<script src="cms/sveltia-cms.js"></script>', laden);
 }
 
 const TYPEN = { ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".yml": "text/yaml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".mp3": "audio/mpeg", ".ics": "text/calendar; charset=utf-8" };
@@ -122,5 +139,5 @@ function vorschau(port = 4180) {
   neu();
 }
 
-if (process.argv.includes("--vorschau")) vorschau();
+if (process.argv.includes("--vorschau")) vorschau(+process.env.PORT || 4180);
 else bauen().catch((fehler) => { console.error("Fehler:", fehler.message); process.exit(1); });

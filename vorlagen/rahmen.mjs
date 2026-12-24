@@ -58,7 +58,7 @@ ${kopfdaten({ titel, beschreibung, adresse: w.pfad, opt, farbe: w.farbe, extra, 
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="insel" data-ton="${welt}">
   ${pille(welt)}
-  <nav class="punkte" aria-label="Auf dieser Seite">${w.punkte.map(([z, t]) => `<a href="#${z}">${h(t)}</a>`).join("")}</nav>
+  <nav class="punkte" aria-label="Auf dieser Seite">${w.punkte.filter(([z]) => inhalt.includes(` id="${z}"`)).map(([z, t]) => `<a href="#${z}">${h(t)}</a>`).join("")}</nav>
 </header>
 <main id="inhalt" class="welten" data-basis="${pfad("")}">
 <article class="welt ${welt}" data-welt="${nr}" data-pfad="${pfad(w.pfad)}" data-titel="${h(titel)}" data-farbe="${w.farbe}" aria-label="${h(w.name)}">

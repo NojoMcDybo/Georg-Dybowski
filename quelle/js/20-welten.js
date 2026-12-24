@@ -17,8 +17,6 @@ if (haupt) {
   const basis = haupt.dataset.basis, PFADE = [`${basis}chamberjazz/`, basis, `${basis}social/`], NAMEN = ["ChamberJazz", "Künstler", "Social"];
   const punkte = $(".punkte"), knoepfe = $$("a", pille), rand = { l: $(".rand-l"), r: $(".rand-r") };
   const lagen = [0, 0, 0], menues = [], laedt = [];
-  const ansage = document.body.appendChild(Object.assign(document.createElement("p"), { className: "nur-vorlesen" }));
-  ansage.setAttribute("aria-live", "polite");
 
   const erste = $(".welt", haupt);
   Welten.el[Welten.nr] = erste;
@@ -110,7 +108,7 @@ if (haupt) {
     raeumeAuf(false);
     sperre = Date.now() + 1000;
     weitWeg = false;
-    ansage.textContent = knoepfe[ziel].textContent;
+    ansagen(knoepfe[ziel].textContent);
     if (fokus) { const u = $(anker ? `${anker} h2` : "h1", neu); if (u) { u.tabIndex = -1; u.focus({ preventScroll: true }); } }
     merke();
   }

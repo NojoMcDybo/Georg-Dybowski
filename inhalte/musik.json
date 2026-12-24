@@ -1,93 +1,90 @@
 {
   "titel": "Folge der Musik über den Bildschirm hinaus.",
   "untertitel": "Streaming, Videos und ein stilles Nebenprojekt.",
-  "bild": "/bilder/social/takamine.webp",
-  "bildnachweis": "Maic Schulte",
+  "eigenes_bild": "",
+  "eigenes_bild_foto": "",
+  "neu_titel": "Fast jede Woche etwas Neues.",
   "automatisch": true,
-  "videos": [
-    {
-      "titel": "Simple doesn’t mean easy",
-      "info": "",
-      "kanal": "Musikvideos",
-      "bild": "/bilder/videos/biBth2jghTs.webp",
-      "link": "https://www.youtube.com/watch?v=biBth2jghTs"
-    },
-    {
-      "titel": "Under the Trees",
-      "info": "mit Andreas Heuser",
-      "kanal": "Musikvideos",
-      "bild": "/bilder/videos/kv-rC54fQyg.webp",
-      "link": "https://www.youtube.com/watch?v=kv-rC54fQyg"
-    },
-    {
-      "titel": "Come With Me",
-      "info": "",
-      "kanal": "Musikvideos",
-      "bild": "/bilder/videos/Hj3rZ6opbGQ.webp",
-      "link": "https://www.youtube.com/watch?v=Hj3rZ6opbGQ"
-    },
-    {
-      "titel": "Quiet Nights in Spain",
-      "info": "Garden Gates",
-      "kanal": "Musikvideos",
-      "bild": "/bilder/videos/q0k2q8J-KZg.webp",
-      "link": "https://www.youtube.com/watch?v=q0k2q8J-KZg"
-    },
-    {
-      "titel": "Calm Sounds",
-      "info": "Garden Gates",
-      "kanal": "Musikvideos",
-      "bild": "/bilder/videos/VYWDXtqYI1E.webp",
-      "link": "https://www.youtube.com/watch?v=VYWDXtqYI1E"
-    },
-    {
-      "titel": "Walzer für T.W.",
-      "info": "",
-      "kanal": "Dybomusic School",
-      "bild": "/bilder/videos/nbPVhY66CuI.webp",
-      "link": "https://www.youtube.com/watch?v=nbPVhY66CuI"
-    },
-    {
-      "titel": "Salut",
-      "info": "",
-      "kanal": "Dybomusic School",
-      "bild": "/bilder/videos/SnWN29_WAGE.webp",
-      "link": "https://www.youtube.com/watch?v=SnWN29_WAGE"
-    },
-    {
-      "titel": "II–V–I Shell Voicings No. 2",
-      "info": "",
-      "kanal": "Dybomusic School",
-      "bild": "/bilder/videos/lQ1IrLGAcPY.webp",
-      "link": "https://www.youtube.com/watch?v=lQ1IrLGAcPY"
-    },
-    {
-      "titel": "II–V–I Shell Voicings No. 1",
-      "info": "",
-      "kanal": "Dybomusic School",
-      "bild": "/bilder/videos/k_JE0GCVUAA.webp",
-      "link": "https://www.youtube.com/watch?v=k_JE0GCVUAA"
-    },
-    {
-      "titel": "Major Scale on One String",
-      "info": "",
-      "kanal": "Dybomusic School",
-      "bild": "/bilder/videos/eZXhgPm2H1Y.webp",
-      "link": "https://www.youtube.com/watch?v=eZXhgPm2H1Y"
-    }
-  ],
+  "zusaetzlich": [],
+  "ausblenden": [],
+  "videos_titel": "Zusehen, zuhören, nachspielen.",
   "kanaele": [
     {
       "titel": "Musikvideos",
       "info": "Eigene Stücke, live und im Studio.",
-      "link": "https://www.youtube.com/@dybomusic4207"
+      "link": "https://www.youtube.com/@dybomusic4207",
+      "videos": [
+        {
+          "link": "https://www.youtube.com/watch?v=biBth2jghTs",
+          "titel": "Simple doesn’t mean easy",
+          "info": "",
+          "bild": "/bilder/videos/biBth2jghTs.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=kv-rC54fQyg",
+          "titel": "Under the Trees",
+          "info": "mit Andreas Heuser",
+          "bild": "/bilder/videos/kv-rC54fQyg.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=Hj3rZ6opbGQ",
+          "titel": "Come With Me",
+          "info": "",
+          "bild": "/bilder/videos/Hj3rZ6opbGQ.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=q0k2q8J-KZg",
+          "titel": "Quiet Nights in Spain",
+          "info": "Garden Gates",
+          "bild": "/bilder/videos/q0k2q8J-KZg.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=VYWDXtqYI1E",
+          "titel": "Calm Sounds",
+          "info": "Garden Gates",
+          "bild": "/bilder/videos/VYWDXtqYI1E.webp"
+        }
+      ]
     },
     {
       "titel": "Dybomusic School",
       "info": "Tutorials mit Noten und Tabulatur.",
-      "link": "https://www.youtube.com/@dybomusicschool6002"
+      "link": "https://www.youtube.com/@dybomusicschool6002",
+      "videos": [
+        {
+          "link": "https://www.youtube.com/watch?v=nbPVhY66CuI",
+          "titel": "Walzer für T.W.",
+          "info": "",
+          "bild": "/bilder/videos/nbPVhY66CuI.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=SnWN29_WAGE",
+          "titel": "Salut",
+          "info": "",
+          "bild": "/bilder/videos/SnWN29_WAGE.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=lQ1IrLGAcPY",
+          "titel": "II–V–I Shell Voicings No. 2",
+          "info": "",
+          "bild": "/bilder/videos/lQ1IrLGAcPY.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=k_JE0GCVUAA",
+          "titel": "II–V–I Shell Voicings No. 1",
+          "info": "",
+          "bild": "/bilder/videos/k_JE0GCVUAA.webp"
+        },
+        {
+          "link": "https://www.youtube.com/watch?v=eZXhgPm2H1Y",
+          "titel": "Major Scale on One String",
+          "info": "",
+          "bild": "/bilder/videos/eZXhgPm2H1Y.webp"
+        }
+      ]
     }
   ],
   "gardengates_text": "Ruhige, melodische Akustikgitarren-Stücke: der leise, kontemplative Ableger meiner Musik.",
-  "gardengates_link": "https://open.spotify.com/artist/747gFFkNDXVTSnfS3y9giq"
+  "gardengates_link": "https://open.spotify.com/artist/747gFFkNDXVTSnfS3y9giq",
+  "folgen_titel": "Bleib in Verbindung."
 }

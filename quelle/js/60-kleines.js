@@ -5,8 +5,10 @@ document.addEventListener("click", async (e) => {
   const text = k.dataset.kopieren || document.getElementById(k.dataset.kopierenVon)?.textContent || "";
   let gut = true;
   try { await navigator.clipboard.writeText(text.trim()); } catch { gut = false; }
-  k.dataset.meldung = gut ? "Kopiert" : "Bitte von Hand markieren";
-  k.setAttribute("aria-live", "polite");
+  const antwort = gut ? "Kopiert" : "Bitte von Hand markieren";
+  k.dataset.lage = innerWidth - k.getBoundingClientRect().right < (gut ? 130 : 270) ? "oben" : "rechts"; // dort, wo Platz ist
+  k.dataset.meldung = antwort;
+  ansagen(antwort);
   clearTimeout(k.warten);
   k.warten = setTimeout(() => delete k.dataset.meldung, 1900);
 });

@@ -21,7 +21,7 @@ beleben.push((welt) => {
     male(performance.now());
   }
   function male(t) {
-    const z = t / 1000;
+    const z = t / 1000, weite = klemme(b / 140, 4, 10);
     x.clearRect(0, 0, b, h);
     x.lineCap = "round";
     STIMMEN.forEach((s, i) => {
@@ -32,8 +32,9 @@ beleben.push((welt) => {
       s.hell += ((vorn < 0 || vorn === i ? 1 : 0.28) - s.hell) * 0.12;
       for (let f = 0; f < s.faeden; f++) {
         const q = f / (s.faeden - 1) - 0.5;
+        let vx = 0, vy = 0;
         x.beginPath();
-        for (let px = links; px <= b + 12; px += 10) {
+        for (let px = links; px <= b + 24; px += weite) {
           const u = (px - links) / Math.max(1, b - links), auf = 1 - Math.exp(-u * 7), breite = 7 + 26 * Math.abs(Math.sin(u * 5.2 + s.ph + z * 0.22));
           // Die Stimmen tauschen im Lauf die Plätze, deshalb schwingt auch die Mittellinie
           let y = misch(y0, h * (0.5 + (s.lage - 0.5) * Math.cos(u * 6.1 + s.ph * 0.18 + z * 0.09)), auf);
@@ -42,7 +43,8 @@ beleben.push((welt) => {
           if (s.zug > 0.01) { const e = Math.exp(-(((px - s.px) / (b * 0.13)) ** 2)) * s.zug; y = misch(y, s.py + q * 34 + (i - 1) * 10, e); }
           if (s.laut > 0.02) y += auf * s.laut * h * 0.07 * Math.sin(px * (0.115 - i * 0.032) + z * (15 - i * 4) + f * 0.6) * Math.sin(u * Math.PI);
           y = h / 2 + (h / 2 - 6) * Math.tanh((y - h / 2) / (h * 0.42)); // bleibt weich im Bild
-          px === links ? x.moveTo(px, y) : x.lineTo(px, y);
+          if (px === links) x.moveTo(px, y); else x.quadraticCurveTo(vx, vy, (vx + px) / 2, (vy + y) / 2);
+          vx = px; vy = y;
         }
         x.strokeStyle = `rgba(${s.farbe},${(0.9 - Math.abs(q) * 0.75) * s.hell})`;
         x.lineWidth = s.dick * (1 + s.laut * 0.8);

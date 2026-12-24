@@ -7,6 +7,25 @@ beleben.push((welt) => {
   for (const c of $$(".countdown", welt)) { const n = tageBis(c.dataset.tag); c.textContent = n === 0 ? "Heute!" : n === 1 ? "Morgen" : `Noch ${n} Tage`; }
 });
 
+// Jedes Datum als Griff hat eigene Saiten. Nur beim nächsten Konzert übernehmen auf breiten Bildschirmen
+// die Saiten aus dem Titelfoto (siehe 40-helden.js), dann bleiben diese hier verborgen.
+beleben.push((welt) => {
+  for (const tab of $$(".tab", welt)) {
+    const ol = $("ol", tab), zeilen = $$("li", ol), griff = [...tab.dataset.griff].map(Number), svg = zeichenflaeche("saitenspiel"), spiel = new Saiten(svg, { grund: 6.5 });
+    const eigene = () => !(tab.classList.contains("gross") && tab.closest(".verbunden")), tippen = angetippt(spiel);
+    tab.classList.add("lebt");
+    tab.prepend(svg);
+    beiGroesse(tab, () => {
+      if (!ol.offsetWidth) return;
+      svg.style.height = `${ol.offsetHeight}px`;
+      spiel.setze(zeilen.map((z, i) => { const y = ol.offsetTop + z.offsetTop + z.offsetHeight / 2; return { zug: [[0, y], [ol.offsetWidth, y]], dicke: DICKEN[i] * 0.85, midi: OFFEN[i] + griff[i], seite: (i - 2.5) * 0.14 }; }));
+    });
+    spiel.beimZupfen = (nr) => { if (!ruhig()) $("b", zeilen[nr]).animate([{ transform: "scale(1.35)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,1.6,.4,1)" }); };
+    spiel.spielbar(ol, (x, y) => eigene() && tippen(x, y));
+    $(".zupfen", tab).addEventListener("click", () => { if (!eigene()) return; if (!Ton.an) Ton.schalte(true); anschlagen(spiel, 8, false, 0.3); });
+  }
+});
+
 beleben.push((welt) => {
   const teil = $(".archiv", welt);
   if (!teil) return;

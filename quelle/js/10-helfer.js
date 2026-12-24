@@ -12,5 +12,12 @@ const beleben = [];
 const belebe = (welt) => { for (const f of beleben) try { f(welt); } catch (e) { console.error(e); } };
 
 const sichtbar = (el, tun, rand = "0px") => new IntersectionObserver((e) => tun(e.at(-1).isIntersecting), { rootMargin: rand }).observe(el);
+// Für Vorleseprogramme: sagt an, was sich gerade geändert hat
+let ansageFeld;
+function ansagen(text) {
+  if (!ansageFeld) { ansageFeld = document.body.appendChild(Object.assign(document.createElement("p"), { className: "nur-vorlesen" })); ansageFeld.setAttribute("role", "status"); }
+  ansageFeld.textContent = "";
+  setTimeout(() => (ansageFeld.textContent = text), 60);
+}
 const naechsterTakt = () => new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 80); });
 const beiGroesse = (el, tun) => { let z; new ResizeObserver(() => { cancelAnimationFrame(z); z = requestAnimationFrame(tun); }).observe(el); };

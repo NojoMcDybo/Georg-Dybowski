@@ -37,12 +37,14 @@ button,a,summary,[tabindex]{-webkit-tap-highlight-color:transparent}
 .sprung{position:fixed;left:12px;top:-80px;z-index:200;background:var(--knopf);color:var(--knopf-schrift);padding:12px 18px;border-radius:12px;transition:top .2s}
 .sprung:focus{top:12px}
 
+body{overflow-wrap:break-word}
+@supports (hyphenate-limit-chars:18 8 8){h1,h2,h3,h4,.einstieg{hyphens:auto;hyphenate-limit-chars:18 8 8}} /* nur sehr lange Wörter trennen */
 h1,h2,h3,h4,.einstieg,.name{font-family:var(--titel);font-style:italic;font-weight:400;font-optical-sizing:auto;color:var(--schrift);text-wrap:balance}
 h2{font-size:clamp(2.5rem,1.35rem + 4.5vw,5.4rem);line-height:.98;letter-spacing:-.024em}
 h3{font-size:clamp(1.45rem,1.25rem + .7vw,1.9rem);line-height:1.14;letter-spacing:-.012em}
 p{text-wrap:pretty}
 .zeile{font-size:.95rem;font-weight:500;color:var(--akzent);margin-bottom:.9em}
-.zeile span{opacity:.7;margin-right:.15em}
+.zeile span{margin-right:.15em}
 .unter{font-size:clamp(1.08rem,1rem + .35vw,1.28rem);line-height:1.5;color:var(--fliess)}
 .klein{font-size:.9rem;color:var(--leise)}
 .mit,.wo{color:var(--leise)}

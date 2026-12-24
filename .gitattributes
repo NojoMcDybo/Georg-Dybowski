@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Amtliche Datei der EU, muss unverändert bleiben
+statisch/recht/* -text

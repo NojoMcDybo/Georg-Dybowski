@@ -1,7 +1,7 @@
 // Setzt alle Seiten zusammen. Liefert { "pfad/datei.html": "Inhalt" }.
-import { h, pfad, liste, bild, marke, symbol, extern, istLink, kennung, datum, heute, BASIS } from "./hilfen.mjs";
+import { h, pfad, liste, bild, marke, symbol, extern, istLink, kennung, datum, heute, zahlwort, BASIS } from "./hilfen.mjs";
 import { weltseite, schlicht } from "./rahmen.mjs";
-import { kuenstlerwelt, plattendaten } from "./kuenstler.mjs";
+import { kuenstlerwelt, plattendaten, proben } from "./kuenstler.mjs";
 import { chamberjazzwelt } from "./chamberjazz.mjs";
 import { socialwelt } from "./social.mjs";
 import { impressum, bestellen, widerruf, datenschutz, HOSTER } from "./recht.mjs";
@@ -51,7 +51,7 @@ export function seiten(inhalte, opt) {
   const fertig = {
     "index.html": weltseite({
       welt: "kuenstler", opt, daten, inhalt: kuenstlerwelt(inhalte, mit),
-      titel: `${kontakt.name} · ${k.zeile}`, beschreibung: `${k.untertitel} Konzerttermine, neun CDs mit Hörproben und Kontakt für Anfragen.`,
+      titel: `${kontakt.name} · ${k.zeile}`, beschreibung: `${k.untertitel} Konzerttermine, ${zahlwort(liste(cds.cds).length)} CDs${liste(cds.cds).some((c) => proben(c).length) ? " mit Hörproben" : ""} und Kontakt für Anfragen.`,
       extra: schema({ "@context": "https://schema.org", "@graph": [person, ...konzerte, ...alben(() => true)] }),
     }),
     "chamberjazz/index.html": weltseite({
