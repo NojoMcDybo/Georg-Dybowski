@@ -8,6 +8,15 @@
       "eintritt": "Eintritt frei",
       "text": "Das Jazzquartett ChamberJazz und die Johanneskantorei laden zu einem abwechslungsreichen Doppelkonzert ein. Jazz und Chormusik erklingen im Wechsel.",
       "link": ""
+    },
+    {
+      "titel": "Testtermin, bitte ignorieren",
+      "beginn": "2027-06-01T20:00",
+      "ort": "Testort",
+      "adresse": "",
+      "eintritt": "",
+      "text": "",
+      "link": ""
     }
   ]
 }
