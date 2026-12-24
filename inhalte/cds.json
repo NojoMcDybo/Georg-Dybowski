@@ -1,0 +1,78 @@
+{
+  "preis": "15 €",
+  "versandhinweis": "inklusive Porto und Versand",
+  "cds": [
+    {
+      "titel": "Quite a Tale to Tell",
+      "mit": "ChamberJazz",
+      "cover": "/bilder/alben/quite-a-tale-to-tell.webp",
+      "platte": "/bilder/platten/quite-a-tale-to-tell.webp",
+      "lieferbar": true,
+      "anhoeren": ""
+    },
+    {
+      "titel": "Lichterschatten",
+      "mit": "ChamberJazz",
+      "cover": "/bilder/alben/lichterschatten.webp",
+      "platte": "/bilder/platten/lichterschatten.webp",
+      "lieferbar": true,
+      "anhoeren": "https://open.spotify.com/album/1ar7X6ndRbYZPxIJpzMS7S"
+    },
+    {
+      "titel": "Weihnachten",
+      "mit": "ChamberJazz",
+      "cover": "/bilder/alben/weihnachten.webp",
+      "platte": "/bilder/platten/weihnachten.webp",
+      "lieferbar": false,
+      "anhoeren": ""
+    },
+    {
+      "titel": "Mobile",
+      "mit": "ChamberJazz",
+      "cover": "/bilder/alben/mobile.webp",
+      "platte": "/bilder/platten/mobile.webp",
+      "lieferbar": true,
+      "anhoeren": ""
+    },
+    {
+      "titel": "Simple Doesn’t Mean Easy",
+      "mit": "Georg Dybowski",
+      "cover": "/bilder/alben/simple-doesnt-mean-easy.webp",
+      "platte": "/bilder/platten/simple-doesnt-mean-easy.webp",
+      "lieferbar": true,
+      "anhoeren": ""
+    },
+    {
+      "titel": "Once and Again",
+      "mit": "Georg Dybowski / Sebastian Reimann",
+      "cover": "/bilder/alben/once-and-again.webp",
+      "platte": "",
+      "lieferbar": true,
+      "anhoeren": ""
+    },
+    {
+      "titel": "Harvest Time",
+      "mit": "Georg Dybowski / Gregorio Mangano",
+      "cover": "/bilder/alben/harvest-time.webp",
+      "platte": "/bilder/platten/harvest-time.webp",
+      "lieferbar": true,
+      "anhoeren": ""
+    },
+    {
+      "titel": "Sauber",
+      "mit": "Georg Dybowski",
+      "cover": "/bilder/alben/sauber.webp",
+      "platte": "/bilder/platten/sauber.webp",
+      "lieferbar": true,
+      "anhoeren": ""
+    },
+    {
+      "titel": "Space Between Notes",
+      "mit": "Georg Dybowski / Fritz Roppel",
+      "cover": "/bilder/alben/space-between-notes.webp",
+      "platte": "/bilder/platten/space-between-notes.webp",
+      "lieferbar": true,
+      "anhoeren": ""
+    }
+  ]
+}

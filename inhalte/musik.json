@@ -1,0 +1,86 @@
+{
+  "neu": [
+    {
+      "titel": "Between Your Words",
+      "info": "Single · 2026",
+      "bild": "/bilder/neu/between-your-words.webp",
+      "link": "https://open.spotify.com/album/6h6JsTgWn6jCFgNC7iq5yF"
+    },
+    {
+      "titel": "Synergy",
+      "info": "Album · 2026 · mit Mike McKee",
+      "bild": "/bilder/neu/synergy.webp",
+      "link": "https://open.spotify.com/album/77Kk5suIyfI6CUSEAQvcCA"
+    },
+    {
+      "titel": "Nothing More To Say",
+      "info": "Single · 2026",
+      "bild": "/bilder/neu/nothing-more-to-say.webp",
+      "link": "https://open.spotify.com/album/0jWrHa4GZdyEwY1uDgobUC"
+    },
+    {
+      "titel": "2&1",
+      "info": "Single · 2026",
+      "bild": "/bilder/neu/2und1.webp",
+      "link": "https://open.spotify.com/track/1wxpsAWtt5B4rCMdUJGTu6"
+    }
+  ],
+  "gardengates_text": "Ruhige, melodische Akustikgitarren-Stücke: der leise, kontemplative Ableger meiner Musik.",
+  "gardengates_link": "https://open.spotify.com/artist/747gFFkNDXVTSnfS3y9giq",
+  "gardengates": [
+    {
+      "titel": "Quiet Nights in Spain",
+      "info": "Single",
+      "bild": "/bilder/neu/quiet-nights-in-spain.webp",
+      "link": "https://open.spotify.com/album/75fOvk8t523RrsgSLs3FyA"
+    },
+    {
+      "titel": "Garden Waltz",
+      "info": "Single",
+      "bild": "/bilder/neu/garden-waltz.webp",
+      "link": "https://open.spotify.com/album/3YLLmkTz96N4k66QjEemvV"
+    },
+    {
+      "titel": "Space",
+      "info": "Single",
+      "bild": "/bilder/neu/space.webp",
+      "link": "https://open.spotify.com/album/5fqkO0dx1t7heiC34nOppb"
+    },
+    {
+      "titel": "Un Peu",
+      "info": "Single",
+      "bild": "/bilder/neu/un-peu.webp",
+      "link": "https://open.spotify.com/album/3cmJLuRCdRsApmmMf8yJOw"
+    }
+  ],
+  "videos": [
+    {
+      "titel": "Simple doesn’t mean easy",
+      "info": "Georg Dybowski",
+      "bild": "/bilder/videos/biBth2jghTs.webp",
+      "link": "https://www.youtube.com/watch?v=biBth2jghTs"
+    },
+    {
+      "titel": "Under the Trees",
+      "info": "mit Andreas Heuser",
+      "bild": "/bilder/videos/kv-rC54fQyg.webp",
+      "link": "https://www.youtube.com/watch?v=kv-rC54fQyg"
+    },
+    {
+      "titel": "Walzer für T.W.",
+      "info": "Dybomusic School, mit Noten und TAB",
+      "bild": "/bilder/videos/nbPVhY66CuI.webp",
+      "link": "https://www.youtube.com/watch?v=nbPVhY66CuI"
+    }
+  ],
+  "kanaele": [
+    {
+      "titel": "Musikvideos",
+      "link": "https://www.youtube.com/@dybomusic4207"
+    },
+    {
+      "titel": "Dybomusic School: Tutorials",
+      "link": "https://www.youtube.com/@dybomusicschool6002"
+    }
+  ]
+}

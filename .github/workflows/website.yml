@@ -1,0 +1,32 @@
+# Baut die Website nach jeder Änderung neu und stellt sie auf GitHub Pages.
+# Fällt die Wahl auf einen anderen Anbieter, ändert sich nur der letzte Schritt (docs/UMZUG.md).
+name: Website
+on:
+  workflow_dispatch: # nur von Hand, solange Netlify die Website ausliefert
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: website
+  cancel-in-progress: true
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node bauen.mjs
+        env:
+          # Leer = Testfassung, für Suchmaschinen gesperrt. Beim Umzug als Variable auf https://dybomusic.de setzen.
+          SEITEN_ADRESSE: ${{ vars.SEITEN_ADRESSE }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: online
+        uses: actions/deploy-pages@v4

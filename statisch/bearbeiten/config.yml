@@ -1,0 +1,187 @@
+# Formulare der Bearbeitungsseite (Sveltia CMS). Die Felder gehören zu inhalte/*.json und vorlagen.mjs.
+backend:
+  name: github
+  repo: NojoMcDybo/Georg-Dybowski
+  branch: main # beim Bauen auf Netlify wird hier der dort gebaute Zweig eingesetzt
+  auth_methods: [oauth]
+  auth_scope: public_repo # kein Zugriff auf private Repos
+  # Speichern sammelt nur. Erst "Änderungen veröffentlichen" baut die Website neu.
+  # Grund: Im Gratis-Tarif von Netlify kostet jede Veröffentlichung Guthaben (docs/TESTADRESSE.md).
+  skip_ci: true
+
+app_title: Website von Georg Dybowski
+media_folder: /statisch/bilder/hochgeladen
+public_folder: /bilder/hochgeladen
+
+# Handyfotos werden beim Hochladen von selbst verkleinert
+media_libraries:
+  all:
+    transformations:
+      raster_image: { format: webp, quality: 82, width: 1600, height: 1600 }
+
+singletons:
+  - name: termine
+    label: Konzerttermine
+    icon: event
+    file: inhalte/termine.json
+    fields:
+      - name: termine
+        label: Termine
+        label_singular: Termin
+        hint: Die Reihenfolge ist egal. Vergangene Termine wandern von selbst zu den früheren Konzerten.
+        widget: list
+        collapsed: true
+        summary: "{{beginn | date('DD.MM.YYYY')}} · {{titel}}"
+        fields:
+          - { name: titel, label: Titel, widget: string }
+          - { name: beginn, label: Datum und Uhrzeit, widget: datetime, format: "YYYY-MM-DDTHH:mm" }
+          - { name: ort, label: Ort, widget: string, hint: "Zum Beispiel: Johanneskirche Köln" }
+          - { name: adresse, label: Adresse, widget: string, required: false }
+          - { name: eintritt, label: Eintritt, widget: string, required: false, hint: "Zum Beispiel: Eintritt frei oder 15 €" }
+          - { name: text, label: Beschreibung, widget: text, required: false }
+          - { name: link, label: Link zu Infos oder Karten, widget: string, required: false, pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
+
+  - name: cds
+    label: CDs
+    icon: album
+    file: inhalte/cds.json
+    fields:
+      - { name: preis, label: Preis je CD, widget: string }
+      - { name: versandhinweis, label: Hinweis zum Versand, widget: string }
+      - name: cds
+        label: CDs
+        label_singular: CD
+        hint: Die Reihenfolge hier ist die Reihenfolge auf der Website.
+        widget: list
+        collapsed: true
+        summary: "{{titel}} · {{mit}}"
+        fields:
+          - { name: titel, label: Titel, widget: string }
+          - { name: mit, label: Von, widget: string }
+          - { name: lieferbar, label: Noch lieferbar, widget: boolean, default: true, required: false, hint: Ausschalten zeigt „Ausverkauft“ statt des Bestellknopfs. }
+          - { name: cover, label: Cover, widget: image }
+          - { name: platte, label: Bild der Schallplatte, widget: image, required: false, hint: Kann leer bleiben. Dann wird eine Platte gezeichnet. }
+          - { name: anhoeren, label: Link zum Anhören, widget: string, required: false, pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
+
+  - name: kuenstler
+    label: Startseite und Über mich
+    icon: person
+    file: inhalte/kuenstler.json
+    fields:
+      - { name: zeile, label: Kleine Zeile über dem Namen, widget: string }
+      - { name: untertitel, label: Satz unter dem Namen, widget: string }
+      - { name: motto, label: Motto, widget: string, required: false }
+      - { name: bild, label: Porträt, widget: image }
+      - { name: bildnachweis, label: Foto von, widget: string, required: false }
+      - { name: einstieg, label: Einleitung (groß geschrieben), widget: text }
+      - { name: text, label: Text über mich, widget: text, hint: Eine Leerzeile beginnt einen neuen Absatz. }
+
+  - name: musik
+    label: Neue Musik und Videos
+    icon: music_note
+    file: inhalte/musik.json
+    fields:
+      - &kacheln
+        name: neu
+        label: Neu erschienen
+        label_singular: Eintrag
+        widget: list
+        collapsed: true
+        summary: "{{titel}} · {{info}}"
+        fields:
+          - { name: titel, label: Titel, widget: string }
+          - { name: info, label: Kurze Info, widget: string, required: false, hint: "Zum Beispiel: Single · 2026" }
+          - { name: bild, label: Bild, widget: image, required: false }
+          - { name: link, label: Link, widget: string, pattern: ["^https?://.+$", "Bitte mit https:// beginnen"] }
+      - { name: gardengates_text, label: "Garden Gates: Text", widget: text }
+      - { name: gardengates_link, label: "Garden Gates: Link zu Spotify", widget: string }
+      - { <<: *kacheln, name: gardengates, label: "Garden Gates: Veröffentlichungen" }
+      - { <<: *kacheln, name: videos, label: Videos, label_singular: Video }
+      - name: kanaele
+        label: YouTube-Kanäle
+        label_singular: Kanal
+        widget: list
+        collapsed: true
+        summary: "{{titel}}"
+        fields:
+          - { name: titel, label: Name, widget: string }
+          - { name: link, label: Link, widget: string }
+
+  - name: chamberjazz
+    label: ChamberJazz
+    icon: groups
+    file: inhalte/chamberjazz.json
+    fields:
+      - { name: zeile, label: Kleine Zeile über dem Titel, widget: string }
+      - { name: untertitel, label: Satz unter dem Titel, widget: text }
+      - { name: titelbild, label: Großes Bild, widget: image }
+      - { name: einstieg, label: Einleitung (groß geschrieben), widget: text }
+      - { name: text, label: Text, widget: text }
+      - { name: textbild, label: Bild neben dem Text, widget: image, required: false }
+      - name: musiker
+        label: Musiker
+        label_singular: Musiker
+        widget: list
+        collapsed: true
+        summary: "{{name}} · {{instrument}}"
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: instrument, label: Instrument, widget: string }
+          - { name: bild, label: Bild, widget: image }
+          - { name: text, label: Text, widget: text, required: false }
+      - name: presse
+        label: Pressestimmen
+        label_singular: Pressestimme
+        widget: list
+        collapsed: true
+        summary: "{{quelle}}"
+        fields:
+          - { name: zitat, label: Zitat (ohne Anführungszeichen), widget: text }
+          - { name: quelle, label: Zeitung, widget: string }
+      - { name: bildnachweis, label: Fotos von, widget: string, required: false }
+      - name: bilder
+        label: Bilder
+        label_singular: Bild
+        widget: list
+        collapsed: true
+        summary: "{{beschreibung}}"
+        fields:
+          - { name: bild, label: Bild, widget: image }
+          - { name: beschreibung, label: Was ist zu sehen?, widget: string, hint: Hilft blinden Menschen und Google. }
+
+  - name: fruehere-konzerte
+    label: Frühere Konzerte
+    icon: history
+    file: inhalte/fruehere-konzerte.json
+    fields:
+      - name: konzerte
+        label: Konzerte
+        label_singular: Konzert
+        widget: list
+        collapsed: true
+        summary: "{{jahr}} · {{titel}}"
+        fields:
+          - { name: jahr, label: Jahr, widget: number, value_type: int }
+          - { name: titel, label: Titel, widget: string }
+          - { name: ort, label: Ort, widget: string, required: false }
+
+  - name: kontakt
+    label: Kontakt und Links
+    icon: mail
+    file: inhalte/kontakt.json
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: strasse, label: Straße (steht im Impressum), widget: string }
+      - { name: ort, label: PLZ und Ort (steht im Impressum), widget: string }
+      - { name: email, label: E-Mail-Adresse, widget: string, hint: Hier kommen Anfragen und CD-Bestellungen an. }
+      - { name: einladung, label: Satz im Kontaktbereich, widget: text }
+      - name: plattformen
+        label: Profile
+        label_singular: Profil
+        widget: list
+        collapsed: true
+        summary: "{{name}}"
+        fields:
+          - { name: name, label: Plattform, widget: string, hint: "Mit Symbol: Spotify, Apple Music, YouTube, Instagram, TikTok, Facebook" }
+          - { name: info, label: Kurze Info, widget: string, required: false }
+          - { name: link, label: Link, widget: string, pattern: ["^https?://.+$", "Bitte mit https:// beginnen"] }

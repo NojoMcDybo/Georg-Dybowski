@@ -1,0 +1,35 @@
+# Testadresse bei Netlify einrichten
+
+Für Nojo. Passwörter und Schlüssel gibst du selbst ein, sie gehören weder in den Chat noch ins Projekt.
+
+## Was der Gratis-Tarif hergibt (Stand 24.12.2026)
+- 300 Punkte im Monat. Eine Veröffentlichung kostet 15, ein Gigabyte Datenverkehr 20, 10.000 Abrufe kosten 2.
+- Das sind **höchstens 20 Veröffentlichungen**, mit etwas Besucherverkehr eher 15 bis 18.
+- Sind die Punkte leer, sind **alle Seiten des Netlify-Kontos bis zum nächsten Abrechnungsmonat offline**. Kosten entstehen nicht. Netlify warnt vorher per E-Mail.
+- Deshalb sammelt „Speichern“ nur. Erst „Änderungen veröffentlichen“ verbraucht Punkte.
+- Eigene Domain und https sind enthalten. Ein Verbot gewerblicher Nutzung stand nicht in Preisübersicht und Vertrag.
+
+Quellen: netlify.com/pricing, docs.netlify.com (How credits work, Billing FAQ), Self-Serve Subscription Agreement vom 11.12.2026
+
+## Einrichten
+1. **Zweig hochladen:** erledigt am 24.12.2026. `neue-website` liegt öffentlich lesbar auf GitHub.
+2. **Netlify-Konto** auf netlify.com mit GitHub anlegen, Tarif „Free“.
+3. **Projekt anlegen:** vorhandenes Projekt aus GitHub importieren, `Georg-Dybowski` wählen. Als Zweig `neue-website` einstellen. Bauen und Ordner stehen schon in `netlify.toml`.
+4. **Namen vergeben**, zum Beispiel `georg-dybowski`. Die Testadresse ist dann `https://georg-dybowski.netlify.app`.
+5. **Anmeldung bei GitHub eintragen:** https://github.com/settings/applications/new
+   - Application name: `Website Georg Dybowski`
+   - Homepage URL: die Testadresse
+   - Authorization callback URL: `https://api.netlify.com/auth/done`
+   - Danach Client ID kopieren und mit „Generate a new client secret“ den Schlüssel erzeugen.
+6. **In Netlify hinterlegen:** Project configuration › Security › OAuth › „Install Provider“ › GitHub, dort Client ID und Schlüssel eintragen.
+7. **Georg einladen:** GitHub › Georg-Dybowski › Settings › Collaborators › „Add people“. Er bekommt damit Schreibrechte für dieses Repo.
+8. **Veröffentlichen-Adresse anlegen:** Netlify, in den Einstellungen unter Build hooks. Name `Bearbeitungsseite`, Zweig `neue-website`. Die Adresse ist wie ein Schlüssel: Wer sie kennt, kann Veröffentlichungen auslösen und Punkte verbrauchen.
+9. **Auf Georgs Gerät** unter `/bearbeiten/` anmelden und die Adresse einmal eintragen: Kontomenü › Einstellungen › Entwickler › Deploy-Hook › Hook-URL. Das gilt je Browser und muss nach dem Abmelden erneut gemacht werden.
+
+## Danach testen
+- [ ] Georg kann sich anmelden.
+- [ ] Nach „Speichern“ entsteht in Netlify **keine** neue Veröffentlichung.
+- [ ] Nach „Änderungen veröffentlichen“ steht die Änderung online. Falls nicht: Pfeil neben „Speichern“ › „Speichern und veröffentlichen“.
+- [ ] Wartet eine Veröffentlichung in Netlify auf Freigabe, liegt es an Georgs GitHub-Konto. Dann die Regel für „Untrusted deploys“ prüfen.
+- [ ] Ein großes Handyfoto wird beim Hochladen verkleinert.
+- [ ] Die Testadresse steht nicht in Google (sie ist dafür gesperrt).

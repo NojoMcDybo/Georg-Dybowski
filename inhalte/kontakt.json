@@ -1,0 +1,39 @@
+{
+  "name": "Georg Dybowski",
+  "strasse": "Randebrockstraße 1a",
+  "ort": "46236 Bottrop",
+  "email": "georgmika58@gmail.com",
+  "einladung": "Fragen zu Konzerten, Buchungen oder CDs? Schreiben Sie mir einfach.",
+  "plattformen": [
+    {
+      "name": "Spotify",
+      "info": "Georg Dybowski",
+      "link": "https://open.spotify.com/artist/4ywIgzTXSeGDrJo79b3zD4"
+    },
+    {
+      "name": "Apple Music",
+      "info": "Georg Dybowski",
+      "link": "https://music.apple.com/de/artist/georg-dybowski/1730481885"
+    },
+    {
+      "name": "YouTube",
+      "info": "Musikvideos",
+      "link": "https://www.youtube.com/@dybomusic4207"
+    },
+    {
+      "name": "Instagram",
+      "info": "@georgdybowski",
+      "link": "https://www.instagram.com/georgdybowski"
+    },
+    {
+      "name": "TikTok",
+      "info": "@georgdybowski",
+      "link": "https://www.tiktok.com/@georgdybowski"
+    },
+    {
+      "name": "Facebook",
+      "info": "Georg Dybowski",
+      "link": "https://www.facebook.com/share/1AuDgV5VGa/"
+    }
+  ]
+}

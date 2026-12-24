@@ -1,0 +1,77 @@
+{
+  "zeile": "Das Ensemble · seit 2005",
+  "untertitel": "Kammermusikalischer, akustischer Jazz: melodisch, erzählend, bewusst ohne Schlagzeug. Ein intimes Klangideal in kleiner Besetzung.",
+  "titelbild": "/bilder/chamberjazz/band.webp",
+  "einstieg": "„Die Rückkehr des Erzählens“: Jedes Stück ist verknüpft mit einer Geschichte, einer Figur, einem Gefühl.",
+  "text": "Die Musik speist sich aus Jazz, Klassik, Pop und Singer-Songwriter, dazu Funk, Folk, Blues und eine Prise freier Improvisation. Entscheidend bleiben die Melodien. Statt „Thema – Solo – Thema“ sind die drei Instrumente ständig im Gespräch.",
+  "textbild": "/bilder/chamberjazz/021.webp",
+  "musiker": [
+    {
+      "name": "Georg Dybowski",
+      "instrument": "Stahlsaitengitarre",
+      "bild": "/bilder/chamberjazz/georg.webp",
+      "text": "Verbindet viele Stile zu einer eigenen Sprache; die Gitarre wird bei Bedarf zum Percussion-Instrument."
+    },
+    {
+      "name": "Matthias Keidel",
+      "instrument": "Sopran-, Alt- & Tenorsaxophon",
+      "bild": "/bilder/chamberjazz/matthias.webp",
+      "text": "Nutzt die Saxophone wie Gesang, warm und melodiös; steuert eigene Kompositionen bei."
+    },
+    {
+      "name": "Fritz Roppel",
+      "instrument": "E-Bass & Fretless",
+      "bild": "/bilder/chamberjazz/fritz.webp",
+      "text": "Vollwertiges Melodie- und Soloinstrument, das den Sound mit Wärme trägt."
+    }
+  ],
+  "presse": [
+    {
+      "zitat": "Ihre Musik kommt auf Samtpfoten daher.",
+      "quelle": "WAZ"
+    },
+    {
+      "zitat": "Die Instrumente des Trios verschmelzen miteinander.",
+      "quelle": "Jülicher Zeitung"
+    },
+    {
+      "zitat": "Antreibende, intensive und warme Klänge.",
+      "quelle": "Solinger Tageblatt"
+    }
+  ],
+  "bildnachweis": "sensorart (Konzertbilder)",
+  "bilder": [
+    {
+      "bild": "/bilder/chamberjazz/004.webp",
+      "beschreibung": "ChamberJazz beim Konzert"
+    },
+    {
+      "bild": "/bilder/chamberjazz/006.webp",
+      "beschreibung": "Fritz Roppel am Bass"
+    },
+    {
+      "bild": "/bilder/chamberjazz/017.webp",
+      "beschreibung": "ChamberJazz auf der Bühne"
+    },
+    {
+      "bild": "/bilder/chamberjazz/013.webp",
+      "beschreibung": "Matthias Keidel mit Tenorsaxophon"
+    },
+    {
+      "bild": "/bilder/chamberjazz/019.webp",
+      "beschreibung": "Matthias Keidel am Sopransaxophon"
+    },
+    {
+      "bild": "/bilder/chamberjazz/023.webp",
+      "beschreibung": "Georg Dybowski an der Gitarre"
+    },
+    {
+      "bild": "/bilder/chamberjazz/011.webp",
+      "beschreibung": "Georg Dybowski und Matthias Keidel"
+    },
+    {
+      "bild": "/bilder/chamberjazz/027.webp",
+      "beschreibung": "Saxophon im Detail"
+    }
+  ]
+}
