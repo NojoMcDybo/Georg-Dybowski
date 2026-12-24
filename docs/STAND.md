@@ -24,6 +24,8 @@ Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne V
 ## Mit Georg klären
 - [ ] Telefonnummer fürs Impressum
 - [ ] Angaben für die CD-Bestellung: Zahlungsart, wohin er verschickt, womit er verpackt, bei jeder CD wer sie herausgegeben hat
+- [ ] Hörproben: schriftliches Ja der Mitmusiker und Komponisten, dazu Label und GEMA. Der Text zum Fragen steht auf der Hilfeseite.
+- [ ] Gibt es im ELSTER-Postfach eine Wirtschafts-Identifikationsnummer? Dann unter „Kontakt und Links“ eintragen.
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
 - [ ] Sind außer „Weihnachten“ alle CDs lieferbar?
 - [ ] ChamberJazz: Die Seite beschreibt ein Trio, die Konzertankündigung für Mai 2027 ein Quartett.

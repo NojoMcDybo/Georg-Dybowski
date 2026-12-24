@@ -17,7 +17,7 @@ const FAELLE = [
   ["Ein neues Konzert", "termine", "Klicke auf „Termin hinzufügen“. Titel, Datum und Ort genügen. Der nächste Termin steht von selbst groß auf der Startseite, und aus dem Datum wird ein Akkord. Steht ChamberJazz im Titel oder in der Beschreibung, erscheint das Konzert auch auf der Seite von ChamberJazz."],
   ["Ein Konzert fällt aus oder wird verschoben", "termine", "Klappe den Termin auf und ändere das Datum. Fällt er ganz aus, entfernst du ihn mit dem × rechts oben am Eintrag."],
   ["Eine CD ist ausverkauft", "cds", "Klappe die CD auf und schalte „Noch lieferbar“ aus. Statt des Bestellknopfs steht dort dann „Ausverkauft“."],
-  ["Eine neue CD", "cds", "Klicke unten auf „CD hinzufügen“. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens 90 Sekunden, zwei Stücke sind ideal. Spielen andere mit, frag sie vorher. Einen Text dafür findest du weiter unten."],
+  ["Eine neue CD", "cds", "Klicke unten auf „CD hinzufügen“. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens 90 Sekunden, zwei Stücke sind ideal. Spielen andere mit, frag sie vorher. Einen Text dafür findest du weiter unten. Lässt du eine CD neu pressen, gehören dein Name, deine Anschrift, deine E-Mail-Adresse und eine Kennnummer auf die CD oder die Hülle."],
   ["Alle Hörproben ausschalten", "cds", "Unter „Preis, Bestellung, Hörproben“ gibt es einen Schalter für die ganze Website. Die Dateien bleiben gespeichert, du kannst sie jederzeit wieder einschalten."],
   ["Ein neues Foto", "kuenstler", "Klicke auf das Bild und lade ein neues hoch. Handyfotos werden von selbst verkleinert. Trage dazu ein, wer fotografiert hat, und nimm nur Fotos, die du verwenden darfst. Frag auch die Leute, die darauf zu erkennen sind."],
   ["Ein anderes Titelbild", "kuenstler", "Unter „Titelbild“ kannst du ein eigenes Titelfoto hochladen. Bleibt das Feld leer, zeigt die Startseite das gestaltete Bild mit den spielbaren Saiten. Das geht genauso bei ChamberJazz und Social."],
@@ -72,7 +72,7 @@ ${fehlt.length ? `<p class="noch"><b>Bestellen ist auf der Website noch ausgesch
 </div>
 </form>
 <ol class="antworten">
-<li><h3>Zuerst: die Antwort auf die Anfrage</h3><p>Kopiere den Text in deine Antwort-E-Mail und <b>hänge das PDF an</b>. Die Widerrufsbelehrung am Ende gehört dazu und bleibt unverändert. Mehrere CDs schickst du zusammen in einem Paket.</p>
+<li><h3>Zuerst: die Antwort auf die Anfrage</h3><p>Kopiere den Text in deine Antwort-E-Mail und <b>hänge das PDF an</b>, ohne das PDF ist das Angebot nicht vollständig. Die Widerrufsbelehrung am Ende gehört dazu und bleibt unverändert. Mehrere CDs schickst du zusammen in einem Paket.</p>
 <textarea id="antwort-1" rows="14" readonly aria-label="Antwort auf die Anfrage"></textarea>
 <p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-1">${symbol("kopieren")}<span>Text kopieren</span></button><a class="knopf leise" href="${pfad("recht/gewaehrleistung.pdf")}" download="Gesetzliche-Gewaehrleistung.pdf">PDF für den Anhang</a></p><p class="luecke" id="luecke-1" role="status"></p></li>
 <li><h3>Danach: wenn das Geld da ist</h3><p>Diese kurze Nachricht bestätigt den Kauf. Antworte damit auf dieselbe E-Mail, dann stehen alle Einzelheiten darunter. Schicke sie spätestens mit der CD.</p>
@@ -81,19 +81,19 @@ ${fehlt.length ? `<p class="noch"><b>Bestellen ist auf der Website noch ausgesch
 </ol>
 <noscript><p>Für diesen Teil muss JavaScript eingeschaltet sein.</p></noscript>
 <details class="einmal"><summary>Jemand widerruft den Kauf</summary>
-<p>Das geht ohne Grund, 14 Tage lang, nachdem die CD angekommen ist. Bestätige kurz, dass die Nachricht da ist. Zahle den ganzen Betrag samt Versand spätestens 14 Tage danach zurück, auf demselben Weg, auf dem bezahlt wurde. Du darfst damit warten, bis die CD zurück ist oder ein Beleg zeigt, dass sie unterwegs ist. Die Rücksendung bezahlt der Käufer. Hat er die verschweißte Hülle schon geöffnet, gibt es kein Widerrufsrecht mehr.</p></details>
+<p>Das darf der Käufer ohne Grund, 14 Tage lang, nachdem die CD angekommen ist. Bestätige kurz, dass seine Nachricht da ist. Es zählt, wann er sie abgeschickt hat. Zahle den ganzen Betrag samt Versand zurück, spätestens 14 Tage, nachdem die Nachricht bei dir angekommen ist, und auf demselben Weg, auf dem bezahlt wurde. Du darfst damit warten, bis die CD zurück ist oder ein Beleg zeigt, dass sie unterwegs ist. Die Rücksendung bezahlt der Käufer. Nimm die CD auch zurück, wenn die Folie offen ist. Nur ein deutlich beschriftetes Siegel würde das Widerrufsrecht beenden.</p></details>
 <details class="einmal"><summary>Alte Anfragen löschen</summary>
 <p>In der Datenschutzerklärung steht, dass du aufräumst: Wird aus einer Anfrage nichts, lösche die E-Mail. Zu einem Verkauf hebst du die E-Mails sechs Jahre auf und Rechnungen acht Jahre.</p></details></section>
 
 <section aria-labelledby="fragen"><h2 id="fragen">Mitmusiker um Erlaubnis fragen</h2>
-<p class="unter">Für Hörproben brauchst du das Ja von allen, die auf der Aufnahme spielen oder mitkomponiert haben. Schick ihnen diesen Text und heb die Antworten auf. Bist du bei der GEMA, frag dort nach der Lizenz für deine eigene Website.</p>
+<p class="unter">Für Hörproben brauchst du das Ja von allen, die auf der Aufnahme spielen oder mitkomponiert haben. Schick ihnen diesen Text und heb die Antworten auf. Ist einer der Komponisten bei der GEMA, auch du selbst, frag dort nach der Lizenz. Nennt jemand ein Label oder die GEMA, lade die Hörprobe erst hoch, wenn auch dort alles geklärt ist.</p>
 <textarea id="frage-1" class="frage" rows="11" readonly aria-label="Frage an Mitmusiker">Hallo [Vorname],
 
-auf meiner neuen Website möchte ich aus unserer CD „[Titel]“ Ausschnitte von höchstens 90 Sekunden zum Anhören zeigen. Dazu kommen das Cover, dein Name und Fotos, auf denen wir zusammen zu sehen sind.
+auf meiner neuen Website möchte ich aus unserer CD „[Titel]“ Ausschnitte von höchstens 90 Sekunden zum Anhören zeigen. Dazu kommen das Cover, dein Name und Fotos von uns, auch solche, auf denen nur du zu sehen bist.
 
 Bist du damit einverstanden? Eine kurze Antwort „Ja, einverstanden“ reicht mir.
 
-Falls du die Rechte an ein Label abgegeben hast oder in der GEMA bist, schreib es mir bitte dazu.
+Schreib mir bitte dazu, ob du eines der Stücke (mit)komponiert hast, ob du in der GEMA bist und ob du Rechte an ein Label abgegeben hast.
 
 Viele Grüße
 ${h(k.name)}</textarea>

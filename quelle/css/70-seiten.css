@@ -1,5 +1,5 @@
 /* Bestellzettel, als Seite und als Fenster */
-.bestellzettel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,3.4vw,56px) clamp(28px,5vw,88px);align-items:start}
+.bestellzettel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,3.4vw,56px) clamp(28px,5vw,88px);align-items:start}
 .bestellzettel header{grid-column:1}
 .bestellzettel h1{font-size:clamp(2.2rem,1.3rem + 3vw,4.2rem);line-height:1;letter-spacing:-.022em}
 .gesperrt{max-width:60ch;margin-top:1.3em;padding:.85em 1.15em;border-radius:12px;background:var(--saite-hell);color:#24170C}
@@ -23,7 +23,7 @@
 .eine .bestellcds .knopf{grid-column:1/-1}
 @media (max-width:900px){
   .bestellzettel{grid-template-columns:minmax(0,1fr)}
-  .mitteilung{grid-column:1;grid-row:auto;max-width:440px}
+  .mitteilung{grid-column:1;grid-row:auto;max-width:595px}
 }
 @media (max-width:560px){.bestellcds li{grid-template-columns:72px minmax(0,1fr)}.bestellcds .knopf{grid-column:1/-1}}
 

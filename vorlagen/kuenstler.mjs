@@ -1,7 +1,7 @@
 // Mittlere Welt: Der Künstler
 import { h, pfad, liste, absaetze, bild, bildmasse, symbol, zeile, mailto, extern, istLink, kennung, akkord, vorhanden, dauer, MONATE } from "./hilfen.mjs";
 import { fuss } from "./rahmen.mjs";
-import { kaufknopf } from "./recht.mjs";
+import { fehltZumBestellen, kaufknopf } from "./recht.mjs";
 
 const SAITEN = ["e", "B", "G", "D", "A", "E"];
 // Lage der sechs Saiten im freigestellten Gitarrenfoto (2000 × 1330 Bildpunkte): Steg oben, Bildkante unten.
@@ -163,7 +163,7 @@ ${liste(k.besetzungen).length ? `<section class="mitspieler" id="mitspieler">
   ${kontakt.telefon ? `<p class="mail telefon"><a href="tel:${h(kontakt.telefon.replace(/[^\d+]/g, ""))}">${h(kontakt.telefon)}</a></p>` : ""}
   <div class="kontakt-wege">
     <a class="weg" href="${mailto(kontakt.email, "Konzertanfrage", "Hallo Georg,\n\nwir möchten dich gerne für ein Konzert anfragen.\n\nAnlass:\nDatum:\nOrt:\n\nViele Grüße\n")}"><b>Konzert anfragen</b><span>Mit Vorlage für Anlass, Datum und Ort</span>${symbol("pfeil")}</a>
-    <a class="weg" href="#platten"><b>CD bestellen</b><span>${h(cds.preis)} ${h(cds.versandhinweis)}</span>${symbol("pfeil")}</a>
+    <a class="weg" href="#platten"><b>${fehltZumBestellen(kontakt, cds).length ? "CDs ansehen" : "CD bestellen"}</b><span>${fehltZumBestellen(kontakt, cds).length ? "Bald bestellbar" : `${h(cds.preis)} ${h(cds.versandhinweis)}`}</span>${symbol("pfeil")}</a>
     <a class="weg" href="${mailto(kontakt.email, "Hallo Georg")}"><b>Einfach schreiben</b><span>Ich freue mich über jede Nachricht</span>${symbol("pfeil")}</a>
   </div>
   ${kontakt.kurztext ? `<div class="veranstalter" id="veranstalter">
