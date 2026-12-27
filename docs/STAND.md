@@ -25,7 +25,7 @@ Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne V
 ## Mit Georg klären
 - [ ] Telefonnummer fürs Impressum
 - [ ] Angaben für die CD-Bestellung: Zahlungsart, wohin er verschickt, womit er verpackt, bei jeder CD wer sie herausgegeben hat
-- [ ] Hörproben: schriftliches Ja der Mitmusiker und Komponisten, dazu Label und GEMA. Der Text zum Fragen steht auf der Hilfeseite.
+- [ ] Hörproben: schriftliches Ja der Mitmusiker und Komponisten, dazu Label und GEMA. Der Text zum Fragen steht auf der Hilfeseite. Jede CD hat ihren eigenen Schalter. **Empfehlung zum Start:** nur „Simple Doesn’t Mean Easy“ einschalten, dort spielt Georg allein. Ohne eine einzige Hörprobe fehlt auch der Plattenspieler.
 - [ ] Gibt es im ELSTER-Postfach eine Wirtschafts-Identifikationsnummer? Dann unter „Kontakt und Links“ eintragen.
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
 - [ ] Sind außer „Weihnachten“ alle CDs lieferbar? In welchem Jahr ist welche erschienen? Sie stehen jetzt ungefähr nach dem Alter, die neueste oben, und lassen sich im Formular verschieben.
@@ -57,6 +57,7 @@ Die Prüfberichte liegen nur auf Nojos Rechner (`docs/PRUEFUNG.md`).
 | 27.12.2026 | Ruhige Gestaltung nach den CD-Hüllen statt Serifenschrift auf Creme, Lichtschein und Sinnsprüchen | Nojo fand die Fassung vom 24.12. kitschig, sie sah außerdem nach KI-Vorlage aus | Commit ab51cfb |
 | 27.12.2026 | Saiten durch die Website, Seitenwechsel an der Randsaite und Plattenspieler bleiben, aber schlicht gezeichnet | Wunsch von Nojo | |
 | 27.12.2026 | Tor bei Garden Gates, Akkord aus dem Datum, schwebende Cover, Countdown sind weg | reine Spielerei | Commit ab51cfb |
+| 27.12.2026 | Hörproben lassen sich für jede CD einzeln einschalten, bei einer neuen CD sind sie zuerst aus | so bleibt der Plattenspieler, auch wenn noch nicht alle Ja gesagt haben | `hoerproben_an` in cds.json |
 | 27.12.2026 | CDs stehen mit der neuesten zuerst, eine neue landet von selbst oben | so suchen Besucher | Reihenfolge im Formular |
 | 24.12.2026 | dybomusic.de zeigt später die neue Seite | eine Adresse, eine Seite zu pflegen | alte Seite bleibt bis nach dem Wechsel bestehen |
 | 24.12.2026 | Navigation des Prototyps bleibt: drei Welten nebeneinander | Wunsch von Nojo | |
@@ -64,7 +65,7 @@ Die Prüfberichte liegen nur auf Nojos Rechner (`docs/PRUEFUNG.md`).
 | 24.12.2026 | CDs per E-Mail | kein Bezahlsystem | |
 | 24.12.2026 | Bestellen geht erst, wenn alle Pflichtangaben eingetragen sind | Pflichtangaben gehören vor die Bestellung | `fehltZumBestellen` in vorlagen/recht.mjs |
 | 24.12.2026 | Bearbeitungsseite liegt vollständig auf der eigenen Website | beim Öffnen gehen keine Daten an Fremde | `quelle/bearbeitung/` |
-| 24.12.2026 | Hörproben liegen auf der Website, statt Spotify einzubetten | keine Daten an Fremde, kein Cookie-Hinweis | Schalter im Formular: CDs und Hörproben › Preis, Bestellung, Hörproben |
+| 24.12.2026 | Hörproben liegen auf der Website, statt Spotify einzubetten | keine Daten an Fremde, kein Cookie-Hinweis | Schalter im Formular bei jeder CD, dazu einer für alle |
 | 24.12.2026 | Georg bearbeitet alles selbst, Anbieter noch offen | Wunsch von Nojo | Inhalte liegen als einfache Dateien vor |
 | 24.12.2026 | Testadresse bei Netlify, Speichern und Veröffentlichen getrennt | Gratis-Tarif reicht nur für höchstens 20 Veröffentlichungen im Monat | `skip_ci` in config.yml entfernen |
 | 24.12.2026 | Erst alles fertig bauen, dann Georg einladen und als Ganzes übergeben | Wunsch von Nojo | |

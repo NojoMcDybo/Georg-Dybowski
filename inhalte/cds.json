@@ -23,6 +23,7 @@
           "datei": "/ton/space-between-notes--kairos.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": ""
     },
@@ -43,6 +44,7 @@
           "datei": "/ton/sauber--lydian-steps.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": ""
     },
@@ -63,6 +65,7 @@
           "datei": "/ton/harvest-time--das-maennchen-auf-dem-buecherbrett.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": ""
     },
@@ -83,6 +86,7 @@
           "datei": "/ton/once-and-again--frau-ute.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": ""
     },
@@ -103,6 +107,7 @@
           "datei": "/ton/simple-doesnt-mean-easy--walzer-fuer-tw.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": "https://music.apple.com/de/album/simple-doesnt-mean-easy/1734443835"
     },
@@ -123,6 +128,7 @@
           "datei": "/ton/mobile--three-in-action.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": "https://music.apple.com/de/album/mobile/1838426512"
     },
@@ -143,6 +149,7 @@
           "datei": "/ton/weihnachten--maria-durch-ein-dornwald-ging.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": false,
       "anhoeren": ""
     },
@@ -163,6 +170,7 @@
           "datei": "/ton/lichterschatten--lichterschatten.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": "https://open.spotify.com/album/1ar7X6ndRbYZPxIJpzMS7S"
     },
@@ -183,6 +191,7 @@
           "datei": "/ton/quite-a-tale-to-tell--yellow-and-blue.mp3"
         }
       ],
+      "hoerproben_an": true,
       "lieferbar": true,
       "anhoeren": ""
     }

@@ -81,9 +81,11 @@ async function bauen() {
   const [css, cssText] = buendeln("css"), [js, jsText] = buendeln("js");
   const vorher = liste(inhalte.veroeffentlichungen).length;
   [inhalte.veroeffentlichungen] = await Promise.all([veroeffentlichungen(inhalte), videos(inhalte.musik?.kanaele)]);
-  // Schalter „Hörproben zeigen“: Aus heißt, dass auch die Tondateien nicht mehr veröffentlicht werden
-  const stumm = inhalte.cds.hoerproben_zeigen === false;
-  if (stumm) for (const c of liste(inhalte.cds.cds)) c.hoerproben = [];
+  // Zu hören ist nur, was bei der CD eingeschaltet ist, und nur, solange der Schalter für alle Hörproben an ist.
+  // Aus heißt, dass auch die Tondateien nicht mehr veröffentlicht werden.
+  const cds = liste(inhalte.cds.cds);
+  for (const c of cds) if (inhalte.cds.hoerproben_zeigen === false || c.hoerproben_an !== true) c.hoerproben = [];
+  console.log(`Hörproben: ${cds.filter((c) => liste(c.hoerproben).length).length} von ${cds.length} CDs sind auf der Website zu hören.`);
   const erzeugt = { ...seiten(inhalte, { adresse: ADRESSE, netlify: !!process.env.NETLIFY, css, js }), [css]: cssText, [js]: jsText };
   for (const [p, bytes] of geladen) erzeugt[p.slice(1)] = bytes;
   const ordner = [["", path.join(WURZEL, "statisch")]];

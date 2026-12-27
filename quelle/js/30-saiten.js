@@ -38,6 +38,12 @@ class Saite {
     if (!Saite.laufend.size) { Saite.zeit = performance.now(); requestAnimationFrame(Saite.takt); }
     Saite.laufend.add(this);
   }
+  stille() {
+    Saite.laufend.delete(this);
+    this.q.fill(0);
+    this.v.fill(0);
+    this.male(true);
+  }
   male(ruht) {
     const stark = ruht ? 0 : Math.hypot(...this.q, ...this.v);
     for (const s of this.stuecke) {
@@ -62,7 +68,7 @@ class Saite {
         s.q[m] = q * c - v * i;
         s.v[m] = q * i + v * c;
       }
-      if (s.male() < 0.15) { s.q.fill(0); s.v.fill(0); s.male(true); Saite.laufend.delete(s); }
+      if (s.male() < 0.15) s.stille();
     }
     if (Saite.laufend.size) requestAnimationFrame(Saite.takt);
   }
@@ -91,9 +97,7 @@ class Grenze {
     Object.assign(this, { soll: weit, y: klemme(y, 40, this.hoehe - 40), dauer });
     if (this.gezogen) return;
     this.gezogen = performance.now();
-    Saite.laufend.delete(this.saite);
-    this.saite.q.fill(0);
-    this.saite.v.fill(0);
+    this.saite.stille();
     const takt = (t) => {
       if (!this.gezogen) return;
       this.tempo = (this.tempo + ((ruhig() ? 0 : this.soll) - this.zug) * 0.2) * 0.62;
@@ -122,10 +126,8 @@ class Grenze {
   }
   uebernimm(andere) {
     const [a, b] = [this.saite, andere.saite];
-    if (Saite.laufend.delete(b)) { Object.assign(a, { q: [...b.q], v: [...b.v], a: b.a, b: b.b }); Saite.laufend.add(a); }
-    b.q.fill(0);
-    b.v.fill(0);
-    b.male(true);
+    if (Saite.laufend.has(b)) { Object.assign(a, { q: [...b.q], v: [...b.v], a: b.a, b: b.b }); Saite.laufend.add(a); }
+    b.stille();
   }
 }
 

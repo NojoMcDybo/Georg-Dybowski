@@ -83,7 +83,7 @@ singletons:
               - name: hoerproben
                 label: Hörproben
                 label_singular: Hörprobe
-                hint: Zwei Stücke sind ideal. Ohne Hörprobe wird die CD einfach nur gezeigt.
+                hint: Zwei Stücke sind ideal. Zu hören sind sie erst, wenn der Schalter darunter an ist.
                 widget: list
                 required: false
                 collapsed: true
@@ -91,6 +91,7 @@ singletons:
                 fields:
                   - { name: titel, label: Name des Stücks, widget: string }
                   - { name: datei, label: Datei (MP3), widget: file, choose_url: false, accept: ".mp3,audio/mpeg", media_folder: /statisch/ton, public_folder: /ton, media_libraries: { default: { config: { max_file_size: 8000000 } } }, hint: "Eine MP3-Datei mit höchstens 90 Sekunden. Nur Aufnahmen hochladen, die du veröffentlichen darfst." }
+              - { name: hoerproben_an, label: Hörproben auf der Website, widget: boolean, default: false, required: false, hint: "Erst einschalten, wenn alle Ja gesagt haben, die mitspielen oder mitkomponiert haben. Einen Text zum Fragen gibt es in der Hilfe. Ausgeschaltet bleiben die Dateien hier gespeichert." }
               - { name: herausgeber, label: "Wer hat die CD herausgegeben?", widget: select, required: false, options: [{ label: Ich selbst, value: selbst }, { label: Ein Label, value: label }], hint: "Vorgeschrieben beim Verkauf. Ohne diese Angabe steht bei der CD „Bald bestellbar“." }
               - { name: hersteller, label: Label mit Anschrift, widget: string, required: false, hint: "Nur bei „Ein Label“: Name, Anschrift und E-Mail-Adresse. Steht dann auf dem Bestellzettel." }
               - { name: lieferbar, label: Noch lieferbar, widget: boolean, default: true, required: false, hint: Ausschalten zeigt „Ausverkauft“ statt des Bestellknopfs. }
@@ -103,7 +104,7 @@ singletons:
           - { name: zahlung, label: "Wie wird bezahlt?", widget: string, required: false, hint: "Vervollständigt den Satz „Bezahlt wird …“. Zum Beispiel: per Überweisung, bevor ich die CD verschicke. Was zum Bestellen noch fehlt, steht in der Hilfe." }
           - { name: versandgebiet, label: "Wohin verschickst du?", widget: string, required: false, hint: "Vervollständigt den Satz „Ich verschicke …“. Im Ausland gelten eigene Regeln, deshalb ist „nur innerhalb Deutschlands“ am einfachsten." }
           - { name: verpackung, label: Verpackung ist geklärt, widget: boolean, default: false, required: false, hint: "Erst einschalten, wenn du weißt, womit du verschickst. Was zu tun ist, steht in der Hilfe unter „Wenn jemand eine CD möchte“." }
-          - { name: hoerproben_zeigen, label: Hörproben auf der Website, widget: boolean, default: true, required: false, hint: Ausschalten nimmt alle Hörproben von der Website. Die Dateien bleiben hier erhalten. }
+          - { name: hoerproben_zeigen, label: Hörproben insgesamt, widget: boolean, default: true, required: false, hint: "Ausschalten nimmt alle Hörproben auf einmal von der Website. Für eine einzelne CD gibt es den Schalter bei der CD." }
 
   - name: kuenstler
     label: Startseite und Über mich

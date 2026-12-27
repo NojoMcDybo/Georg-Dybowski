@@ -16,7 +16,7 @@ Die Rechte liegen laut Nojo vor (24.12.2026). Der Name steht am Bild oder am Sei
 ## Musik, Cover, Videobilder
 | Was | Quelle | Rechte |
 |---|---|---|
-| Hörproben in `ton/` | Prototyp und Georgs CDs, auf 90 Sekunden gekürzt | Aufnahmen von Georgs CDs, mit einem Schalter im Formular ausblendbar |
+| Hörproben in `ton/` | Prototyp und Georgs CDs, auf 90 Sekunden gekürzt | Aufnahmen von Georgs CDs, im Formular für jede CD einzeln oder für alle ausschaltbar |
 | CD-Cover in `alben/` | Prototyp | von Georg |
 | Cover in `veroeffentlichungen/` | Apple Music, Angaben von itunes.apple.com | Georgs Veröffentlichungen. Apple erlaubt sie als Hinweis neben dem Abzeichen, nicht für den eigenen CD-Verkauf |
 | Bilder in `videos/` | Georgs YouTube-Kanäle | seine Videos |

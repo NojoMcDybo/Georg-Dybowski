@@ -17,8 +17,8 @@ const FAELLE = [
   ["Ein neues Konzert", "termine", "Klicke auf „Termin hinzufügen“. Titel, Datum und Ort genügen. Der nächste Termin steht von selbst ganz oben auf der Startseite. Steht ChamberJazz im Titel oder in der Beschreibung, erscheint das Konzert auch auf der Seite von ChamberJazz."],
   ["Ein Konzert fällt aus oder wird verschoben", "termine", "Klappe den Termin auf und ändere das Datum. Fällt er ganz aus, entfernst du ihn mit dem × rechts oben am Eintrag."],
   ["Eine CD ist ausverkauft", "cds", "Klappe die CD auf und schalte „Noch lieferbar“ aus. Statt des Bestellknopfs steht dort dann „Ausverkauft“."],
-  ["Eine neue CD", "cds", "Klicke auf „CD hinzufügen“, sie steht dann ganz oben. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens 90 Sekunden, zwei Stücke sind ideal. Spielen andere mit, frag sie vorher. Einen Text dafür findest du weiter unten. Lässt du eine CD neu pressen, gehören dein Name, deine Anschrift, deine E-Mail-Adresse und eine Kennnummer auf die CD oder die Hülle."],
-  ["Alle Hörproben ausschalten", "cds", "Unter „Preis, Bestellung, Hörproben“ gibt es einen Schalter für die ganze Website. Die Dateien bleiben gespeichert, du kannst sie jederzeit wieder einschalten."],
+  ["Eine neue CD", "cds", "Klicke auf „CD hinzufügen“, sie steht dann ganz oben. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens 90 Sekunden, zwei Stücke sind ideal. Spielen andere mit, frag sie vorher. Einen Text dafür findest du weiter unten. Erst wenn alle Ja gesagt haben, schaltest du bei der CD „Hörproben auf der Website“ ein. Lässt du eine CD neu pressen, gehören dein Name, deine Anschrift, deine E-Mail-Adresse und eine Kennnummer auf die CD oder die Hülle."],
+  ["Hörproben ausschalten", "cds", "Bei jeder CD gibt es dafür einen Schalter, und unter „Preis, Bestellung, Hörproben“ einen für alle auf einmal. Die Dateien bleiben gespeichert, du kannst sie jederzeit wieder einschalten."],
   ["Ein neues Foto", "kuenstler", "Klicke auf das Bild und lade ein neues hoch. Handyfotos werden von selbst verkleinert. Trage dazu ein, wer fotografiert hat, und nimm nur Fotos, die du verwenden darfst. Frag auch die Leute, die darauf zu erkennen sind."],
   ["Ein anderes Titelbild", "kuenstler", "Unter „Titelbild“ kannst du ein eigenes Titelfoto hochladen. Bleibt das Feld leer, zeigt die Startseite das Foto mit der schwarzen Gitarre. Das geht genauso bei ChamberJazz und Social."],
   ["Ein neues Video", "musik", "Unter „Videos“ den Kanal aufklappen, „Video hinzufügen“ und den Link von YouTube einfügen. Bild und Titel holt sich die Website selbst."],
@@ -33,6 +33,7 @@ const ring = (nr, l, o, b, h) => `<span class="ring" style="left:${l}%;top:${o}%
 const aufnahme = (datei, alt, b, h, ringe) => `<figure class="aufnahme"><img src="${pfad(`bearbeiten/hilfe/${datei}`)}" alt="${alt}" width="${b}" height="${h}" loading="lazy" decoding="async">${ringe}</figure>`;
 
 export function hilfe({ kontakt: k, cds }) {
+  const hoerbar = liste(cds.cds).filter((c) => liste(c.hoerproben).length), stumme = liste(cds.cds).filter((c) => !hoerbar.includes(c));
   const lieferbar = liste(cds.cds).filter((c) => c.lieferbar), fehlt = fehltZumBestellen(k, cds), preis = parseFloat((/\d+(?:[.,]\d+)?/.exec(cds.preis) || ["0"])[0].replace(",", "."));
   const belehrung = nurText(/<section id="belehrung">([\s\S]*)<\/section>/.exec(widerruf(k, cds))[1]);
   const daten = { preis, versand: cds.versandhinweis, name: k.name, anschrift: [k.strasse, k.ort, k.telefon, k.email].filter(Boolean).join(", "), belehrung, cds: lieferbar.map((c) => ({ titel: c.titel, mit: c.mit, hersteller: label(c) || undefined, offen: ohneHerausgeber(c) || undefined })), fehlt };
@@ -86,7 +87,7 @@ ${fehlt.length ? `<p class="noch"><b>Bestellen ist auf der Website noch ausgesch
 <p>In der Datenschutzerklärung steht, dass du aufräumst: Wird aus einer Anfrage nichts, lösche die E-Mail. Zu einem Verkauf hebst du die E-Mails sechs Jahre auf und Rechnungen acht Jahre.</p></details></section>
 
 <section aria-labelledby="fragen"><h2 id="fragen">Mitmusiker um Erlaubnis fragen</h2>
-<p class="unter">Für Hörproben brauchst du das Ja von allen, die auf der Aufnahme spielen oder mitkomponiert haben. Schick ihnen diesen Text und heb die Antworten auf. Ist einer der Komponisten bei der GEMA, auch du selbst, frag dort nach der Lizenz. Nennt jemand ein Label oder die GEMA, lade die Hörprobe erst hoch, wenn auch dort alles geklärt ist.</p>
+<p class="unter">Für Hörproben brauchst du das Ja von allen, die auf der Aufnahme spielen oder mitkomponiert haben. Schick ihnen diesen Text und heb die Antworten auf. Ist einer der Komponisten bei der GEMA, auch du selbst, frag dort nach der Lizenz. Nennt jemand ein Label oder die GEMA, warte, bis auch dort alles geklärt ist. Danach schaltest du bei der CD „Hörproben auf der Website“ ein.</p>
 <textarea id="frage-1" class="frage" rows="11" readonly aria-label="Frage an Mitmusiker">Hallo [Vorname],
 
 auf meiner neuen Website möchte ich aus unserer CD „[Titel]“ Ausschnitte von höchstens 90 Sekunden zum Anhören zeigen. Dazu kommen das Cover, dein Name und Fotos von uns, auch solche, auf denen nur du zu sehen bist.
@@ -97,7 +98,8 @@ Schreib mir bitte dazu, ob du eines der Stücke (mit)komponiert hast, ob du in d
 
 Viele Grüße
 ${h(k.name)}</textarea>
-<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="frage-1"><span>Text kopieren</span></button></p></section>
+<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="frage-1"><span>Text kopieren</span></button></p>
+<p>${hoerbar.length ? `Zurzeit zu hören: ${hoerbar.map((c) => h(c.titel)).join(", ")}.` : "Zurzeit ist keine CD zu hören."}${stumme.length ? ` Ausgeschaltet: ${stumme.map((c) => h(c.titel)).join(", ")}.` : ""}</p></section>
 
 <section aria-labelledby="probleme"><h2 id="probleme">Wenn etwas nicht klappt</h2>
 <dl class="probleme">

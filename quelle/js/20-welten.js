@@ -87,7 +87,7 @@ if (haupt) {
     const { alt, neu, ziel } = lauf, weg = geblieben ? neu : alt, da = geblieben ? alt : neu;
     weg.hidden = true;
     for (const e of [alt, neu]) { e.classList.remove("geht", "kommt"); e.style.transform = ""; }
-    if (maus.matches && !geblieben) rand[lauf.r > 0 ? "l" : "r"].grenze.uebernimm(naht);
+    if (maus.matches && !geblieben) rand[lauf.r > 0 ? "l" : "r"].grenze.uebernimm(naht); else naht.saite.stille();
     haupt.classList.remove("schiebt");
     if (geblieben) scrollTo({ top: lagen[Welten.nr], behavior: "instant" });
     else Welten.nr = ziel;
