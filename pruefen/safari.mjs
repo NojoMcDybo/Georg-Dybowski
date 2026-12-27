@@ -81,20 +81,31 @@ const durch = async (name) => { // Seite von oben bis unten
 };
 const lage = () => js(`(() => { const d = document.documentElement; return { pfad: location.pathname, y: Math.round(scrollY), breite: innerWidth, hoehe: innerHeight, ueberlauf: d.scrollWidth - innerWidth, fehler: window.__fehler || "nicht erfasst" }; })()`);
 
+// Der Plattenspieler auf „Der Künstler“: Was liegt auf, wo steht der Arm, dreht sich der Teller, läuft die Zeit?
+const K = ".welt.kuenstler ", spieler = () => js(`(() => { const W = document.querySelector(".welt.kuenstler"); return { knopf: W.querySelector(".start").getAttribute("aria-label"), stueck: W.querySelector(".dreher-fuss b").textContent, arm: W.querySelector(".arm-dreh").style.transform, dreht: W.querySelector(".teller .platte").getAnimations().some((a) => a.playState === "running"), leereHuelle: [...W.querySelectorAll(".cd")].findIndex((c) => c.classList.contains("leer")), zeit: W.querySelector(".probe.aktiv .probe-zeit")?.textContent, unterwegs: document.querySelectorAll(".fliegt").length, kleinerSpieler: !document.querySelector(".spieler").hidden }; })()`);
+const saiten = () => js(`[...document.querySelectorAll(".welt:not([hidden]) .saiten path")].filter((p) => p.getBoundingClientRect().height > 50).length`);
+
 const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } catch (f) { sag(name, "GING NICHT:", f.message.slice(0, 300)); } const m = await mitschrift().catch(() => ""); if (m) sag("   angekommen:", m.slice(0, 600)); };
 try {
   if (ART === "mac") await wd("POST", `${s}/window/rect`, { x: 0, y: 0, width: 1366, height: 860 });
   // Kontrollseite ohne unsere Gestaltung: Bleibt auch sie leer, liegt es am Mac und nicht an der Website
   await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); return js("document.body.innerText"); });
-  await schritt("Start", async () => { await auf("/"); await bild("start"); ohneSteuerung("start"); return lage(); });
-  await schritt("Hülle antippen", async () => { await tippe(".cd .huelle"); await warte(3800); await bild("cd"); ohneSteuerung("cd"); return { ...(await lage()), cd: await js(`document.querySelector(".cd").className`) }; });
-  await schritt("Hörprobe", async () => { await tippe(".cd .probe", 1); await warte(3800); await bild("hoerprobe"); return js(`(() => { const p = document.querySelectorAll(".cd .probe")[1]; return p.className + " " + p.querySelector(".probe-zeit").textContent; })()`); });
+  await schritt("Start", async () => { await auf("/"); await bild("start"); ohneSteuerung("start"); return { ...(await lage()), saiten: await saiten() }; });
+  await schritt("Plattenspieler", async () => { await tippe(K + ".start"); await warte(3800); await bild("platte"); ohneSteuerung("platte"); return spieler(); });
+  await schritt("Zweites Stück", async () => { await tippe(K + ".cd .probe", 1); await warte(3800); await bild("hoerprobe"); return spieler(); });
+  await schritt("Andere CD", async () => { await tippe(K + ".cd .huelle", 1); await warte(300); await bild("plattenwechsel"); await warte(3600); await bild("cd"); ohneSteuerung("cd"); return spieler(); });
   await schritt("Andere Welt", async () => { await tippe('.pille a[data-welt="2"]'); await warte(2200); await bild("social"); ohneSteuerung("social"); return { ...(await lage()), spieler: await js(`!document.querySelector(".spieler").hidden`) }; });
   await schritt("Zurück", async () => { await js("(history.back(), 1)"); await warte(2200); return lage(); });
   await schritt("Pfeiltaste", async () => { if (ART === "iphone") { await tippe('.pille a[data-welt="0"]'); await warte(2200); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return { statt: "getippt", ...(await lage()) }; } await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return lage(); });
   await schritt("Wischen", async () => { if (ART === "mac") return "nur iPhone"; await auf("/"); const h = await js("innerHeight"); await wische(330, 40, Math.round(h * 0.75)); await warte(1800); await bild("gewischt"); return lage(); });
+  await schritt("Rand", async () => { // Zeiger an den rechten Rand: Die Saite spannt sich, dann wechselt die Welt
+    if (ART !== "mac") return "nur Mac";
+    await auf("/chamberjazz/"); const b = await js("innerWidth");
+    const zeige = (x, y) => wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: 500, y: 380 }, { type: "pointerMove", duration: 120, x, y }] }] });
+    await zeige(b - 30, 420); await warte(250); await bild("rand"); await warte(2200); await bild("nach-rand"); return lage();
+  });
   await schritt("Galerie", async () => { await auf("/chamberjazz/"); await tippe(".bildknopf"); await warte(1500); await bild("galerie"); const da = await js(`document.querySelector("dialog[open]")?.className`); await js(`(document.querySelector("dialog[open]")?.close(), 1)`); return da; });
-  await schritt("Bestellzettel", async () => { await warte(600); await tippe("[data-bestellen]"); await warte(1600); await bild("bestellzettel"); return { ...(await lage()), zettel: await js(`document.querySelector("dialog[open]")?.className`) }; });
+  await schritt("Bestellzettel", async () => { await warte(600); await tippe(".welt.chamberjazz [data-bestellen]"); await warte(1600); await bild("bestellzettel"); return { ...(await lage()), zettel: await js(`document.querySelector("dialog[open]")?.className`) }; });
   for (const [p, n] of [["/", "seite-start"], ["/chamberjazz/", "seite-chamberjazz"], ["/social/", "seite-social"]]) await schritt(n, async () => { await auf(p); await durch(n); return lage(); });
   for (const [p, n] of [["/bestellen/", "bestellen"], ["/links/", "links"], ["/bearbeiten/hilfe/", "hilfe"], ["/gibtsnicht", "nicht-gefunden"]]) await schritt(n, async () => { await auf(p); await bild(n); return lage(); });
 } finally {

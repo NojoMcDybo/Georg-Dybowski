@@ -1,9 +1,10 @@
 # Stand
 
-**Zuletzt:** 24.12.2026 · **Nächster Checkpoint:** Nojo sieht sich die neue Website an, dann Übergabe an Georg
+**Zuletzt:** 27.12.2026 · **Nächster Checkpoint:** Nojo sieht sich die neue Website an, dann Übergabe an Georg
 
 ## Jetzt
-Die Website ist vollständig neu gestaltet: drei Räume, sechs Saiten (DESIGN.md). Sie liegt im Zweig `neue-website`.
+Die Website ist fertig gebaut und seit dem 27.12. ruhiger gestaltet, nach dem Vorbild von Georgs CD-Hüllen (DESIGN.md). Navigation, Saiten und Plattenspieler sind geblieben. Sie liegt im Zweig `neue-website`.
+- **Online steht noch die Fassung davor.** Die neue folgt, sobald die Telefonnummer da ist.
 - Testadresse: https://georg-dybowski.netlify.app, öffentlich, für Suchmaschinen gesperrt
 - Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Folgen: http://localhost:4180/ausprobieren/
 - Der Prototyp liegt unverändert im Zweig `main` und auf https://nojomcdybo.github.io/Georg-Dybowski/
@@ -27,7 +28,7 @@ Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne V
 - [ ] Hörproben: schriftliches Ja der Mitmusiker und Komponisten, dazu Label und GEMA. Der Text zum Fragen steht auf der Hilfeseite.
 - [ ] Gibt es im ELSTER-Postfach eine Wirtschafts-Identifikationsnummer? Dann unter „Kontakt und Links“ eintragen.
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
-- [ ] Sind außer „Weihnachten“ alle CDs lieferbar?
+- [ ] Sind außer „Weihnachten“ alle CDs lieferbar? In welchem Jahr ist welche erschienen? Sie stehen jetzt ungefähr nach dem Alter, die neueste oben, und lassen sich im Formular verschieben.
 - [ ] ChamberJazz: Die Seite beschreibt ein Trio, die Konzertankündigung für Mai 2027 ein Quartett.
 - [ ] Dürfen Veranstalter Pressefotos herunterladen? Bis dahin gibt es sie auf Anfrage.
 - [ ] Konzerte seit 2022 nachtragen, ein ChamberJazz-Video auswählen, Dauer und Technik für Veranstalter
@@ -53,6 +54,10 @@ Die Prüfberichte liegen nur auf Nojos Rechner (`docs/PRUEFUNG.md`).
 ## Entscheidungen
 | Datum | Entscheidung | Warum | Zurück geht so |
 |---|---|---|---|
+| 27.12.2026 | Ruhige Gestaltung nach den CD-Hüllen statt Serifenschrift auf Creme, Lichtschein und Sinnsprüchen | Nojo fand die Fassung vom 24.12. kitschig, sie sah außerdem nach KI-Vorlage aus | Commit ab51cfb |
+| 27.12.2026 | Saiten durch die Website, Seitenwechsel an der Randsaite und Plattenspieler bleiben, aber schlicht gezeichnet | Wunsch von Nojo | |
+| 27.12.2026 | Tor bei Garden Gates, Akkord aus dem Datum, schwebende Cover, Countdown sind weg | reine Spielerei | Commit ab51cfb |
+| 27.12.2026 | CDs stehen mit der neuesten zuerst, eine neue landet von selbst oben | so suchen Besucher | Reihenfolge im Formular |
 | 24.12.2026 | dybomusic.de zeigt später die neue Seite | eine Adresse, eine Seite zu pflegen | alte Seite bleibt bis nach dem Wechsel bestehen |
 | 24.12.2026 | Navigation des Prototyps bleibt: drei Welten nebeneinander | Wunsch von Nojo | |
 | 24.12.2026 | Eine Gestaltung ausgearbeitet statt zwei oder drei Varianten | Nojo wollte die Seite komplett sehen | Stand davor: Commit 601817b |

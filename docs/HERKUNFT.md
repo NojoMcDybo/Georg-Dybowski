@@ -6,7 +6,7 @@ Die Rechte liegen laut Nojo vor (24.12.2026). Der Name steht am Bild oder am Sei
 | Bilder | Foto | Bearbeitet |
 |---|---|---|
 | `kuenstler/` am-fenster, beim-ueben, haende, portraet, duo-roppel, im-gras | Bettina Steinacker | |
-| `start/georg-ibanez` · `kuenstler/duo-reimann` · `chamberjazz/` georg, matthias, fritz | Matthias Zerres | georg-ibanez: Wand nach rechts verlängert und aufgehellt |
+| `start/georg-ibanez` · `kuenstler/duo-reimann` · `chamberjazz/` georg, matthias, fritz | Matthias Zerres | georg-ibanez: Wand nach links und rechts verlängert und aufgehellt |
 | `chamberjazz/` 004 bis 027, quartett, konzert · `kuenstler/` solo, im-konzert, konzentriert · `start/takamine-blau` | Maic Schulte (sensorart) | Rahmen abgeschnitten, takamine-blau in Blau eingefärbt wie die Hülle von „Space Between Notes“ |
 | `start/chamberjazz-buehne` · `chamberjazz/duo` | Rainer Schlautmann | chamberjazz-buehne: Wand nach oben verlängert |
 | `kuenstler/` sauber, sauber-spielend | Süleyman Kayaalp | |
@@ -25,7 +25,7 @@ Die Rechte liegen laut Nojo vor (24.12.2026). Der Name steht am Bild oder am Sei
 | Was | Quelle | Lizenz |
 |---|---|---|
 | Saira (`titel.woff2`), Asap (`text.woff2`), beide von Omnibus-Type | Google Fonts, auf die nötigen Zeichen und Strichstärken verkleinert | SIL Open Font License 1.1, Text in `statisch/schriften/` |
-| Symbole zum Abspielen und Schließen | für diese Website gezeichnet | eigen |
+| Saiten, Plattenspieler, Symbole zum Abspielen und Schließen | für diese Website gezeichnet, im Code | eigen |
 | Website-Symbol „GD“ | Umrisse der Buchstaben aus Saira | siehe Saira |
 | Zeichen von Spotify, YouTube und anderen in `symbole.json` | aus Georgs bisheriger Linkseite | Marken der Anbieter, nur als Link zu Georgs Profil, einfarbig schwarz oder weiß |
 | Abzeichen „Auf Apple Music anhören“ | Apple, `bilder/apple-music.svg` | Apple-Richtlinien: unverändert, mindestens 30 Pixel hoch, Markenzeile im Impressum |

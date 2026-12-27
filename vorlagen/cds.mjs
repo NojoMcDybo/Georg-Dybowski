@@ -9,7 +9,7 @@ export const proben = (c) => liste(c.hoerproben).filter((p) => vorhanden(p.datei
 export const plattendaten = (cds) => `<script type="application/json" id="plattendaten">${JSON.stringify(liste(cds.cds).map((c) => ({ titel: c.titel, mit: c.mit, cover: pfad(c.cover), proben: proben(c).map((p) => ({ titel: p.titel, datei: pfad(p.datei) })) }))).replace(/</g, "\\u003c")}</script>`;
 
 // „Georg Dybowski & Fritz Roppel“ steht wie auf der Hülle in zwei Zeilen
-const namen = (mit) => String(mit ?? "").split(/\s+(?:&|und)\s+/).map((n) => `<span>${h(n)}</span>`).join(" ");
+const namen = (mit) => String(mit ?? "").split(/\s*,\s*|\s+(?:&|und)\s+/).map((n) => `<span>${h(n)}</span>`).join(" ");
 const ganz = (link) => (/spotify/i.test(link) ? "Ganz hören bei Spotify" : /apple/i.test(link) ? "Ganz hören bei Apple Music" : "Ganz hören");
 
 const eine = (cds, kontakt, c, nr, vorsatz, mitNamen) => {

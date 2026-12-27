@@ -23,18 +23,29 @@ Saira für Titel und Namen, weil sie der Schrift auf den Hüllen ähnelt. Asap f
 - Überschrift links, Inhalt rechts, auf dem Handy untereinander. Alles steht an denselben zwei Linien.
 - Fotos bleiben, wie sie aufgenommen wurden, rechteckig und mit dem Namen des Fotografen.
 - Linien nur in echten Listen. Ein Knopf nur für das, was man wirklich tun soll, sonst unterstrichene Links.
+- Rechtecke ohne Schmuck. Rund ist nur, was auch in echt rund ist: Platte, Teller und die Pille aus dem Prototyp.
 - Überschriften nennen, was kommt: „Konzerte“, „CDs“, „Kontakt“.
 
-## Bewegung und Ton
-- Die Welten gleiten zur Seite, wie im Prototyp.
-- Bei einer Hörprobe rutscht die CD aus der Hülle und dreht sich, solange sie spielt. Sie spielt über alle drei Welten weiter.
-- Sonst bewegt sich nichts. „Bewegung reduzieren“ schaltet auch das ab.
+## Saiten
+Die sechs Saiten von Georgs Gitarre laufen durch die Website. Im Titelfoto liegen sie genau auf den echten Saiten, darunter spannen sie sich weiter bis zum nächsten Foto. So trennen sie auch die Überschriften links vom Inhalt rechts.
+- **Gespannt, nicht verziert:** gerade Linien, dünn bis dick wie auf der Gitarre, eine Farbe je Welt, nie über Text und außer im Titelfoto nie über Bildern. Auf dem Handy gibt es sie nur neben dem Namen, sonst fehlt dem Text der Platz.
+- **Zupfen:** Wer mit der Maus darüberfährt, lässt sie kurz schwingen, ohne Ton. Beim Öffnen schwingen sie einmal leicht an.
+- **Seitenwechsel:** An jedem Rand steht eine Saite. Der Zeiger spannt sie, nach 0,72 Sekunden schnellt sie los und die nächste Welt gleitet herein. Beim Wischen liegt sie auf der Naht zwischen den Welten.
+
+## Plattenspieler
+Er spielt die Hörproben und steht bei den CDs. Flach gezeichnet, ohne Holz, Glanz und Schatten.
+- Die Platte kommt aus ihrer Hülle, die Nadel senkt sich, erst dann beginnt die Musik. Der Tonarm zeigt, wo man im Stück ist, und lässt sich ziehen.
+- Ist er nicht im Bild, übernimmt die kleine Leiste unten. Die Musik läuft über alle drei Welten weiter.
+- Ohne Hörproben gibt es keinen Plattenspieler.
+
+## Bewegung
+Es bewegt sich nur, was in echt auch schwingt, dreht oder gleitet: Saiten, Platte, Tonarm, die Welten. Nichts blendet beim Scrollen ein, nichts bewegt sich dauernd. „Bewegung reduzieren“ schaltet alles ab, bedienen lässt sich trotzdem jede Stelle.
 
 ## Was es nicht sein soll
 Kitschig oder austauschbar. Eine frühere Fassung war beides, deshalb diese Liste:
 - keine Kursivschrift mit Serifen auf Creme, kein Orange als Lichtschein, keine freigestellten Menschen vor Farbverläufen
 - keine kleine Zeile über jeder Überschrift, kein `//`, keine Ketten mit Mittelpunkten, keine Pfeile an Links
 - keine Überschriften, die wie ein Sinnspruch klingen, keine Dreierreihen, keine Werbesprache
-- keine Spielereien wie klingende Saiten, Plattenspieler oder Gartentor
+- keine Spielereien ohne Zweck wie Akkorde aus dem Datum, tanzende Noten, schräge Cover oder ein Gartentor. Saiten und Plattenspieler bleiben, weil sie zu Georg gehören und etwas tun.
 - keine Kacheln mit Symbolen, keine Notenschlüssel, kein Warenkorb
 - keine Menschen in einem Bild, die nicht zusammen fotografiert wurden

@@ -43,6 +43,7 @@ beleben.push((welt) => {
       platte.classList.remove("weg");
       if (nr === D.liegt) return;
       D.liegt = nr;
+      dreht.currentTime = 0;
       maleRillen($("canvas", platte), nr);
       etikett.src = Musik.platten[nr].cover;
     },
@@ -51,13 +52,15 @@ beleben.push((welt) => {
       schwenke(0, 260);
       drehe(false);
       if (ruhig()) return;
-      const hier = platte.getBoundingClientRect();
+      // am Teller gemessen, denn die Platte selbst steht meistens schräg
+      const t = teller.getBoundingClientRect(), hier = { left: t.left + t.width * 0.025, top: t.top + t.width * 0.025, width: t.width * 0.95 }, steht = parseFloat(getComputedStyle(platte).rotate) || 0;
       platte.classList.add("weg");
       const fliege = async (n, hin) => {
         const h = $(`.cd[data-nr="${n}"] .scheibe`, welt)?.getBoundingClientRect(), da = h?.width && h.bottom > 0 && h.top < innerHeight, f = machen("div", "platte fliegt"), c = f.appendChild(machen("canvas"));
         c.width = c.height = 720;
         maleRillen(c, n);
-        f.append(Object.assign(new Image(), { src: Musik.platten[n].cover, alt: "" }));
+        const bildchen = f.appendChild(Object.assign(new Image(), { src: Musik.platten[n].cover, alt: "" }));
+        if (!hin) bildchen.animate([{ rotate: `${steht > 180 ? steht - 360 : steht}deg` }, { rotate: "0deg" }], { duration: 480, fill: "both" });
         Object.assign(f.style, { left: `${hier.left}px`, top: `${hier.top}px`, width: `${hier.width}px` });
         welt.append(f);
         const wege = [da ? { transform: `translate(${h.left - hier.left}px,${h.top - hier.top}px) scale(${h.width / hier.width})` } : { opacity: 0 }, da ? { transform: "none" } : { opacity: 1 }];
