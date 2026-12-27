@@ -12,9 +12,9 @@
   --aus:cubic-bezier(.22,.72,.2,1);
 }
 /* Jede Welt trägt die Farben einer CD */
-.kuenstler{--grund:#E6E9ED;--hell:#F6F8FA;--schrift:#14181C;--fliess:#272D33;--leise:#525A63;--akzent:#B83A0C;--linie:#B4BBC3;--knopf:#14181C;--knopf-schrift:#fff}          /* Once and Again */
-.chamberjazz{--grund:#4F3B30;--hell:#5F4A3E;--schrift:#FBF7F3;--fliess:#EBE2DA;--leise:#D3C4B8;--akzent:#E6CBB4;--linie:#8A7365;--knopf:#F4ECE5;--knopf-schrift:#2E2119}      /* Mobile */
-.social{--grund:#27455C;--hell:#335670;--schrift:#fff;--fliess:#E2EBF1;--leise:#BACDDA;--akzent:#A9CFE8;--linie:#5F8099;--knopf:#fff;--knopf-schrift:#1B3345}                 /* Space Between Notes */
+.kuenstler{--grund:#E6E9ED;--hell:#F6F8FA;--schrift:#14181C;--fliess:#272D33;--leise:#525A63;--akzent:#B83A0C;--linie:#B4BBC3;--knopf:#14181C;--knopf-schrift:#fff;--saite:#929BA4;--platte:#14181C}          /* Once and Again */
+.chamberjazz{--grund:#4F3B30;--hell:#5F4A3E;--schrift:#FBF7F3;--fliess:#EBE2DA;--leise:#D3C4B8;--akzent:#E6CBB4;--linie:#8A7365;--knopf:#F4ECE5;--knopf-schrift:#2E2119;--saite:#A58E7F;--platte:#1F1712}      /* Mobile */
+.social{--grund:#27455C;--hell:#335670;--schrift:#fff;--fliess:#E2EBF1;--leise:#BACDDA;--akzent:#A9CFE8;--linie:#5F8099;--knopf:#fff;--knopf-schrift:#1B3345;--saite:#7397B1;--platte:#14181C}                 /* Space Between Notes */
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:104px;scrollbar-gutter:stable}
@@ -38,7 +38,7 @@ button,a,summary,[tabindex]{-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4,.namen,.jahr,.wann time{font-family:var(--titel);font-weight:500;color:var(--schrift);line-height:1.16;text-wrap:balance}
 h1{font-size:clamp(2.1rem,1.2rem + 2.9vw,4.4rem);line-height:1.02}
 .held h1{text-transform:uppercase}
-h2{font-size:clamp(1.75rem,1.35rem + 1.25vw,2.5rem)}
+h2{font-size:clamp(1.7rem,1.3rem + .95vw,2.3rem)}
 h3{font-size:clamp(1.3rem,1.2rem + .4vw,1.55rem)}
 h4{font-size:1.15rem}
 .namen{color:var(--akzent);font-size:clamp(1.12rem,1.05rem + .3vw,1.32rem);line-height:1.25}

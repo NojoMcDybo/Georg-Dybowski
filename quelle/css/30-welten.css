@@ -1,4 +1,17 @@
-/* Aufbau wie auf den Hüllen: links der Titel, rechts daneben, was dazugehört */
+/* Aufbau wie auf den Hüllen: links der Titel, rechts daneben, was dazugehört. Dazwischen laufen die Saiten. */
+.welt{
+  --links:max(var(--rand),calc((100vw - var(--breit))/2)); /* hier beginnt der Inhalt */
+  --kopf:clamp(212px,17vw,290px);                          /* Spalte für die Überschriften */
+  --hoehe:clamp(560px,100svh,1100px);                      /* Titelbild */
+  --sl:calc(var(--links) + var(--kopf));                   /* erste Saite */
+  /* So groß wird das Titelfoto des Künstlers, damit seine Saiten genau hier ankommen und es trotzdem die Fläche füllt */
+  --hb:max(var(--hoehe),calc((100vw - var(--sl))/1.489),calc(var(--sl)/.7747));
+  --sb:calc(var(--hb)*.098);                               /* alle sechs Saiten zusammen */
+}
+.saiten{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;overflow:hidden;pointer-events:none}
+.saiten path{fill:none;stroke:var(--saite);stroke-linejoin:round}
+.saiten.auf-foto{z-index:1}
+.auf-foto path{stroke:#DDE3E8}
 .welt>section{padding:0 max(var(--rand),calc((100vw - var(--breit))/2));margin-top:var(--luft)}
 .welt>section:last-of-type{margin-bottom:var(--luft)}
 .welt>.held{margin-top:0;padding:0}
@@ -7,6 +20,7 @@
 .teil{--sp:clamp(236px,26vw,350px)} /* hier beginnt rechts neben Datum und Hülle der Text */
 section>h2{scroll-margin-top:20px}
 @media (max-width:899px){.teil{grid-template-columns:minmax(0,1fr);row-gap:1.1rem}}
+@media (min-width:1000px) and (min-aspect-ratio:5/4){.teil{grid-template-columns:var(--kopf) minmax(0,1fr);column-gap:calc(var(--sb)*1.46)}.teil>h2{padding-right:20px}.musiker .gast figcaption{margin-left:calc(var(--kopf) + var(--sb)*1.46)}}
 
 /* --- Titelbilder: das Foto füllt die Fläche, der Titel steht auf der ruhigen Stelle --- */
 .held{position:relative;overflow:hidden}
@@ -15,34 +29,38 @@ section>h2{scroll-margin-top:20px}
 .held .namen{font-size:clamp(1.2rem,1rem + .8vw,1.75rem)}
 .held-termin a{color:var(--schrift);font-weight:500}
 
-.held-k{display:grid;grid-template-columns:58% minmax(0,1fr);height:clamp(560px,100svh,1100px)}
-.held-k>picture{position:absolute;inset:0}
-.held-k>picture img{object-position:40% 35%}
+.held-k{--text:calc(var(--sl) + var(--hb)*.555 + clamp(20px,2.6vw,44px));display:grid;grid-template-columns:var(--text) minmax(0,1fr);height:var(--hoehe)}
+.held-k>picture{position:absolute;left:calc(var(--sl) - var(--hb)*.7747);top:calc((var(--hoehe) - var(--hb))*.35);width:calc(var(--hb)*2.2639);height:var(--hb)}
+.held-k>picture img{max-width:none}
 .held-k .held-text{position:relative;grid-column:2;align-self:center;padding:96px var(--rand) 40px 0}
-.held-k h1{font-size:clamp(2rem,3.95vw,4.9rem);white-space:nowrap}
+.held-k h1{font-size:clamp(2.5rem,min(3.95vw,calc((100vw - 16px - var(--text) - var(--rand))/7.8)),4.9rem)} /* der Name passt möglichst in eine Zeile */
 .held-k .namen{margin-top:.3em}
 .held-k .unter{margin-top:1.8em}
 .held-k .held-termin{margin-top:1.8em}
 /* Setzt Georg ein eigenes Foto ein, steht es links und der Text daneben */
-.held-k.eigenes>img{grid-column:1;object-position:50% 30%}
+.held-k.eigenes{grid-template:var(--hoehe)/58% minmax(0,1fr)}
+.held-k.eigenes>img{grid-column:1;object-position:50% 16%}
 .held-k.eigenes .held-text{grid-row:1;padding-left:clamp(24px,4vw,64px)}
 
-.held-cj{height:clamp(560px,100svh,1100px)}
+.held-cj{height:var(--hoehe)}
 .held-s{height:clamp(420px,64svh,760px)}
 .held-cj .titelzeile,.held-s .titelzeile{position:relative;z-index:1;padding-top:clamp(120px,17svh,190px)}
 .held-s .titelzeile{grid-template-columns:minmax(0,1fr);row-gap:.25em}
 .held-cj>picture,.held-s>picture{position:absolute;inset:0}
-.held-cj>picture img{object-position:50% 0}
+.held-cj>picture img{object-position:50% 16%}
 .held-s>picture img{object-position:50% 60%}
 .held-cj.eigenes,.held-s.eigenes{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(24px,4vw,44px)}
 .held-cj.eigenes>img,.held-s.eigenes>img{min-height:0;object-position:50% 30%}
 
-@media (max-width:999px),(max-aspect-ratio:3/2){
+@media (max-width:999px),(max-aspect-ratio:5/4){
   .held-k,.held-cj,.held-s{display:block;height:auto}
   .held-k>picture,.held-k.eigenes>img,.held-cj>picture,.held-s>picture,.held-cj.eigenes>img,.held-s.eigenes>img{position:static;display:block;width:100%;height:min(68svh,118vw)}
-  .held-k>picture img{object-position:62% 30%}
-  .held-k .held-text,.held-k.eigenes .held-text{padding:28px var(--rand) 0}
-  .held-k h1{font-size:clamp(2.1rem,9.6vw,4rem)}
+  .held-k>picture img{object-position:50% 30%}
+  .held-k .held-text{padding:28px var(--rand) 0 calc(17.3vw + 18px)} /* links davon laufen die Saiten aus dem Foto */
+  .held-k.eigenes{padding-top:calc(116px + env(safe-area-inset-top))} /* bei einem fremden Foto darf die Pille nichts verdecken */
+  .held-k.eigenes>img{height:auto;max-height:86svh}
+  .held-k.eigenes .held-text{padding-left:var(--rand)}
+  .held-k h1{font-size:min(9vw,4rem)}
   .held-k .unter,.held-k .held-termin{margin-top:1em}
   .held-cj .titelzeile,.held-s .titelzeile{padding-top:calc(132px + env(safe-area-inset-top));padding-bottom:24px}
   .held-cj>picture,.held-s>picture{height:min(56svh,72vw)}
@@ -73,20 +91,51 @@ section>h2{scroll-margin-top:20px}
   .jahre li span:last-child{grid-column:2}
 }
 
-/* --- CDs: Beim Anhören kommt die CD aus der Hülle --- */
+/* --- CDs: links der Plattenspieler, er bleibt stehen, während die Liste vorbeirollt --- */
+.dreher{max-width:420px;background:var(--hell);color:var(--schrift)}
+html:not(.js) .dreher{display:none}
+.dreher-bild{position:relative;aspect-ratio:1/.82}
+.teller{position:absolute;left:3.5%;top:3.05%;width:77%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--schrift) 24%,var(--hell))}
+.teller{cursor:pointer}
+.platte{position:absolute;inset:2.5%;border-radius:50%;overflow:hidden;background:var(--platte)}
+.platte.weg{visibility:hidden}
+.fliegt{position:fixed;inset:auto;aspect-ratio:1;transform-origin:0 0;z-index:0;pointer-events:none} /* über dem Teller, hinter den Hüllen */
+.platte canvas{position:absolute;inset:0;width:100%;height:100%}
+.platte img,.scheibe img{position:absolute;inset:31%;width:38%;height:38%;border-radius:50%;object-fit:cover}
+.platte::after,.scheibe::after{content:"";position:absolute;inset:48.6%;border-radius:50%;background:var(--hell)}
+.arm{position:absolute;left:80.03%;top:4.92%;width:19.93%;overflow:visible;pointer-events:none;touch-action:none}
+.arm-dreh{transform-box:view-box;transform-origin:60px 60px;cursor:grab;pointer-events:auto}
+.arm-dreh:active{cursor:grabbing}
+.arm-sockel{fill:var(--grund)}
+.arm-rohr{fill:none;stroke:var(--schrift);stroke-width:7}
+.arm-gewicht{stroke:var(--schrift);stroke-width:22}
+.arm-kopf{fill:var(--akzent)}
+.arm-lager{fill:var(--schrift)}
+.dreher-fuss{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;padding:0 3.4% .8em 5%;line-height:1.4}
+.dreher-fuss p>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dreher-fuss b{font-weight:600}
+.dreher-fuss span{color:var(--leise)}
+.start{display:grid;place-items:center;height:56px;color:var(--schrift)}
+.start .sym{width:34px;height:34px}
+
 .cds{display:grid;gap:clamp(40px,4.6vw,64px)}
 .cd{--h:calc(var(--sp)*.86);display:grid;grid-template-columns:var(--sp) minmax(0,1fr);grid-template-rows:auto 1fr;row-gap:.7rem;scroll-margin-top:120px}
-.mit-ton .cd{--h:calc(var(--sp)*.65)} /* daneben bleibt Platz für die CD */
+.mit-ton{--h:clamp(136px,13.2vw,190px);--lu:clamp(28px,3.4vw,52px)}
+.mit-ton .cd{--h:inherit;grid-template-columns:var(--h) minmax(0,1fr);column-gap:var(--lu)}
+@media (max-width:999px),(max-aspect-ratio:5/4){.mit-ton{grid-template-columns:minmax(0,1fr);row-gap:clamp(36px,5vw,56px)}.dreher{margin-top:1.3rem}}
+/* Der Text neben den Hüllen beginnt auf derselben Höhe wie bei den Konzerten */
+@media (min-width:1000px) and (min-aspect-ratio:5/4){
+  .mit-ton{grid-template-columns:calc(var(--kopf) + var(--sb)*1.46 + var(--sp) - var(--h) - 2*var(--lu)) minmax(0,1fr);column-gap:var(--lu)}
+  .dreher{position:sticky;top:122px;margin-top:1.6rem;max-width:none}
+}
 .huelle{position:relative;grid-row:1/3;align-self:start;width:var(--h);aspect-ratio:1}
-.cover{position:relative;width:100%;height:100%;object-fit:cover}
-.scheibe{position:absolute;inset:2.5%;border-radius:50%;overflow:hidden;transition:transform .7s var(--aus);-webkit-mask:radial-gradient(circle,transparent 6.2%,#000 6.6%);mask:radial-gradient(circle,transparent 6.2%,#000 6.6%)}
-.scheibe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75) 16%,transparent 16.6%)}
-.scheibe img{width:100%;height:100%;object-fit:cover;animation:drehen 3.6s linear infinite paused}
-.dreht .scheibe img{animation-play-state:running}
-.offen .scheibe{transform:translateX(47%)}
-@media (hover:hover){.cd:not(.offen) .huelle:hover .scheibe{transform:translateX(14%)}}
-@keyframes drehen{to{rotate:360deg}}
-.cd-kopf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.2rem 1.6rem;align-items:start}
+.cover{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.scheibe{position:absolute;inset:2%;display:block;border-radius:50%;background:repeating-radial-gradient(circle closest-side,transparent 0 5%,rgba(255,255,255,.2) 5% 5.8%),var(--platte);transition:transform .4s var(--aus)}
+.leer .scheibe{visibility:hidden}
+@media (hover:hover){.huelle:hover .scheibe{transform:translateX(15%)}}
+.cd-kopf{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:start}
+.cd-kopf h3{flex:1.3 1 230px}
+.cd-kopf .namen{flex:1 1 170px}
 .cd-text{max-width:40em}
 .cd-text p+.klein{margin-top:.35em}
 .hoerproben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 28px;margin-top:.7em}
@@ -110,11 +159,8 @@ section>h2{scroll-margin-top:20px}
 @media (max-width:640px){
   .cd,.mit-ton .cd{--h:112px;grid-template-columns:var(--h) minmax(0,1fr);column-gap:18px;grid-template-rows:auto auto}
   .huelle{grid-row:1}
-  .cd-kopf{grid-template-columns:minmax(0,1fr);align-content:start}
+  .cd-kopf{display:block}
   .cd-text{grid-column:1/-1}
-  .offen .scheibe{transform:translateX(34%)}
-  .offen .cd-kopf{padding-left:38px;transition:padding .5s var(--aus)}
-  .cd-kopf{transition:padding .5s var(--aus)}
 }
 
 /* --- Über mich, Mitmusiker --- */
@@ -189,9 +235,8 @@ section>h2{scroll-margin-top:20px}
 .profil b{align-self:end;font-weight:600;line-height:1.3;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .profil span{align-self:start;color:var(--leise);line-height:1.35}
 @media (hover:hover){.profil:hover b,.stueck:hover b,.video:hover b{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:.2em}}
-.neu header{margin-bottom:1.2em}
-.neu header p{margin-top:.5em}
-.auswahl-reihe{display:flex;flex-wrap:wrap;gap:0 1.5em;margin-bottom:1.1em}
+.neu header{margin-bottom:clamp(28px,3.4vw,48px)}
+.auswahl-reihe{display:flex;flex-wrap:wrap;gap:0 1.5em;margin-top:.4em}
 .auswahl-reihe button{min-width:44px;min-height:44px;margin-inline:-7px;padding-inline:7px;color:var(--schrift)}
 .auswahl-reihe [aria-pressed=true]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em;text-decoration-color:var(--akzent)}
 .wand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px clamp(14px,1.7vw,24px)}

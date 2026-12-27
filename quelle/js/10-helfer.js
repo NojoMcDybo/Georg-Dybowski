@@ -11,6 +11,7 @@ document.documentElement.classList.add("js");
 const beleben = [];
 const belebe = (welt) => { for (const f of beleben) try { f(welt); } catch (e) { console.error(e); } };
 
+const machen = (art, klasse, inhalt) => { const e = document.createElement(art); if (klasse) e.className = klasse; if (inhalt != null) e.textContent = inhalt; return e; };
 // Für Vorleseprogramme: sagt an, was sich gerade geändert hat
 let ansageFeld;
 function ansagen(text) {

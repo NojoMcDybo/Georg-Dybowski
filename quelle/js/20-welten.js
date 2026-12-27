@@ -54,7 +54,9 @@ if (haupt) {
   }
 
   // --- Der Wechsel: alte Welt festhalten, neue daneben in die Seite stellen, beide schieben ---
-  let lauf = null;
+  // Mit der Naht zwischen beiden wandert die Saite vom Rand.
+  let lauf = null, naht, schwung = null;
+  const nahtBei = (x) => { const rand = maus.matches ? RUHE : 0; return klemme(lauf.r > 0 ? x + lauf.breite : x, rand, lauf.breite - rand); };
   function stelleDaneben(ziel, lage) {
     const alt = Welten.el[Welten.nr], neu = Welten.el[ziel];
     lagen[Welten.nr] = scrollY;
@@ -65,22 +67,27 @@ if (haupt) {
     alt.classList.add("geht");
     alt.scrollTop = lagen[Welten.nr];
     haupt.classList.add("schiebt");
+    naht.svg.style.transform = `translateX(${nahtBei(0)}px)`;
     scrollTo({ top: lage ?? lagen[ziel], behavior: "instant" });
     Welten.schiebt = true;
   }
-  const lageBei = (x) => { lauf.alt.style.transform = `translateX(${x}px)`; lauf.neu.style.transform = `translateX(${x + lauf.r * lauf.breite}px)`; };
+  const lageBei = (x) => { lauf.alt.style.transform = `translateX(${x}px)`; lauf.neu.style.transform = `translateX(${x + lauf.r * lauf.breite}px)`; naht.svg.style.transform = `translateX(${nahtBei(x)}px)`; };
   async function gleiteZu(von, nach, dauer, kurve) {
     const { alt, neu, r, breite } = lauf, o = { duration: ruhig() ? 0 : dauer, easing: kurve, fill: "both" };
     const a = alt.animate([{ transform: `translateX(${von}px)` }, { transform: `translateX(${nach}px)` }], o);
     const b = neu.animate([{ transform: `translateX(${von + r * breite}px)` }, { transform: `translateX(${nach + r * breite}px)` }], o);
+    const c = naht.svg.animate([{ transform: `translateX(${nahtBei(von)}px)` }, { transform: `translateX(${nahtBei(nach)}px)` }], o);
+    naht.saite.zupfe(...(schwung || [innerHeight * 0.42, -r * 14]));
+    schwung = null;
     // Im Hintergrund stehen Animationen still. Der Wecker sorgt dafür, dass der Wechsel trotzdem fertig wird.
     await Promise.race([Promise.allSettled([a.finished, b.finished]), new Promise((w) => setTimeout(w, o.duration + 350))]);
-    a.cancel(); b.cancel();
+    for (const x of [a, b, c]) x.cancel();
   }
   function raeumeAuf(geblieben) {
     const { alt, neu, ziel } = lauf, weg = geblieben ? neu : alt, da = geblieben ? alt : neu;
     weg.hidden = true;
     for (const e of [alt, neu]) { e.classList.remove("geht", "kommt"); e.style.transform = ""; }
+    if (maus.matches && !geblieben) rand[lauf.r > 0 ? "l" : "r"].grenze.uebernimm(naht);
     haupt.classList.remove("schiebt");
     if (geblieben) scrollTo({ top: lagen[Welten.nr], behavior: "instant" });
     else Welten.nr = ziel;
@@ -94,7 +101,8 @@ if (haupt) {
   async function gehe(ziel, { anker = "", lage, verlauf = true, fokus = false, sofort = false } = {}) {
     if (!PFADE[ziel] || ziel === Welten.nr || Welten.schiebt) return;
     Welten.schiebt = true;
-    entspanne();
+    schwung = null;
+    entspanne(true);
     try {
       await Promise.race([lade(ziel), new Promise((_, nein) => setTimeout(() => nein(new Error("Zeit")), 4000))]);
     } catch (f) {
@@ -177,23 +185,33 @@ if (haupt) {
     ziele.forEach((z) => z && beob.observe(z));
   }
 
-  // --- Ränder wie im Prototyp: 70 Pixel breit, 0,72 Sekunden verweilen oder klicken, danach eine Sekunde Ruhe ---
+  // --- Ränder wie im Prototyp: 70 Pixel breit, 0,72 Sekunden verweilen oder klicken, danach eine Sekunde Ruhe.
+  // Dort steht eine Saite. Verweilen zieht sie heran, dann schnellt sie los und nimmt die Nachbarwelt mit. ---
+  const RUHE = 11, WEILE = 720; // so weit steht die Saite vom Rand, so lange wird gezogen
   let gespannt = null, wecker;
-  function entspanne() { if (!gespannt) return; clearTimeout(wecker); rand[gespannt].classList.remove("nah"); gespannt = null; }
+  function entspanne(still) {
+    if (!gespannt) return;
+    clearTimeout(wecker);
+    rand[gespannt].classList.remove("nah");
+    schwung = rand[gespannt].grenze.lasse(still);
+    gespannt = null;
+  }
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !maus.matches || Welten.schiebt) return;
     const b = document.documentElement.clientWidth, s = e.clientX < 70 ? "l" : e.clientX > b - 70 && e.clientX < b - 3 ? "r" : null;
     if (!s) { weitWeg = true; return entspanne(); }
     if (rand[s].hidden || e.buttons || Date.now() < sperre || !weitWeg || e.target.closest?.(".insel,.spieler,dialog,button,a:not(.rand)")) return entspanne();
-    if (gespannt === s) return;
-    entspanne();
-    const ziel = Welten.nr + (s === "l" ? -1 : 1);
-    gespannt = s;
-    rand[s].classList.add("nah");
-    lade(ziel).catch(() => {});
-    wecker = setTimeout(() => { entspanne(); gehe(ziel); }, 720);
+    if (gespannt !== s) {
+      entspanne();
+      const ziel = Welten.nr + (s === "l" ? -1 : 1);
+      gespannt = s;
+      rand[s].classList.add("nah");
+      lade(ziel).catch(() => {});
+      wecker = setTimeout(() => gehe(ziel), WEILE);
+    }
+    rand[s].grenze.ziehe(s === "l" ? klemme(e.clientX - RUHE, 4, 46) : -klemme(b - e.clientX - RUHE, 4, 46), e.clientY, WEILE);
   });
-  document.documentElement.addEventListener("pointerleave", entspanne);
+  document.documentElement.addEventListener("pointerleave", () => entspanne());
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".rand")) entspanne(); });
 
   // --- Pfeiltasten ---
@@ -228,12 +246,15 @@ if (haupt) {
     w.dx = lauf.r > 0 ? klemme(dx - w.start, -lauf.breite, 0) : klemme(dx - w.start, 0, lauf.breite);
     w.zuletzt = [...w.zuletzt.filter((z) => e.timeStamp - z[0] < 90), [e.timeStamp, t.clientX]];
     lageBei(w.dx);
+    const [erst, jetzt] = [w.zuletzt[0], w.zuletzt.at(-1)]; // die Saite hängt dem Finger ein wenig hinterher
+    naht.ziehe(klemme(-24 * (jetzt[1] - erst[1]) / (jetzt[0] - erst[0] || 1), -30, 30), t.clientY);
     schieber(Welten.nr + lauf.r * Math.abs(w.dx) / lauf.breite, false);
   }, { passive: false });
   const loslassen = async () => {
     const g = w;
     w = null;
     if (!g?.fest || !lauf) return;
+    schwung = naht.lasse(true);
     const [a, b] = [g.zuletzt[0], g.zuletzt.at(-1)], v = a && b && b[0] > a[0] ? -lauf.r * (b[1] - a[1]) / (b[0] - a[0]) : 0;
     const weit = Math.abs(g.dx), weiter = weit > lauf.breite * 0.4 || (weit > 60 && v > 0.45), rest = weiter ? lauf.breite - weit : weit;
     if (weiter) {
@@ -254,6 +275,9 @@ if (haupt) {
   for (const t of ["pointermove", "touchstart", "keydown", "scroll"]) addEventListener(t, jemandDa, { passive: true });
 
   Welten.anfang = () => {
+    rand.l.grenze = new Grenze(rand.l, RUHE, "am-rand");
+    rand.r.grenze = new Grenze(rand.r, 70 - RUHE, "am-rand");
+    naht = new Grenze(document.body, 70, "naht");
     belebe(erste);
     beobachte(erste);
     rahmen(Welten.nr, false);

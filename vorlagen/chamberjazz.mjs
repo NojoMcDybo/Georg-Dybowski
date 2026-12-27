@@ -1,7 +1,7 @@
 // Linke Welt: das Ensemble ChamberJazz
 import { h, pfad, liste, absaetze, bild, bildmasse, titelbild, mailto, extern, istLink, vorhanden } from "./hilfen.mjs";
 import { fuss, nachbarn } from "./rahmen.mjs";
-import { cdliste } from "./cds.mjs";
+import { cdteil } from "./cds.mjs";
 
 const TITELFOTO = { quer: "/bilder/start/chamberjazz-buehne.webp", hoch: "/bilder/start/chamberjazz-buehne-hoch.webp", foto: "Rainer Schlautmann" };
 
@@ -53,12 +53,9 @@ ${liste(cj.abende).length ? `<section class="teil" id="abende">
   <h2>Besondere Konzerte</h2>
   <ul class="abende">${[...liste(cj.abende)].sort((a, b) => (parseInt(b.jahr) || 0) - (parseInt(a.jahr) || 0)).map((a) => `<li><span class="jahr">${h(a.jahr)}</span><div><h3>${h(a.titel)}</h3><p class="wo">${h(a.ort)}</p>${a.text ? `<p>${h(a.text)}</p>` : ""}</div></li>`).join("\n")}</ul>
 </section>` : ""}
-${hatCds ? `<section class="teil" id="cj-platten">
-  <h2>CDs</h2>
-  <div>${cdliste(cds, kontakt, { nur: (c) => c.art === "ChamberJazz", vorsatz: "cj-cd-", mitNamen: false })}</div>
-</section>` : ""}
+${hatCds ? cdteil(cds, kontakt, "cj-platten", { nur: (c) => c.art === "ChamberJazz", vorsatz: "cj-cd-", mitNamen: false }) : ""}
 ${liste(cj.presse).length ? `<section class="teil" id="presse">
-  <h2>Pressestimmen</h2>
+  <h2>Presse</h2>
   <div class="presse">${liste(cj.presse).map((p) => `<blockquote><p>„${h(p.zitat)}“</p><cite>${h(p.quelle)}</cite></blockquote>`).join("\n")}</div>
 </section>` : ""}
 ${cj.einladung_text ? `<section class="teil" id="einladen">

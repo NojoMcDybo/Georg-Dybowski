@@ -27,8 +27,8 @@ export function socialwelt({ musik: m, kontakt }, { neu }) {
   </div>
 </section>
 ${da.length ? `<section class="neu" id="neu">
-  <header><h2>Neue Musik</h2><p>Jedes Cover führt zu Apple Music${spotify ? `, alles gibt es auch bei ${extern(spotify, "", "Spotify")}` : ""}.</p></header>
-  ${reihen.length > 1 ? `<div class="auswahl-reihe" role="group" aria-label="Veröffentlichungen auswählen"><button type="button" aria-pressed="true" data-reihe="">Alle</button>${reihen.map((r) => `<button type="button" aria-pressed="false" data-reihe="${r}">${r}</button>`).join("")}</div>` : ""}
+  <header class="teil"><h2>Neue Musik</h2><div><p>Jedes Cover führt zu Apple Music${spotify ? `, alles gibt es auch bei ${extern(spotify, "", "Spotify")}` : ""}.</p>
+  ${reihen.length > 1 ? `<div class="auswahl-reihe" role="group" aria-label="Veröffentlichungen auswählen"><button type="button" aria-pressed="true" data-reihe="">Alle</button>${reihen.map((r) => `<button type="button" aria-pressed="false" data-reihe="${r}">${r}</button>`).join("")}</div>` : ""}</div></header>
   <ul class="wand">${da.map((v, i) => stueck(v, i >= ZEILEN ? ' class="spaeter"' : "")).join("\n")}</ul>
   <p class="neu-fuss">${da.length > ZEILEN ? `<button type="button" class="knopf leise" data-mehr>Alle ${da.length} zeigen</button>` : ""}${apple ? `<a class="apple" href="${h(apple)}" target="_blank" rel="noopener noreferrer"><img src="${pfad("bilder/apple-music.svg")}" alt="Auf Apple Music anhören" width="140" height="40" loading="lazy"></a>` : ""}</p>
 </section>` : ""}
@@ -39,7 +39,7 @@ ${kanaele.length ? `<section class="videos" id="videos">
     <ul>${liste(k.videos).map((x) => `<li>${extern(x.link, "video", `<span class="video-bild">${bild(x.bild, { alt: "", sizes: "(max-width: 760px) 46vw, 240px" })}${symbol("spielen")}</span><b>${h(x.titel)}</b>${x.info ? `<span>${h(x.info)}</span>` : ""}`)}</li>`).join("\n")}</ul>
   </div>`).join("\n")}
 </section>` : ""}
-<section class="teil garten" id="garden-gates">
+<section class="teil garten ohne-saiten" id="garden-gates">
   <h2>Garden Gates</h2>
   <div>
     <p class="unter">${h(m.gardengates_text)}</p>

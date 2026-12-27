@@ -1,9 +1,13 @@
 // Mittlere Welt: Der Künstler
 import { h, pfad, liste, absaetze, bild, bildmasse, titelbild, mailto, extern, istLink, kennung, vorhanden, MONATE } from "./hilfen.mjs";
 import { fuss, nachbarn } from "./rahmen.mjs";
-import { cdliste } from "./cds.mjs";
+import { cdteil } from "./cds.mjs";
 
 const TITELFOTO = { quer: "/bilder/start/georg-ibanez.webp", hoch: "/bilder/start/georg-ibanez-hoch.webp", foto: "Matthias Zerres" };
+// Wo die sechs Saiten im Foto liegen: oben am Steg, unten am Bildrand (gemessen im Original, 2560 × 1703 Bildpunkte).
+// Dazu, um wie viel jede der beiden Fassungen verschoben und verkleinert ist. quelle/js/30-saiten.js zieht dort die beweglichen Saiten.
+const STEG = [740, 780, 820.5, 861, 903, 944], BILDRAND = [783.5, 815.5, 850, 884.5, 918, 950.5];
+const SAITEN = [[536, 3020 / 3856, 3020, 1334], [-708, 1100 / 1400, 1100, 1338]].map(([dx, m, breite, hoehe]) => ({ masse: [breite, hoehe], saiten: STEG.map((x, i) => [(x + dx) * m, 450.5 * m, (BILDRAND[i] + dx) * m, 1702 * m].map((z) => +z.toFixed(1))) }));
 
 // --- Konzerte ---
 export const terminLinks = (t) => `<p class="verweise"><a href="${pfad(t.ics)}" download>In den Kalender</a>${t.adresse ? extern(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.ort}, ${t.adresse}`)}`, "", "Anfahrt") : ""}${istLink(t.link) ? extern(t.link, "", "Infos und Karten") : ""}</p>`;
@@ -38,7 +42,7 @@ export function kuenstlerwelt({ kuenstler: k, cds, kontakt }, { kommend, frueher
   const cd = (titel) => liste(cds.cds).find((c) => kennung(c.titel) === kennung(titel));
   return `
 <section class="held held-k${eigenes ? " eigenes" : ""}">
-  ${eigenes ? bild(k.eigenes_bild, { alt: kontakt.name, sizes: "(max-width: 999px) 100vw, 56vw", sofort: true }) : titelbild(TITELFOTO.quer, TITELFOTO.hoch, `${kontakt.name} hinter seiner schwarzen Jazzgitarre`)}
+  ${eigenes ? bild(k.eigenes_bild, { alt: kontakt.name, sizes: "(max-width: 999px) 100vw, 56vw", sofort: true }) : titelbild(TITELFOTO.quer, TITELFOTO.hoch, `${kontakt.name} hinter seiner schwarzen Jazzgitarre`, { sizes: "130vw", mehr: ` data-saiten="${h(JSON.stringify(SAITEN))}"` })}
   <div class="held-text">
     <h1>${h(kontakt.name)}</h1>
     <p class="namen">${h(k.zeile)}</p>
@@ -54,15 +58,11 @@ export function kuenstlerwelt({ kuenstler: k, cds, kontakt }, { kommend, frueher
     ${frueher.length ? frueherTeil(frueher) : ""}
   </div>
 </section>
-<section class="teil" id="platten">
-  <h2>CDs</h2>
-  <div>${cdliste(cds, kontakt)}</div>
-</section>
+${cdteil(cds, kontakt, "platten")}
 <section class="ueber" id="ueber">
   ${portraet ? `<figure>${bild(portraet.bild, { alt: portraet.beschreibung, sizes: "(max-width: 760px) 92vw, 40vw" })}${nachweis(portraet.foto)}</figure>` : ""}
   <div class="ueber-text"><h2>Über mich</h2><p class="einstieg">${h(k.einstieg)}</p>${absaetze(k.text)}</div>
 </section>
-${weitere.length ? `<div class="reihe ueber-bilder">${weitere.map((b) => `<figure style="--r:${verhaeltnis(b.bild)}">${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 92vw, 60vw" })}${nachweis(b.foto)}</figure>`).join("\n")}</div>` : ""}
 ${liste(k.besetzungen).length ? `<section class="mitmusiker" id="mitspieler">
   <h2>Mitmusiker</h2>
   <ul class="reihe">${liste(k.besetzungen).map((b) => `<li style="--r:${verhaeltnis(b.bild)}">
@@ -71,6 +71,7 @@ ${liste(k.besetzungen).length ? `<section class="mitmusiker" id="mitspieler">
     ${b.cd && cd(b.cd) ? `<p><a href="#cd-${kennung(b.cd)}">Zur CD „${h(cd(b.cd).titel)}“</a></p>` : ""}
   </li>`).join("\n")}</ul>
 </section>` : ""}
+${weitere.length ? `<div class="reihe ueber-bilder">${weitere.map((b) => `<figure style="--r:${verhaeltnis(b.bild)}">${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 92vw, 60vw" })}${nachweis(b.foto)}</figure>`).join("\n")}</div>` : ""}
 <section class="teil kontakt" id="kontakt">
   <h2>Kontakt</h2>
   <div>

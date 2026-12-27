@@ -56,7 +56,7 @@ const pille = (aktiv) => `<nav class="pille" aria-label="Die drei Welten">
 // Eine der drei Welten
 export function weltseite({ welt, titel, beschreibung, inhalt, opt, daten = "", extra = "", bild }) {
   const nr = WELTEN.findIndex((w) => w.id === welt), w = WELTEN[nr];
-  const rand = (ziel, seite) => `<a class="rand rand-${seite}" href="${pfad(WELTEN[ziel]?.pfad ?? "")}" tabindex="-1" aria-hidden="true"${WELTEN[ziel] ? "" : " hidden"}><i></i><span></span></a>`;
+  const rand = (ziel, seite) => `<a class="rand rand-${seite}" href="${pfad(WELTEN[ziel]?.pfad ?? "")}" tabindex="-1" aria-hidden="true"${WELTEN[ziel] ? "" : " hidden"}><span></span></a>`;
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -76,7 +76,7 @@ ${inhalt}
 ${rand(nr - 1, "l")}
 ${rand(nr + 1, "r")}
 <aside class="spieler" aria-label="Hörprobe" hidden>
-  <button class="spieler-cd" type="button" aria-label="Zur CD"><img alt="" width="56" height="56"></button>
+  <button class="spieler-cd" type="button" aria-label="Zur CD"><span class="scheibe"><img alt="" width="56" height="56"></span></button>
   <p class="spieler-text"><b></b><span></span></p>
   <button class="spieler-knopf" type="button" data-tun="wechseln" aria-label="Pause">${symbol("pause")}${symbol("spielen")}</button>
   <button class="spieler-knopf" type="button" data-tun="weiter" aria-label="Nächstes Stück">${symbol("weiter")}</button>

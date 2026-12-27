@@ -81,10 +81,10 @@ export function bild(p, { alt = "", klasse = "", sizes = "100vw", sofort = false
 }
 
 // Titelfoto mit eigenem Ausschnitt für Handys und hochkant gehaltene Tablets (dieselbe Grenze wie in quelle/css/30-welten.css)
-export const HOCHKANT = "(max-width: 999px), (max-aspect-ratio: 3/2)";
-export function titelbild(quer, hoch, alt, sizes = "100vw") {
+export const HOCHKANT = "(max-width: 999px), (max-aspect-ratio: 5/4)";
+export function titelbild(quer, hoch, alt, { sizes = "100vw", mehr = "" } = {}) {
   const eins = vorhanden(hoch) && bildmasse(hoch), k = klein(hoch), zwei = k && bildmasse(k);
-  return `<picture>${eins ? `<source media="${HOCHKANT}" srcset="${zwei ? `${h(pfad(k))} ${zwei[0]}w, ` : ""}${h(pfad(hoch))} ${eins[0]}w" sizes="100vw" width="${eins[0]}" height="${eins[1]}">` : ""}${bild(quer, { alt, sizes, sofort: true })}</picture>`;
+  return `<picture${mehr}>${eins ? `<source media="${HOCHKANT}" srcset="${zwei ? `${h(pfad(k))} ${zwei[0]}w, ` : ""}${h(pfad(hoch))} ${eins[0]}w" sizes="100vw" width="${eins[0]}" height="${eins[1]}">` : ""}${bild(quer, { alt, sizes, sofort: true })}</picture>`;
 }
 
 // --- Symbole: eigene Linienzeichnungen im 24er-Raster ---

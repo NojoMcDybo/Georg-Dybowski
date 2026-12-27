@@ -26,8 +26,24 @@ const eine = (cds, kontakt, c, nr, vorsatz, mitNamen) => {
   </li>`;
 };
 
-export function cdliste(cds, kontakt, { nur = () => true, vorsatz = "cd-", mitNamen = true } = {}) {
-  const alle = liste(cds.cds).map((c, nr) => [c, nr]).filter(([c]) => nur(c));
-  return `<ol class="cds${alle.some(([c]) => proben(c).length) ? " mit-ton" : ""}">${alle.map(([c, nr]) => eine(cds, kontakt, c, nr, vorsatz, mitNamen)).join("\n")}</ol>
+// Der Plattenspieler neben der Liste. quelle/js/36-plattenspieler.js legt die Platten auf und bewegt den Tonarm.
+const dreher = `<div class="dreher">
+    <div class="dreher-bild">
+      <div class="teller"><div class="platte"><canvas width="720" height="720"></canvas><img alt=""></div></div>
+      <svg class="arm" viewBox="0 0 120 420" aria-hidden="true"><circle cx="60" cy="60" r="38" class="arm-sockel"/><g class="arm-dreh"><path d="M60 14V60" class="arm-gewicht"/><path d="M60 60V300C60 322 56 330 48 342" class="arm-rohr"/><path d="M50 332L60 339 42 379 26 370Z" class="arm-kopf"/><rect x="20" y="0" width="80" height="392" fill="transparent"/></g><circle cx="60" cy="60" r="13" class="arm-lager"/></svg>
+    </div>
+    <div class="dreher-fuss"><p aria-hidden="true"><b></b><span></span></p><button type="button" class="start">${symbol("spielen")}${symbol("pause")}</button></div>
+  </div>`;
+
+export function cdteil(cds, kontakt, id, { nur = () => true, vorsatz = "cd-", mitNamen = true } = {}) {
+  const alle = liste(cds.cds).map((c, nr) => [c, nr]).filter(([c]) => nur(c)), mitTon = alle.some(([c]) => proben(c).length);
+  return `<section class="teil${mitTon ? " mit-ton" : ""}" id="${id}">
+  <div class="dreher-spalte"><h2>CDs</h2>${mitTon ? dreher : ""}</div>
+  <div>${cdliste(alle, cds, kontakt, vorsatz, mitNamen)}</div>
+</section>`;
+}
+
+function cdliste(alle, cds, kontakt, vorsatz, mitNamen) {
+  return `<ol class="cds">${alle.map(([c, nr]) => eine(cds, kontakt, c, nr, vorsatz, mitNamen)).join("\n")}</ol>
   <p class="klein cds-fuss">Jede CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}. <a href="${pfad("bestellen/")}" data-bestellen>So läuft die Bestellung</a>${alle.some(([c]) => proben(c).length) ? "<br>Die Hörproben sind Ausschnitte von höchstens 90 Sekunden." : ""}</p>`;
 }
