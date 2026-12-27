@@ -39,10 +39,10 @@ if (haupt) {
   function rahmen(ziel, gleitend) {
     const el = Welten.el[ziel];
     knoepfe.forEach((k, i) => (i === ziel ? k.setAttribute("aria-current", "page") : k.removeAttribute("aria-current")));
-    schieber(ziel, gleitend);
     insel.dataset.ton = el.classList[1];
     insel.classList.remove("schmal");
     punkte.innerHTML = menues[ziel];
+    schieber(ziel, gleitend); // erst jetzt: Die Abschnitte bestimmen mit, wie breit die Pille ist
     if (gleitend && !ruhig()) punkte.animate([{ opacity: 0, transform: `translateX(${ziel > Welten.nr ? 24 : -24}px)` }, { opacity: 1, transform: "none" }], { duration: 500, delay: 260, easing: AN, fill: "backwards" });
     document.body.className = el.classList[1];
     document.title = el.dataset.titel;
@@ -86,7 +86,6 @@ if (haupt) {
     else Welten.nr = ziel;
     lauf = null;
     Welten.schiebt = false;
-    tonDerInsel();
     beobachte(da);
     for (const f of Welten.beiWechsel) f(Welten.nr, da);
   }
@@ -152,7 +151,7 @@ if (haupt) {
     if (Welten.schiebt) nachholen = true; else folgeVerlauf(e.hasUAVisualTransition);
   });
 
-  // --- Beim Scrollen: zweite Reihe einklappen, aktuellen Abschnitt zeigen, Ton der Insel anpassen ---
+  // --- Beim Scrollen: zweite Reihe einklappen und den aktuellen Abschnitt zeigen ---
   let letzte = scrollY, beob, springt = false, sprungEnde; // springt: Ein Link rollt gerade zu einem Abschnitt, dann bleibt die Insel schmal und verdeckt nichts
   document.addEventListener("scrollend", () => (springt = false));
   addEventListener("scroll", () => {
@@ -177,70 +176,41 @@ if (haupt) {
     }, { rootMargin: "-45% 0px -54% 0px" });
     ziele.forEach((z) => z && beob.observe(z));
   }
-  const tonDerInsel = () => { const el = Welten.el[Welten.nr]; insel.dataset.ton = $("[data-ton][data-oben='1']", el)?.dataset.ton || el.classList[1]; };
-  // Der Streifen, in dem die Insel schwebt. Er braucht eine echte Höhe, sonst meldet sich Safari nie.
-  const tonBeob = new IntersectionObserver((e) => {
-    for (const x of e) x.target.dataset.oben = x.isIntersecting ? "1" : "";
-    if (!Welten.schiebt) tonDerInsel();
-  }, { rootMargin: "-46px 0px -85% 0px" });
-  beleben.push((welt) => $$("section[data-ton]", welt).forEach((s) => tonBeob.observe(s)));
 
-  // --- Ränder: 70 Pixel breit, 0,72 Sekunden verweilen oder klicken, danach eine Sekunde Ruhe (alles wie im Prototyp) ---
-  const spannung = { l: 0, r: 0 }, ziehen = { l: 0, r: 0 }, tempo = { l: 0, r: 0 };
-  let gespannt = null, seit = 0, zeigerY = 0, malt = false;
-  for (const s of "lr") { const p = $("path", rand[s]); p.after(p.cloneNode()); }
-  function maleRand() {
-    malt = false;
-    let bewegt = false;
-    for (const s of "lr") {
-      const h = rand[s].clientHeight, x0 = s === "l" ? 11 : 59, r = s === "l" ? 1 : -1, zug = gespannt === s ? ziehen[s] : 0;
-      tempo[s] = (tempo[s] + (zug - spannung[s]) * 0.2) * (gespannt === s ? 0.62 : 0.9);
-      spannung[s] += tempo[s];
-      const d = `M${x0} 0Q${x0 + r * spannung[s] * 2} ${gespannt === s ? zeigerY : h / 2} ${x0} ${h}`, [a, b] = $$("path", rand[s]);
-      a.setAttribute("d", d); b.setAttribute("d", d);
-      const anteil = gespannt === s ? klemme((performance.now() - seit) / 720, 0, 1) : 0, lang = h * 1.02;
-      b.style.strokeDasharray = `${lang * anteil} ${lang * 2}`;
-      b.style.strokeDashoffset = `${-(h - lang * anteil) / 2}`;
-      if (anteil >= 1) { entspanne(); gehe(Welten.nr - r); } // r zeigt ins Bild hinein, der Nachbar liegt dahinter
-      bewegt ||= gespannt === s || Math.abs(tempo[s]) > 0.03 || Math.abs(spannung[s]) > 0.05;
-    }
-    if (bewegt) wecke();
-  }
-  function wecke() { if (!malt) { malt = true; requestAnimationFrame(maleRand); } }
-  function entspanne() { if (!gespannt) return; rand[gespannt].classList.remove("nah"); gespannt = null; wecke(); }
+  // --- Ränder wie im Prototyp: 70 Pixel breit, 0,72 Sekunden verweilen oder klicken, danach eine Sekunde Ruhe ---
+  let gespannt = null, wecker;
+  function entspanne() { if (!gespannt) return; clearTimeout(wecker); rand[gespannt].classList.remove("nah"); gespannt = null; }
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || !maus.matches || Welten.schiebt) return;
     const b = document.documentElement.clientWidth, s = e.clientX < 70 ? "l" : e.clientX > b - 70 && e.clientX < b - 3 ? "r" : null;
     if (!s) { weitWeg = true; return entspanne(); }
-    if (rand[s].hidden || e.buttons || Date.now() < sperre || !weitWeg || e.target.closest?.(".insel,.spieler,dialog,button,.notenblatt,.streifen,a:not(.rand)")) return entspanne();
-    zeigerY = e.clientY - rand[s].getBoundingClientRect().top;
-    ziehen[s] = klemme(s === "l" ? e.clientX - 11 : b - e.clientX - 11, 4, 46);
-    if (gespannt !== s) { entspanne(); gespannt = s; seit = performance.now(); rand[s].classList.add("nah"); lade(Welten.nr + (s === "l" ? -1 : 1)).catch(() => {}); }
-    wecke();
+    if (rand[s].hidden || e.buttons || Date.now() < sperre || !weitWeg || e.target.closest?.(".insel,.spieler,dialog,button,a:not(.rand)")) return entspanne();
+    if (gespannt === s) return;
+    entspanne();
+    const ziel = Welten.nr + (s === "l" ? -1 : 1);
+    gespannt = s;
+    rand[s].classList.add("nah");
+    lade(ziel).catch(() => {});
+    wecker = setTimeout(() => { entspanne(); gehe(ziel); }, 720);
   });
   document.documentElement.addEventListener("pointerleave", entspanne);
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".rand")) entspanne(); });
-  wecke();
 
   // --- Pfeiltasten ---
   addEventListener("keydown", (e) => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-    if ($("dialog[open]") || e.target.closest?.("input,textarea,select,audio,video,[role=slider],.notenblatt,.streifen,.faecher")) return;
+    if ($("dialog[open]") || e.target.closest?.("input,textarea,select,audio,video,[role=slider]")) return;
     gehe(Welten.nr + (e.key === "ArrowRight" ? 1 : -1));
   });
 
   // --- Wischen: bewusst schwer auszulösen, es braucht Strecke oder deutliches Tempo. Der äußerste Rand gehört dem Browser. ---
   let w = null;
-  // Was der Finger hier schon bedient, schiebt keine Welt weg: Regler, Tonarm, Reihen zum Querrollen, Saiten, eine vergrößerte Seite
-  const gehoertAnderen = (ziel, t) => {
-    if (visualViewport?.scale > 1.05 || ziel.closest("input,.arm,.faecher,.notenblatt,.streifen,.kanal ul,.griffzone")) return true;
-    const cj = ziel.closest(".held-cj"), r = cj && $(".gespraech", cj)?.getBoundingClientRect();
-    return !!r?.height && t.clientY > r.top - 20 && t.clientY < r.bottom + 20;
-  };
+  // Was der Finger hier schon bedient, schiebt keine Welt weg: der Regler und eine vergrößerte Seite
+  const gehoertAnderen = (ziel) => visualViewport?.scale > 1.05 || !!ziel.closest("input");
   haupt.addEventListener("touchstart", (e) => {
     if (w?.fest) return; // ein zweiter Finger oder der Handballen stört das Wischen nicht
     const t = e.touches[0];
-    w = e.touches.length > 1 || Welten.schiebt || t.clientX < 24 || t.clientX > innerWidth - 24 || gehoertAnderen(e.target, t) ? null : { x: t.clientX, y: t.clientY, dx: 0, zuletzt: [] };
+    w = e.touches.length > 1 || Welten.schiebt || t.clientX < 24 || t.clientX > innerWidth - 24 || gehoertAnderen(e.target) ? null : { x: t.clientX, y: t.clientY, dx: 0, zuletzt: [] };
   }, { passive: true });
   haupt.addEventListener("touchmove", (e) => {
     if (!w) return;

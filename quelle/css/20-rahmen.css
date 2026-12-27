@@ -1,80 +1,75 @@
-/* Navigation aus dem Prototyp: die Pille mit den drei Welten, darunter die Abschnitte der Welt, in der man gerade ist. */
-.insel{position:fixed;top:calc(18px + env(safe-area-inset-top));left:50%;z-index:80;transform:translateX(-50%);max-width:calc(100vw - 20px);padding:5px;border-radius:27px;background:var(--glas);border:1px solid var(--glas-rand);color:var(--schrift);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 34px -14px rgba(20,14,6,.45);transition:background-color .6s,border-color .6s,color .6s}
-.insel[data-ton=kuenstler]{--glas:rgba(255,253,248,.88);--glas-rand:rgba(46,61,48,.16);--schrift:#2A352C;--knopf:#2E3D30;--knopf-schrift:#F3ECE0}
-.insel[data-ton=gruen]{--glas:rgba(29,40,31,.82);--glas-rand:rgba(255,255,255,.18);--schrift:#F3ECE0;--knopf:#F3ECE0;--knopf-schrift:#26332A}
-.insel[data-ton=chamberjazz]{--glas:rgba(38,27,18,.82);--glas-rand:rgba(255,255,255,.17);--schrift:#F6ECDD;--knopf:#E2A85C;--knopf-schrift:#24170C}
-.insel[data-ton=social]{--glas:rgba(22,26,17,.82);--glas-rand:rgba(255,255,255,.17);--schrift:#F0EADB;--knopf:#A9C592;--knopf-schrift:#14170F}
+/* Navigation aus dem Prototyp: die Pille mit den drei Welten, darunter die Abschnitte der Welt, in der man gerade ist */
+.insel{position:fixed;top:calc(18px + env(safe-area-inset-top));left:50%;z-index:80;transform:translateX(-50%);max-width:calc(100vw - 20px);padding:5px;border-radius:27px;background:var(--flaeche);border:1px solid var(--kante);color:var(--schrift);transition:background-color .6s,border-color .6s,color .6s}
+.insel[data-ton=kuenstler]{--flaeche:#fff;--kante:#CDD3D9;--schrift:#14181C;--knopf:#14181C;--knopf-schrift:#fff;--strich:#B83A0C}
+.insel[data-ton=chamberjazz]{--flaeche:#3A2A21;--kante:#6B5548;--schrift:#FBF7F3;--knopf:#F4ECE5;--knopf-schrift:#2E2119;--strich:#E6CBB4}
+.insel[data-ton=social]{--flaeche:#1B3345;--kante:#48687F;--schrift:#fff;--knopf:#fff;--knopf-schrift:#1B3345;--strich:#A9CFE8}
 .pille{position:relative;display:flex;gap:2px}
-.pille a{position:relative;z-index:1;flex:1 0 auto;text-align:center;padding:10px 17px;border-radius:999px;font-size:.92rem;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none;transition:color .5s}
+.pille a{position:relative;z-index:1;flex:1 0 auto;text-align:center;padding:10px 17px;border-radius:999px;font-size:.95rem;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none;transition:color .5s}
 .pille a[aria-current]{color:var(--knopf-schrift);background:var(--knopf)}
 .schieber{display:none}
 .js .pille a[aria-current]{background:none}
 .js .schieber{display:block;position:absolute;left:0;top:0;height:100%;width:var(--w,0);transform:translateX(var(--x,0));border-radius:999px;background:var(--knopf);transition:background-color .6s}
-.punkte{display:flex;justify-content:center;gap:0;overflow:hidden;max-height:44px;transition:max-height .45s var(--aus),opacity .3s}
-.punkte a{position:relative;padding:11px 12px 9px;font-size:.875rem;font-weight:500;line-height:1.35;text-decoration:none;white-space:nowrap;opacity:.86}
-.punkte a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:1.5px;border-radius:2px;background:var(--saite);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--aus)}
-.punkte a.hier{opacity:1}
-.punkte a.hier::after{transform:none}
-@media (hover:hover){.punkte a:hover{opacity:1}.punkte a:hover::after{transform:none}}
+.punkte{display:flex;justify-content:center;overflow:hidden;max-height:44px;transition:max-height .45s var(--aus),opacity .3s}
+.punkte a{position:relative;padding:11px 12px 9px;font-size:.9rem;line-height:1.35;text-decoration:none;white-space:nowrap}
+.punkte a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--strich);opacity:0}
+.punkte a.hier::after{opacity:1}
+@media (hover:hover){.punkte a:hover::after{opacity:1}}
 .insel.schmal .punkte{max-height:0;opacity:0;visibility:hidden;transition:max-height .35s var(--aus),opacity .15s,visibility 0s .35s}
-@media (max-width:480px){.insel{top:calc(10px + env(safe-area-inset-top))}.pille a{padding-inline:13px;font-size:.86rem}.punkte a{padding-inline:9px;font-size:.84rem}}
-@media (hover:none),(max-width:900px){.pille a,.punkte a{display:grid;place-items:center;min-width:44px;min-height:44px;padding-block:4px}.punkte a::after{bottom:7px}} /* Platz für den Daumen */
+@media (max-width:480px){.insel{top:calc(10px + env(safe-area-inset-top))}.pille a{padding-inline:13px;font-size:.9rem}.punkte a{padding-inline:8px;font-size:.86rem}.punkte a::after{left:8px;right:8px}}
+@media (hover:none),(max-width:900px){.pille a,.punkte a{display:grid;place-items:center;min-width:44px;min-height:44px;padding-block:4px}} /* Platz für den Daumen */
+@media (max-width:999px) and (max-height:500px){.insel{top:calc(8px + env(safe-area-inset-top))}.punkte{display:none}} /* Handy quer: Höhe ist knapp */
 
-/* Handy quer: Höhe ist knapp, die zweite Reihe bleibt zu */
-@media (max-width:999px) and (max-height:500px){.insel{top:calc(8px + env(safe-area-inset-top))}.punkte{display:none}}
-
-/* Ränder: eine Saite links, eine rechts. Verweilen spannt sie, dann gleitet die Nachbarwelt herein. */
+/* Ränder aus dem Prototyp: ein Balken, der sich beim Verweilen füllt, dann gleitet die Nachbarwelt herein */
 .rand{display:none}
 @media (hover:hover) and (pointer:fine) and (min-width:760px){
-  .js .rand:not([hidden]){display:block;position:fixed;top:18vh;height:64vh;width:70px;z-index:60;text-decoration:none;color:var(--akzent)}
+  .js .rand:not([hidden]){display:block;position:fixed;top:18vh;height:64vh;width:70px;z-index:60;text-decoration:none}
   .rand-l{left:0}
   .rand-r{right:0}
-  .rand svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .rand path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.42;transition:opacity .3s}
-  .rand path+path{stroke:var(--saite-hell);stroke-width:3;opacity:0}
-  .rand.nah path{opacity:.75}
-  .rand.nah path+path{opacity:1}
-  .rand span{position:absolute;top:50%;white-space:nowrap;padding:.5em 1em;border-radius:999px;background:var(--knopf);color:var(--knopf-schrift);font-size:.92rem;font-weight:600;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .25s,transform .5s var(--feder)}
-  .rand-l span{left:62px;transform:translate(-18px,-50%)}
-  .rand-r span{right:62px;transform:translate(18px,-50%)}
-  .rand.nah span{opacity:1;transform:translate(0,-50%)}
+  .rand::before,.rand i{content:"";position:absolute;bottom:0;width:5px;border-radius:9px;transition:width .3s}
+  .rand::before{height:100%;background:var(--schrift);opacity:.22}
+  .rand i{height:0;background:var(--akzent)}
+  .rand-l::before,.rand-l i{left:10px}
+  .rand-r::before,.rand-r i{right:10px}
+  .rand.nah::before,.rand.nah i{width:8px}
+  .rand.nah i{height:100%;transition:width .3s,height .48s linear .24s}
+  .rand span{position:absolute;top:50%;white-space:nowrap;padding:.45em .9em;border-radius:999px;background:var(--knopf);color:var(--knopf-schrift);font-size:.95rem;font-weight:600;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .25s;transform:translateY(-50%);box-shadow:0 0 0 1px color-mix(in srgb,var(--knopf-schrift) 40%,transparent)}
+  .rand-l span{left:30px}
+  .rand-r span{right:30px}
+  .rand.nah span{opacity:1}
 }
 
-/* Mini-Spieler: erscheint, sobald der Plattenspieler aus dem Bild ist */
 /* Kurzer Hinweis, wenn etwas nicht geklappt hat (meldung in 10-helfer.js) */
-.meldung{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:999px;background:#1D281F;color:#F3ECE0;font-weight:600;font-size:.95rem;line-height:1.35;text-align:center;box-shadow:0 0 0 1.5px rgba(243,236,224,.4),0 16px 40px -12px rgba(10,8,4,.6);animation:meldung .4s var(--aus) backwards}
-.mit-spieler .meldung{bottom:calc(92px + env(safe-area-inset-bottom))}
-@keyframes meldung{from{opacity:0;transform:translateY(14px)}}
-.spieler{position:fixed;left:50%;translate:-50% 0;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom));z-index:75;display:flex;align-items:center;gap:4px;max-width:min(430px,calc(100vw - 28px));padding:7px 10px 7px 7px;border-radius:999px;background:#1D281F;color:#F3ECE0;box-shadow:0 16px 40px -12px rgba(10,8,4,.6);overflow:hidden}
-.spieler-platte{flex:none;width:52px;height:52px;border-radius:50%}
-.spieler .scheibe{width:52px;height:52px}
-.spieler-text{min-width:0;flex:1;padding:0 8px;font-size:.88rem;line-height:1.3}
+.meldung{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:3px;background:#14181C;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.mit-spieler .meldung{bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* Kleiner Spieler, solange eine Hörprobe dran ist */
+.spieler{position:fixed;left:50%;translate:-50% 0;width:min(440px,calc(100vw - 28px));bottom:calc(14px + env(safe-area-inset-bottom));z-index:75;display:flex;align-items:center;gap:2px;padding:8px 8px 11px;border-radius:4px;background:#14181C;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);overflow:hidden}
+.spieler-cd{flex:none;width:52px;height:52px}
+.spieler-cd img{width:52px;height:52px;object-fit:cover}
+.spieler-text{min-width:0;flex:1;padding:0 6px 0 12px;font-size:.92rem;line-height:1.35}
 .spieler-text b,.spieler-text span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.spieler-text b{font-weight:600}
-.spieler-text span{color:#B9BFA9;font-size:.82rem}
-.spieler-knopf{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
-.spieler-knopf .sym{width:22px;height:22px}
-.spieler-strich{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--f,0));background:var(--saite-hell)}
-@media (hover:hover){.spieler-knopf:hover{background:rgba(255,255,255,.12)}}
+.spieler-text b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.25;font-weight:600}
+.spieler-text span{color:#C3CAD1;font-size:.86rem}
+.spieler-knopf{flex:none;display:grid;place-items:center;width:44px;height:44px}
+.spieler :focus-visible{outline-color:#fff;outline-offset:-3px}
+.spieler-strich{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--f,0));background:#fff}
 
 /* Türen zu den Nachbarwelten, in deren Farben */
 .nachbarn{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
-.tuer{position:relative;display:grid;align-content:center;gap:.25em;min-height:clamp(210px,30vh,340px);padding:48px var(--rand);text-decoration:none;overflow:hidden}
-.tuer b{font:italic 400 clamp(1.9rem,1.1rem + 3.2vw,4rem)/1 var(--titel);letter-spacing:-.02em}
-.tuer small{font-size:1rem;opacity:.86}
-.tuer .sym{width:34px;height:34px;transition:transform .5s var(--feder)}
-.tuer-l .sym{rotate:180deg}
+.tuer{display:grid;align-content:center;gap:.2em;min-height:clamp(150px,20vh,210px);padding:32px var(--rand);text-decoration:none}
+.tuer b{font:500 clamp(1.5rem,1.2rem + 1.2vw,2.2rem)/1.1 var(--titel);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .tuer-r{justify-items:end;text-align:right}
-.tuer[href$="chamberjazz/"]{background:radial-gradient(120% 130% at 0 0,#4A3523,#241A12 62%);color:#F6ECDD}
-.tuer[href$="social/"]{background:radial-gradient(120% 130% at 100% 0,#2C3723,#14170F 62%);color:#F0EADB}
-.tuer[href$="/"]:not([href$="chamberjazz/"]):not([href$="social/"]){background:radial-gradient(120% 130% at 50% 0,#FAF6EF,#F1E9DC 70%);color:#2A352C}
-@media (hover:hover){.tuer:hover .sym{transform:translateX(12px)}}
-@media (max-width:600px){.tuer{padding-block:36px;min-height:180px}.tuer b{font-size:clamp(1.45rem,7.4vw,2.3rem)}.tuer small{font-size:.92rem}}
+.tuer[href$="chamberjazz/"]{background:#4F3B30;color:#FBF7F3}
+.tuer[href$="social/"]{background:#27455C;color:#fff}
+.tuer[href$="/"]:not([href$="chamberjazz/"]):not([href$="social/"]){background:#E6E9ED;color:#14181C}
+@media (hover:hover){.tuer:hover b{text-decoration-color:currentColor}}
 
-.fuss{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding:26px var(--rand) calc(26px + env(safe-area-inset-bottom));background:var(--tief);color:var(--leise);font-size:.9rem}
+.fuss{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding:22px var(--rand) calc(22px + env(safe-area-inset-bottom));background:var(--grund);color:var(--leise);font-size:.94rem}
 .fuss nav{display:flex;flex-wrap:wrap;gap:0 22px}
-.fuss a{display:inline-flex;align-items:center;min-height:44px;color:var(--schrift);text-underline-offset:.25em;text-decoration-color:var(--linie)}
-.fuss .nachweis{flex:1 1 260px;font-size:.84rem}
+.fuss a{display:inline-flex;align-items:center;min-height:44px;color:var(--schrift)}
+.nachbarn+.fuss{background:#14181C;--leise:#C3CAD1;--schrift:#fff}
+.nachbarn+.fuss :focus-visible{outline-color:#fff}
+.mit-spieler .fuss{padding-bottom:104px}
 
 /* Auf der kostenlosen Testadresse klebt unten rechts ein Netlify-Abzeichen */
 [data-netlify] .fuss{padding-bottom:88px}
@@ -83,6 +78,6 @@
 /* Weltwechsel: beide Welten nebeneinander, dann ist die alte weg */
 .welten{position:relative}
 .welten.schiebt{overflow:clip}
+.welt{position:relative;isolation:isolate;background:var(--grund);color:var(--fliess);outline:0}
 .welt.geht{position:fixed;inset:0;overflow:hidden;z-index:1;scroll-behavior:auto;scrollbar-width:none}
 .welt.geht,.welt.kommt{will-change:transform}
-.spielbar{touch-action:pan-y}

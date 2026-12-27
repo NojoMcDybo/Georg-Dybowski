@@ -1,22 +1,19 @@
 {
-  "zeile": "Das Ensemble · seit 2005",
-  "untertitel": "Kammermusikalischer, akustischer Jazz: melodisch, erzählend, bewusst ohne Schlagzeug. Gitarre, Saxophon und Bass, auf Wunsch mit Trompete.",
+  "untertitel": "Kammermusikalischer, akustischer Jazz mit Gitarre, Saxophon und Bass, auf Wunsch mit Trompete. Seit 2005, bewusst ohne Schlagzeug.",
   "eigenes_bild": "",
   "eigenes_bild_foto": "",
-  "einstieg": "Die drei Instrumente sind eigentlich immer im Gespräch.",
-  "text": "Statt „Thema – Solo – Thema“ kommentieren und inspirieren sie sich gegenseitig. Entscheidend bleiben die Melodien, umso mehr, da ChamberJazz bewusst auf ein Schlagzeug verzichtet. Für den Groove sorgen alle zusammen, auf jedem Instrument.",
   "fragen": [
     {
-      "frage": "Ist das wirklich Jazz?",
-      "antwort": "Das wird oft gefragt. Man hört Klassik, Pop und Singer-Songwriter-Melodien, dazu Funk, Folk, Blues und eine Prise freier Improvisation. Jedes Stück ist anders und speist sich aus einer eigenen Quelle."
+      "frage": "Welche Art Musik ist das?",
+      "antwort": "Jedes Stück ist anders und speist sich aus anderen musikalischen Quellen. Auch das strenge Schema „Thema, Solo, Solo, Thema“, das man aus dem Jazz kennt, wird aufgelöst: Die drei Instrumente sind eigentlich immer im Gespräch und kommentieren und inspirieren ihr Spiel gegenseitig.\n\nEntscheidend bleiben immer die Melodien, umso mehr, da ChamberJazz ganz bewusst auf ein Schlagzeug verzichtet. Die Musiker sorgen im Zusammenspiel auf jedem Instrument dafür, dass es groovt."
+    },
+    {
+      "frage": "Ist das eigentlich wirklich Jazz?",
+      "antwort": "Das wird oft gefragt, denn natürlich hört man andere stilistische Einflüsse aus Klassik, Pop und Singer-Songwriter-Melodien in dieser Musik. Doch auch Funk, Folk, Blues und eine Prise freier Improvisation dürfen sich ihren Raum nehmen."
     },
     {
       "frage": "Haben die was zu sagen?",
-      "antwort": "„ChamberJazz? Das sind doch die mit den Ansagen“, hat ein anderer Musiker einmal gesagt. Jedes Stück ist verknüpft mit einer kleinen Geschichte, einer Figur oder einem Gefühl: die Rückkehr des Erzählens."
-    },
-    {
-      "frage": "Für wen ist das?",
-      "antwort": "Für jedes Alter. Jeder hört etwas anderes und hat eigene innere Bilder. Mit der Zeit stellt sich eine Balance zwischen Heimatgefühl und Abenteuerlust ein."
+      "antwort": "„ChamberJazz? Das sind doch die mit den Ansagen“, formulierte ein anderer Musiker über die Live-Auftritte, in denen jedes Stück mit einer kleinen Geschichte, einer Figur oder einem bestimmten Gefühl verknüpft wird.\n\nVerstanden wird die Musik von jeder Altersgruppe. Jeder hört etwas anderes in den Konzerten und hat eigene innere Bilder."
     }
   ],
   "musiker": [
@@ -24,26 +21,25 @@
       "name": "Georg Dybowski",
       "instrument": "Stahlsaitengitarre",
       "bild": "/bilder/chamberjazz/georg.webp",
-      "text": "Verbindet viele Musikstile zu einer eigenen Sprache. Bei Bedarf wird die Gitarre zum Percussion-Instrument."
+      "text": "Ist in vielen Musikstilen zu Hause und verbindet sie in seinen Kompositionen für ChamberJazz. Seine Gitarre wird dabei auch zum Percussion-Instrument.\n\nStudium der klassischen Gitarre in Dortmund und der Jazzgitarre in Arnheim, Niederlande."
     },
     {
       "name": "Matthias Keidel",
-      "instrument": "Sopran-, Alt- & Tenorsaxophon",
+      "instrument": "Sopran-, Alt- und Tenorsaxophon",
       "bild": "/bilder/chamberjazz/matthias.webp",
-      "text": "Nutzt seine Saxophone wie Gesang, warm und melodiös, und steuert eigene Kompositionen bei."
+      "text": "Nutzt seine Saxophone wie Gesang, mit einem warmen, melodiösen Sound, und schreibt auch Stücke für ChamberJazz. Spielt außerdem mit dem Thomas Gabriel Ensemble.\n\nStudium der Angewandten Kulturwissenschaften in Hildesheim und Bath, Südengland."
     },
     {
       "name": "Fritz Roppel",
-      "instrument": "E-Bass & Fretless",
+      "instrument": "E-Bass und Fretless Bass",
       "bild": "/bilder/chamberjazz/fritz.webp",
-      "text": "Sein Bass ist ein vollwertiges Melodie- und Soloinstrument und trägt den Klang mit Wärme."
+      "text": "Spielt vier- und sechssaitigen E-Bass. In dieser Besetzung ist der Bass ein vollwertiges Melodie- und Soloinstrument.\n\nStudium Jazz-Bass und mehrjährige Lehrtätigkeit an der Musikhochschule Köln."
     }
   ],
   "musiker_foto": "Matthias Zerres",
   "gast": "Mit Gregorio Mangano an der Trompete wird aus dem Trio ein Quartett.",
   "gastbild": "/bilder/chamberjazz/quartett.webp",
   "gastbild_foto": "Maic Schulte",
-  "abende_titel": "Mit Film, Büchern und Kirchenhall.",
   "abende": [
     {
       "jahr": "2015",
@@ -96,10 +92,8 @@
       "quelle": "Solinger Tageblatt"
     }
   ],
-  "einladung_titel": "Ladet uns ein.",
-  "einladung_text": "Konzert, Weihnachtskonzert, Lesung, Stummfilm oder Gottesdienst: Das haben wir alles schon gespielt. Schreibt uns, was ihr vorhabt, dann überlegen wir gemeinsam, was dazu passt.",
+  "einladung_text": "Wir spielen Konzerte, Weihnachtskonzerte und Gottesdienste, begleiten Lesungen und vertonen Stummfilme live. Schreibt uns, was ihr vorhabt, dann überlegen wir gemeinsam, was dazu passt.",
   "einladung_video": "",
-  "bilder_titel": "Ein Abend in Bottrop.",
   "bilder": [
     {
       "bild": "/bilder/chamberjazz/konzert.webp",

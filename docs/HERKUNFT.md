@@ -5,13 +5,13 @@ Die Rechte liegen laut Nojo vor (24.12.2026). Der Name steht am Bild oder am Sei
 
 | Bilder | Foto | Bearbeitet |
 |---|---|---|
-| `kuenstler/` am-fenster, beim-ueben, haende, portraet, duo-roppel, im-gras · `start/georg-stehend` | Bettina Steinacker | georg-stehend freigestellt |
-| `start/georg-gitarre` · `kuenstler/duo-reimann` · `chamberjazz/` georg, matthias, fritz | Matthias Zerres | georg-gitarre freigestellt |
-| `chamberjazz/` 004 bis 027, quartett, konzert · `kuenstler/` solo, im-konzert, konzentriert · `start/takamine` | Maic Schulte (sensorart) | Rahmen abgeschnitten, takamine freigestellt |
-| `start/` duo-georg, duo-matthias · `chamberjazz/duo` | Rainer Schlautmann | beide Musiker aus demselben Foto freigestellt |
+| `kuenstler/` am-fenster, beim-ueben, haende, portraet, duo-roppel, im-gras | Bettina Steinacker | |
+| `start/georg-ibanez` · `kuenstler/duo-reimann` · `chamberjazz/` georg, matthias, fritz | Matthias Zerres | georg-ibanez: Wand nach rechts verlängert und aufgehellt |
+| `chamberjazz/` 004 bis 027, quartett, konzert · `kuenstler/` solo, im-konzert, konzentriert · `start/takamine-blau` | Maic Schulte (sensorart) | Rahmen abgeschnitten, takamine-blau in Blau eingefärbt wie die Hülle von „Space Between Notes“ |
+| `start/chamberjazz-buehne` · `chamberjazz/duo` | Rainer Schlautmann | chamberjazz-buehne: Wand nach oben verlängert |
 | `kuenstler/` sauber, sauber-spielend | Süleyman Kayaalp | |
 
-`klein/` enthält verkleinerte Fassungen derselben Bilder. Die drei Vorschaubilder für geteilte Links (`vorschau*.jpg`) zeigen die Startbilder der Website mit dem Namen des Fotografen.
+`klein/` enthält verkleinerte Fassungen derselben Bilder. `start/…-hoch` ist jeweils der Ausschnitt fürs Handy. Die drei Vorschaubilder für geteilte Links (`vorschau*.jpg`) zeigen die Startbilder der Website mit dem Namen des Fotografen.
 
 ## Musik, Cover, Videobilder
 | Was | Quelle | Rechte |
@@ -24,8 +24,9 @@ Die Rechte liegen laut Nojo vor (24.12.2026). Der Name steht am Bild oder am Sei
 ## Schrift, Zeichen, Programme
 | Was | Quelle | Lizenz |
 |---|---|---|
-| Fraunces (`titel.woff2`), Instrument Sans (`text.woff2`) | Google Fonts, auf die nötigen Zeichen verkleinert. In Fraunces sind die schlichten Formen von b, d, h, k, l, v, w und & (Stilsatz ss01) zum Standard gemacht | SIL Open Font License 1.1, Text in `statisch/schriften/` |
-| Symbole, Plattenspieler, Gartentor, Website-Symbol, Saitenklang | für diese Website gezeichnet und programmiert | eigen |
+| Saira (`titel.woff2`), Asap (`text.woff2`), beide von Omnibus-Type | Google Fonts, auf die nötigen Zeichen und Strichstärken verkleinert | SIL Open Font License 1.1, Text in `statisch/schriften/` |
+| Symbole zum Abspielen und Schließen | für diese Website gezeichnet | eigen |
+| Website-Symbol „GD“ | Umrisse der Buchstaben aus Saira | siehe Saira |
 | Zeichen von Spotify, YouTube und anderen in `symbole.json` | aus Georgs bisheriger Linkseite | Marken der Anbieter, nur als Link zu Georgs Profil, einfarbig schwarz oder weiß |
 | Abzeichen „Auf Apple Music anhören“ | Apple, `bilder/apple-music.svg` | Apple-Richtlinien: unverändert, mindestens 30 Pixel hoch, Markenzeile im Impressum |
 | Mitteilung „Gesetzliche Gewährleistung“ in `recht/` | EU, Durchführungsverordnung (EU) 2025/1960 | amtlich, muss unverändert bleiben |

@@ -1,40 +1,40 @@
 # Gestaltung
 
-**Stimmung in drei Wörtern:** warm, handgemacht, ruhig
+**Stimmung in drei Wörtern:** ruhig, sachlich, echt
 
-**Idee: Drei Räume, sechs Saiten.** Die drei Welten aus dem Prototyp bleiben nebeneinander: links ChamberJazz, in der Mitte Georg, rechts Social. Sechs Saiten aus Phosphorbronze ziehen sich durch alle drei. Sie liegen auf den Fotos über den echten Saiten, tragen das Konzertdatum als Tabulatur, werden zu drei Stimmen und reißen auf der Fehlerseite.
+**Idee: Wie Georgs CD-Hüllen.** Ein Foto, eine Farbfläche, der Titel in Großbuchstaben, darunter die Namen in einer zweiten Farbe. So sehen „Once and Again“, „Mobile“ und „Space Between Notes“ aus, und so sehen die drei Seiten aus.
 
 ## Fest
 Die Navigation des Prototyps: drei Welten nebeneinander, die Pille oben, die Ränder links und rechts, Pfeiltasten und Wischen. Jede Welt ist dabei eine echte Seite mit eigener Adresse.
 
 ## Farben
-| Farbe | Wert | Bedeutung |
-|---|---|---|
-| Phosphorbronze | `#B8762A`, hell `#E2A85C` | Saiten und alles, was klingt |
-| Creme und Tannengrün | `#F1E9DC`, `#2E3D30` | Georgs Raum, Tageslicht |
-| Holzbraun | `#241A12` | ChamberJazz, Clublicht |
-| Gartengrün | `#14170F`, Akzent `#A9C592` | Social und Garden Gates, Abend |
-| Dunkelgrün | `#263328` | Plattenspieler |
+| Welt | CD | Grund | Text | Zweite Farbe |
+|---|---|---|---|---|
+| Der Künstler | Once and Again | `#E6E9ED` | `#14181C` | `#B83A0C` |
+| ChamberJazz | Mobile | `#4F3B30` | `#FBF7F3` | `#E6CBB4` |
+| Social | Space Between Notes | `#27455C` | `#FFFFFF` | `#A9CFE8` |
 
-Kontrast mindestens 4,5 : 1, große Schrift 3 : 1. Gemessen in allen Breiten.
+Flächen sind einfarbig, ohne Verlauf, Schatten oder Glaseffekt. Kontrast mindestens 4,5 : 1, große Schrift 3 : 1. Alle Werte stehen in `quelle/css/10-grund.css`.
 
 ## Schrift
-Fraunces Italic für alles, was spricht, mit den schlichten Formen von b, d, h, k, l, v, w und &, damit Namen auf Anhieb lesbar sind. Die geschwungenen Formen stehen nur in den beiden großen Namen im Titelbild. Instrument Sans für alles, was erklärt. Beide liegen auf der Website, Lizenzen in HERKUNFT.md. ♯, ♭ und ⅓ fehlen in den Schriftdateien.
+Saira für Titel und Namen, weil sie der Schrift auf den Hüllen ähnelt. Asap für alles andere. Großbuchstaben nur im Titelbild. Beide liegen auf der Website, Lizenzen in HERKUNFT.md.
 
 ## Form
-Große Schrift hinter freigestellten Menschen und Instrumenten. Dünne Linien statt Kästen. Runde Knöpfe, kaum gerundete Bilder. Über Überschriften steht `//`, das Zeichen für eine kurze Pause in der Notenschrift.
-
-## Besondere Stellen
-- **Jedes Konzert ein Ton:** alle Konzerte als Tabulatur, je Jahr ein Takt. Beginnt beim neuesten Jahr und lässt sich abspielen.
-- **Leg eine Platte auf:** CDs als Fächer, darunter der Plattenspieler. Eine Hörprobe spielt über alle drei Welten weiter.
-- **Ladet uns ein:** ein breites Band in heller Bronze, die einzige helle Fläche bei ChamberJazz. Es richtet sich an Veranstalter.
-- **Cover-Wand:** auf dem Handy zwei Spalten und zuerst neun Cover, der Rest auf Knopfdruck.
+- Überschrift links, Inhalt rechts, auf dem Handy untereinander. Alles steht an denselben zwei Linien.
+- Fotos bleiben, wie sie aufgenommen wurden, rechteckig und mit dem Namen des Fotografen.
+- Linien nur in echten Listen. Ein Knopf nur für das, was man wirklich tun soll, sonst unterstrichene Links.
+- Überschriften nennen, was kommt: „Konzerte“, „CDs“, „Kontakt“.
 
 ## Bewegung und Ton
-- Eine Saite schwingt, wenn man sie berührt. Sonst bewegt sich nichts von allein.
-- Je Ansicht höchstens zwei besondere Momente: Saiten, Plattenspieler, Klangbild, Gartentor.
-- „Bewegung reduzieren“ schaltet das alles ab. Der Inhalt bleibt vollständig.
-- Ton gibt es erst nach einem Klick.
+- Die Welten gleiten zur Seite, wie im Prototyp.
+- Bei einer Hörprobe rutscht die CD aus der Hülle und dreht sich, solange sie spielt. Sie spielt über alle drei Welten weiter.
+- Sonst bewegt sich nichts. „Bewegung reduzieren“ schaltet auch das ab.
 
 ## Was es nicht sein soll
-Kein Baukasten mit Kacheln, keine Notenschlüssel-Deko, kein Laden mit Warenkorb. Keine Menschen, die nicht zusammen fotografiert wurden, in einem Bild.
+Kitschig oder austauschbar. Eine frühere Fassung war beides, deshalb diese Liste:
+- keine Kursivschrift mit Serifen auf Creme, kein Orange als Lichtschein, keine freigestellten Menschen vor Farbverläufen
+- keine kleine Zeile über jeder Überschrift, kein `//`, keine Ketten mit Mittelpunkten, keine Pfeile an Links
+- keine Überschriften, die wie ein Sinnspruch klingen, keine Dreierreihen, keine Werbesprache
+- keine Spielereien wie klingende Saiten, Plattenspieler oder Gartentor
+- keine Kacheln mit Symbolen, keine Notenschlüssel, kein Warenkorb
+- keine Menschen in einem Bild, die nicht zusammen fotografiert wurden

@@ -1,96 +1,75 @@
-/* Bestellzettel, als Seite und als Fenster */
-.bestellzettel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,3.4vw,56px) clamp(28px,5vw,88px);align-items:start}
+/* CD bestellen, als Seite und als Fenster */
+.bestellzettel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,3vw,40px) clamp(28px,7vw,112px);align-items:start}
 .bestellzettel header{grid-column:1}
-.bestellzettel h1{font-size:clamp(2.2rem,1.3rem + 3vw,4.2rem);line-height:1;letter-spacing:-.022em}
-.gesperrt{max-width:60ch;margin-top:1.3em;padding:.85em 1.15em;border-radius:12px;background:var(--saite-hell);color:#24170C}
-.bestell-text{grid-column:1}
-.bestell-text>p{margin-top:1em;max-width:60ch}
-.bestellweg{counter-reset:weg;display:grid;gap:18px;margin-bottom:28px}
-.bestellweg li{counter-increment:weg;position:relative;padding-left:54px;max-width:58ch}
-.bestellweg li::before{content:counter(weg);position:absolute;left:0;top:-.12em;width:34px;text-align:center;font:italic 400 2.3rem/1 var(--titel);color:var(--akzent)}
-.bestellweg b{color:var(--schrift)}
+.gesperrt{max-width:36em;margin-top:1.1em}
+.gesperrt b,.bestellweg b{font-weight:600;color:var(--schrift)}
+.bestell-text{grid-column:1;max-width:38em}
+.bestellweg{counter-reset:weg;display:grid;gap:1em;margin-bottom:1.7em}
+.bestellweg li{counter-increment:weg;position:relative;padding-left:2.2rem}
+.bestellweg li::before{content:counter(weg);position:absolute;left:0;top:-.14em;font:500 1.45rem/1.4 var(--titel);color:var(--akzent)}
 .mitteilung{grid-column:2;grid-row:1/4}
-.mitteilung img{width:100%;height:auto;background:#fff;border-radius:3px;box-shadow:0 14px 34px -14px rgba(50,38,18,.45)}
-.mitteilung figcaption a{display:inline-flex;align-items:center;min-height:44px;color:var(--schrift)}
-.bestellcds{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:0 clamp(28px,5vw,88px)}
-.bestellcds li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-top:1.5px solid var(--linie);scroll-margin-top:110px}
-.bestellcds img{width:72px;height:72px;object-fit:cover;border-radius:3px}
-.bestellcds h2{font-size:1.45rem;line-height:1.1;letter-spacing:-.01em}
-.bestellcds li:target{background:linear-gradient(90deg,transparent,rgba(226,168,92,.28) 12% 88%,transparent)}
+.mitteilung img{width:100%;height:auto;background:#fff}
+.mitteilung figcaption a{display:inline-flex;align-items:center;min-height:44px;margin-right:1.2em;color:var(--schrift)}
+.bestellcds{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:30px clamp(28px,7vw,112px);margin-top:clamp(10px,2vw,28px)}
+.bestellcds li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px 20px;align-items:center;scroll-margin-top:110px}
+.bestellcds img{width:96px;height:96px;object-fit:cover}
+.bestellcds h2{font-size:1.4rem}
+.bestellcds p+p{margin-top:.2em}
+.bestellcds li:target{outline:2px solid var(--akzent);outline-offset:10px}
 .bestellzettel>.klein{grid-column:1/-1}
 .bestellzettel.eine .bestellcds{grid-column:1}
-.eine .bestellcds li{grid-template-columns:72px minmax(0,1fr)}
-.eine .bestellcds .knopf{grid-column:1/-1}
+.eine .bestellcds li{grid-template-columns:96px minmax(0,1fr)}
+.eine .bestellcds .knopf{grid-column:1/-1;justify-self:start}
 @media (max-width:900px){
   .bestellzettel{grid-template-columns:minmax(0,1fr)}
   .mitteilung{grid-column:1;grid-row:auto;max-width:595px}
 }
-@media (max-width:560px){.bestellcds li{grid-template-columns:72px minmax(0,1fr)}.bestellcds .knopf{grid-column:1/-1}}
+@media (max-width:560px){.bestellcds li{grid-template-columns:96px minmax(0,1fr)}.bestellcds .knopf{grid-column:1/-1;justify-self:start}}
 
-dialog.zettel{position:fixed;inset:auto 0 0;margin:auto auto 0;width:min(1120px,100vw);max-width:100vw;max-height:calc(100dvh - 26px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px 18px 0 0;--seite:clamp(20px,4.4vw,64px);padding:0 var(--seite) calc(clamp(24px,4vw,48px) + env(safe-area-inset-bottom));background:var(--hell);color:var(--fliess);box-shadow:0 -20px 80px rgba(0,0,0,.4)}
-dialog.zettel .bestellzettel{row-gap:26px}
-dialog.zettel h1{font-size:clamp(2rem,1.4rem + 1.5vw,2.75rem)}
-dialog.zettel .bestellweg{gap:12px;margin-bottom:20px}
-dialog.zettel::backdrop{background:rgba(18,14,8,.62);animation:hell .3s both}
-@media (min-width:1000px) and (min-height:760px){dialog.zettel{inset:0;margin:auto;height:fit-content;border-radius:18px}}
-.leiste{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 calc(-1*var(--seite)) 16px;padding:12px calc(var(--seite) - 6px) 12px var(--seite);background:var(--hell)}
-.leiste::after{content:"";position:absolute;inset:100% 0 auto;height:14px;background:linear-gradient(var(--hell),rgba(250,246,239,0));pointer-events:none}
-.leiste .zeile{margin:0}
-.leiste .zu{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--knopf);color:var(--knopf-schrift)}
-.leiste .zu .sym{width:24px;height:24px}
-.lichtbild::backdrop{animation:hell .3s both}
-.lichtbild.geht-zu::backdrop{opacity:0;transition:opacity .25s}
-.lichtbild.geht-zu :is(p,button){opacity:0}
-@keyframes hell{from{opacity:0}}
+dialog.zettel{position:fixed;inset:auto 0 0;margin:auto auto 0;width:min(1120px,100vw);max-width:100vw;max-height:calc(100dvh - 26px);overflow:auto;overscroll-behavior:contain;border:0;--seite:clamp(20px,4.4vw,56px);padding:0 var(--seite) calc(clamp(24px,4vw,48px) + env(safe-area-inset-bottom));background:var(--hell);color:var(--fliess)}
+dialog.zettel::backdrop{background:rgba(15,17,19,.72);animation:hell .3s both}
+@media (min-width:1000px) and (min-height:760px){dialog.zettel{inset:0;margin:auto;height:fit-content}}
+.leiste{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 calc(-1*var(--seite)) 20px;padding:14px calc(var(--seite) - 12px) 14px var(--seite);background:var(--hell)}
+.leiste h1{font-size:clamp(1.75rem,1.35rem + 1.25vw,2.5rem)}
+.leiste .zu{flex:none;display:grid;place-items:center;width:48px;height:48px;color:var(--schrift)}
+.leiste .zu .sym{width:28px;height:28px}
+.leiste+.bestellzettel header:empty{display:none}
 
-/* Rückmeldung am Knopf */
-[data-meldung]{position:relative}
-[data-meldung]::after{content:attr(data-meldung);position:absolute;left:100%;top:50%;margin-left:10px;transform:translateY(-50%);white-space:nowrap;padding:.4em .9em;border-radius:999px;background:var(--knopf);color:var(--knopf-schrift);font:600 .92rem/1.2 var(--text);letter-spacing:0;text-decoration:none;animation:herein .35s var(--aus)}
-[data-lage="oben"]::after{left:auto;right:0;top:auto;bottom:100%;margin:0 0 6px;transform:none}
-@keyframes herein{from{opacity:0;transform:translate(-12px,-50%)}}
-
-/* Schlichte Seiten */
+/* Schlichte Seiten: Rechtliches, Hilfe, nicht gefunden */
 .schlicht{background:var(--grund);display:flex;flex-direction:column}
-.schlicht>main{flex:1;padding:clamp(120px,15vw,190px) var(--rand) var(--luft)}
-.schlicht .text{max-width:720px;margin-inline:auto}
-.schlicht .text h1{font-size:clamp(2.7rem,1.6rem + 4.4vw,5rem);line-height:1;letter-spacing:-.026em;margin-bottom:.6em;hyphens:auto;overflow-wrap:break-word}
-.schlicht .text h2{font-size:clamp(1.6rem,1.3rem + 1.1vw,2.2rem);line-height:1.12;letter-spacing:-.012em;margin:1.9em 0 .5em}
-.schlicht .text h3{margin:1.6em 0 .4em}
-.schlicht .text p+p{margin-top:.9em}
-.schlicht .text a{color:var(--schrift);text-decoration-color:var(--saite);text-underline-offset:.2em}
-.schlicht .text a.knopf{color:var(--knopf-schrift)}
-.schlicht .text a.knopf.leise{color:var(--schrift)}
-.formular{border-block:1.5px solid var(--linie);margin:1em 0;padding:8px 0}
-.formular li{padding:.5em 0}
-.bestellung .bestellzettel{max-width:1240px;margin-inline:auto}
+.schlicht>main{flex:1;padding:clamp(124px,12vw,168px) max(var(--rand),calc((100vw - var(--breit))/2)) var(--luft)}
+.schlicht .text{max-width:44em}
+.schlicht .text h1{font-size:clamp(2rem,1.3rem + 2.4vw,3.4rem);margin-bottom:.8em;hyphens:auto}
+.schlicht .text h2{font-size:clamp(1.35rem,1.25rem + .4vw,1.6rem);margin:1.9em 0 .4em}
+.schlicht .text h3{font-size:1.2rem;margin:1.5em 0 .3em}
+.schlicht .text p a{color:var(--schrift)}
+.formular{margin:1em 0}
+.formular li{padding:.4em 0}
+.schlicht>.fuss{border-top:1px solid var(--linie)}
 
-/* Gerissene Saite */
-.gerissen>main{position:relative;display:flex;flex-direction:column;justify-content:center;overflow:clip}
-.saitenriss,.saitenende{position:absolute;left:0;top:clamp(90px,14vh,150px);width:100%;height:clamp(150px,30vh,300px)}
-.saitenriss path,.saitenende path{fill:none;stroke:var(--saite);stroke-linecap:round;vector-effect:non-scaling-stroke}
-.saitenriss path{stroke-width:var(--d)}
-.saitenende path{stroke-width:2}
-.gerissen .text{padding-top:clamp(150px,30vh,300px)}
-@media (prefers-reduced-motion:no-preference){.saitenende path{transform-origin:0 58%;animation:wippen 2.6s cubic-bezier(.3,.1,.3,1) both}.saitenende path+path{transform-origin:100% 58%;animation-delay:.05s}@keyframes wippen{0%{transform:rotate(-5deg)}18%{transform:rotate(4deg)}36%{transform:rotate(-2.6deg)}56%{transform:rotate(1.5deg)}76%{transform:rotate(-.7deg)}}}
-
-/* Seite für die Profil-Links */
-.links>main{display:grid;justify-items:center;align-content:start;gap:26px;padding-top:clamp(36px,7vh,80px);padding-bottom:56px}
-.linkkarte{text-align:center}
-.linkbild{display:block;width:172px;height:172px;margin:0 auto 18px;border-radius:50%;overflow:hidden}
-.linkbild img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.links h1{font-size:2.7rem;line-height:1.05;letter-spacing:-.022em}
-.linkliste{width:min(100%,470px);display:grid;gap:10px}
-.linkzeile{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;align-items:center;gap:16px;min-height:68px;padding:10px 20px;border-radius:14px;background:var(--hell);text-decoration:none;color:var(--schrift);box-shadow:0 1px 0 var(--linie);transition:transform .4s var(--feder),background-color .25s}
+/* Seite für die Profil-Links bei Instagram und Co. */
+.links>main{display:grid;justify-items:center;align-content:start;gap:22px;padding-top:0;padding-bottom:56px}
+.linkkarte{width:min(100%,440px)}
+.linkbild{display:block;margin-bottom:18px}
+.linkbild img{width:100%;height:min(52svh,400px);object-fit:cover;object-position:50% 14%}
+.links h1{font-size:2.2rem;text-transform:uppercase}
+.links h1+p{font:500 1.25rem/1.3 var(--titel);color:var(--akzent)}
+.linkliste{width:min(100%,440px)}
+.linkliste li+li{border-top:1px solid var(--linie)}
+.linkzeile{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:18px;min-height:64px;padding:8px 0;text-decoration:none;color:var(--schrift)}
+.linkzeile>span:only-child{grid-column:1/-1}
 .linkzeile>svg:first-child{width:26px;height:26px;color:#000} /* Zeichen der Plattformen nur in Schwarz oder Weiß, so wollen es die Anbieter */
-.linkzeile>.sym:first-child{color:var(--akzent)}
-.linkzeile>.sym:last-child{width:22px;height:22px;color:var(--akzent)}
 .linkzeile b,.linkzeile small{display:block;line-height:1.35}
-.linkzeile small{font-size:.9rem;color:var(--leise)}
-.linkzeile.neu{grid-template-columns:96px minmax(0,1fr);padding:10px}
-.linkzeile.neu>img{width:96px;height:96px;border-radius:8px;object-fit:cover}
+.linkzeile b{font-weight:600}
+.linkzeile small{font-size:.94rem;color:var(--leise)}
+.linkzeile.neu{grid-template-columns:104px minmax(0,1fr);padding:14px 0}
+.linkzeile.neu>img{width:104px;height:104px;object-fit:cover}
 .linkzeile.neu .abzeichen{width:auto;height:34px;margin-top:8px}
-@media (hover:hover){.linkzeile:hover{transform:translateY(-2px);background:#fff}}
+@media (hover:hover){.linkzeile:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}}
 
 /* Ohne JavaScript: Knöpfe, die dann nichts tun, verschwinden. Hörproben haben dafür die Abspielleiste des Browsers. */
-html:not(.js) :is(.probe-knopf,.zupfen,[data-archiv],.archiv-info,.kopieren,[data-kopieren-von],.neu .chips,[data-mehr]){display:none}
-html:not(.js) .probe{cursor:default}
+html:not(.js) :is([data-kopieren],[data-kopieren-von],.auswahl-reihe,[data-mehr],.probe .sym){display:none}
+html:not(.js) .wand .spaeter{display:block}
+html:not(.js) :is(.probe,.huelle,.bildknopf){cursor:default}
+html:not(.js) .probe{grid-template-columns:minmax(0,1fr) auto}
+html:not(.js) .probe-titel{grid-column:1}

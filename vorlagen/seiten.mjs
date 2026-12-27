@@ -1,7 +1,8 @@
 // Setzt alle Seiten zusammen. Liefert { "pfad/datei.html": "Inhalt" }.
-import { h, pfad, liste, bild, marke, symbol, extern, istLink, kennung, datum, heute, zahlwort } from "./hilfen.mjs";
+import { h, pfad, liste, bild, marke, extern, istLink, kennung, datum, heute, zahlwort } from "./hilfen.mjs";
 import { weltseite, schlicht } from "./rahmen.mjs";
-import { kuenstlerwelt, plattendaten, proben } from "./kuenstler.mjs";
+import { kuenstlerwelt } from "./kuenstler.mjs";
+import { plattendaten, proben } from "./cds.mjs";
 import { chamberjazzwelt } from "./chamberjazz.mjs";
 import { socialwelt } from "./social.mjs";
 import { impressum, bestellen, widerruf, datenschutz, HOSTER } from "./recht.mjs";
@@ -52,50 +53,48 @@ export function seiten(inhalte, opt) {
   const fertig = {
     "index.html": weltseite({
       welt: "kuenstler", opt, daten, inhalt: kuenstlerwelt(inhalte, mit),
-      titel: `${kontakt.name} · ${k.zeile}`, beschreibung: `${k.untertitel} Konzerttermine, ${zahlwort(liste(cds.cds).length)} CDs${liste(cds.cds).some((c) => proben(c).length) ? " mit Hörproben" : ""} und Kontakt für Anfragen.`,
+      titel: `${kontakt.name}, ${k.zeile}`, beschreibung: `${k.untertitel} Konzerttermine, ${zahlwort(liste(cds.cds).length)} CDs${liste(cds.cds).some((c) => proben(c).length) ? " mit Hörproben" : ""} und Kontakt für Anfragen.`,
       extra: schema({ "@context": "https://schema.org", "@graph": [person, ...konzerte, ...alben(() => true)] }),
     }),
     "chamberjazz/index.html": weltseite({
       welt: "chamberjazz", opt, daten, inhalt: chamberjazzwelt(inhalte, mit), bild: "vorschau-chamberjazz.jpg",
-      titel: "ChamberJazz · Kammermusikalischer Jazz aus Bottrop", beschreibung: cj.untertitel,
+      titel: "ChamberJazz, kammermusikalischer Jazz aus Bottrop", beschreibung: cj.untertitel,
       extra: schema({ "@context": "https://schema.org", "@graph": [ensemble, ...alben((c) => c.art === "ChamberJazz")] }),
     }),
     "social/index.html": weltseite({
       welt: "social", opt, daten, inhalt: socialwelt(inhalte, mit), bild: "vorschau-social.jpg",
-      titel: `Neue Musik und Videos · ${kontakt.name}`, beschreibung: `Alle Veröffentlichungen, Videos und Profile von ${kontakt.name}, dazu das Nebenprojekt Garden Gates.`,
+      titel: `Neue Musik und Videos von ${kontakt.name}`, beschreibung: `Alle Veröffentlichungen, Videos und Profile von ${kontakt.name}, dazu das Nebenprojekt Garden Gates.`,
     }),
   };
 
-  const recht = (titel, adresse, inhalt) => schlicht({ titel: `${titel} · ${kontakt.name}`, beschreibung: `${titel} der Website von ${kontakt.name}`, adresse, opt, kontakt, inhalt: `<article class="text"><h1>${titel}</h1>${inhalt}</article>` });
+  const recht = (titel, adresse, inhalt) => schlicht({ titel: `${titel}, ${kontakt.name}`, beschreibung: `${titel} der Website von ${kontakt.name}`, adresse, opt, kontakt, inhalt: `<article class="text"><h1>${titel}</h1>${inhalt}</article>` });
   fertig["impressum.html"] = recht("Impressum", "impressum.html", impressum(kontakt));
-  fertig["bestellen/index.html"] = schlicht({ klasse: "bestellung", adresse: "bestellen/", opt, kontakt, titel: `CD bestellen · ${kontakt.name}`, beschreibung: `CDs von ${kontakt.name} und ChamberJazz direkt per E-Mail bestellen.`, inhalt: bestellen(kontakt, cds) });
+  fertig["bestellen/index.html"] = schlicht({ klasse: "bestellung", adresse: "bestellen/", opt, kontakt, titel: `CD bestellen bei ${kontakt.name}`, beschreibung: `CDs von ${kontakt.name} und ChamberJazz direkt per E-Mail bestellen.`, inhalt: bestellen(kontakt, cds) });
   fertig["widerruf.html"] = recht("Widerruf", "widerruf.html", widerruf(kontakt, cds));
   fertig["datenschutz.html"] = recht("Datenschutzerklärung", "datenschutz.html", datenschutz(kontakt, opt.netlify ? HOSTER.netlify : HOSTER.github));
 
-  fertig["bearbeiten/hilfe/index.html"] = schlicht({ klasse: "hilfe", adresse: "bearbeiten/hilfe/", opt, kontakt, titel: "Hilfe · So änderst du deine Website", beschreibung: "Anleitung für die Bearbeitungsseite.", inhalt: hilfe(inhalte), extra: HILFE_KOPF() });
+  fertig["bearbeiten/hilfe/index.html"] = schlicht({ klasse: "hilfe", adresse: "bearbeiten/hilfe/", opt, kontakt, titel: "Hilfe: So änderst du deine Website", beschreibung: "Anleitung für die Bearbeitungsseite.", inhalt: hilfe(inhalte), extra: HILFE_KOPF() });
 
   // Eine Seite für die Profil-Links bei Instagram, TikTok und Co.
   const ziel = kommend[0], neuestes = neu.find((v) => v.datum <= tag) || neu[0];
   fertig["links/index.html"] = schlicht({
     klasse: "links", adresse: "links/", opt, kontakt, navigation: false, sperren: false, nachweis: "Foto: Bettina Steinacker",
-    titel: `${kontakt.name} · Musik und Links`, beschreibung: `${kontakt.name}, ${k.zeile}. Musik, Videos und Social Media auf einen Blick.`,
+    titel: `${kontakt.name}, Musik und Links`, beschreibung: `${kontakt.name}, ${k.zeile}. Musik, Videos und Social Media auf einen Blick.`,
     inhalt: `<div class="linkkarte">
-  <a class="linkbild" href="${pfad("")}">${bild("/bilder/start/georg-stehend.webp", { alt: `${kontakt.name} mit Gitarre`, sizes: "320px", sofort: true })}</a>
+  <a class="linkbild" href="${pfad("")}">${bild("/bilder/kuenstler/portraet.webp", { alt: `${kontakt.name} mit Gitarre`, sizes: "320px", sofort: true })}</a>
   <h1>${h(kontakt.name)}</h1><p>${h(k.zeile)}</p>
 </div>
 <ul class="linkliste">
 ${neuestes ? `<li>${extern(neuestes.link, "linkzeile neu", `${bild(neuestes.bild, { sizes: "96px" })}<span><small>Neu</small><b>${h(neuestes.titel)}</b><img class="abzeichen" src="${pfad("bilder/apple-music.svg")}" alt="Auf Apple Music anhören" width="140" height="40"></span>`)}</li>` : ""}
-${ziel ? `<li><a class="linkzeile" href="${pfad("")}#konzerte">${symbol("kalender")}<span><small>Nächstes Konzert</small><b>${ziel.d.tag}. ${ziel.d.monatName} ${ziel.d.jahr}, ${h(ziel.ort)}</b></span>${symbol("pfeil")}</a></li>` : ""}
-${[...liste(kontakt.plattformen), { name: "Garden Gates", info: "Ruhige Akustikgitarre", link: musik.gardengates_link, symbol: "Spotify" }].filter((p) => istLink(p.link)).map((p) => `<li>${extern(p.link, "linkzeile", `${marke(p.symbol || p.name)}<span><b>${h(p.name)}</b><small>${h(p.info)}</small></span>${symbol("hinaus")}`)}</li>`).join("\n")}
-<li><a class="linkzeile" href="${pfad("")}">${symbol("faecher")}<span><b>Website</b><small>Konzerte, Platten, ChamberJazz</small></span>${symbol("pfeil")}</a></li>
+${ziel ? `<li><a class="linkzeile" href="${pfad("")}#konzerte"><span><small>Nächstes Konzert</small><b>${ziel.d.lang}, ${h(ziel.ort)}</b></span></a></li>` : ""}
+${[...liste(kontakt.plattformen), { name: "Garden Gates", info: "Ruhige Akustikgitarre", link: musik.gardengates_link, symbol: "Spotify" }].filter((p) => istLink(p.link)).map((p) => `<li>${extern(p.link, "linkzeile", `${marke(p.symbol || p.name)}<span><b>${h(p.name)}</b><small>${h(p.info)}</small></span>`)}</li>`).join("\n")}
+<li><a class="linkzeile" href="${pfad("")}"><span><b>Website</b><small>Konzerte, CDs, ChamberJazz</small></span></a></li>
 </ul>`,
   });
 
   fertig["404.html"] = schlicht({
-    klasse: "gerissen", adresse: "404.html", opt, kontakt, titel: `Seite nicht gefunden · ${kontakt.name}`, beschreibung: "Diese Seite gibt es nicht.",
-    inhalt: `<svg class="saitenriss" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">${[30, 70, 110, 190, 230].map((y, i) => `<path d="M0 ${y}H1200" style="--d:${2.6 - i * 0.35}"/>`).join("")}</svg>
-<svg class="saitenende" viewBox="0 0 1200 260" aria-hidden="true"><path d="M0 150H410C470 150 492 120 480 92S430 70 428 104 470 150 512 126"/><path d="M1200 150H820C760 150 744 186 762 206S812 214 806 184 766 160 740 178"/></svg>
-<article class="text"><h1>Da ist eine Saite gerissen.</h1><p>Diese Seite gibt es nicht oder nicht mehr. Vielleicht ist sie umgezogen.</p><p class="knoepfe"><a class="knopf" href="${pfad("")}">Zur Startseite</a><a class="knopf leise" href="${pfad("")}#konzerte">Konzerte</a><a class="knopf leise" href="${pfad("chamberjazz/")}">ChamberJazz</a></p></article>`,
+    klasse: "recht", adresse: "404.html", opt, kontakt, titel: `Seite nicht gefunden, ${kontakt.name}`, beschreibung: "Diese Seite gibt es nicht.",
+    inhalt: `<article class="text"><h1>Seite nicht gefunden</h1><p>Diese Seite gibt es nicht oder nicht mehr.</p><p class="verweise"><a href="${pfad("")}">Startseite</a><a href="${pfad("")}#konzerte">Konzerte</a><a href="${pfad("chamberjazz/")}">ChamberJazz</a></p></article>`,
   });
 
   // --- Kalender ---

@@ -5,10 +5,9 @@ const knopfMit = (klasse, name, zeichen) => { const k = machen("button", klasse)
 
 // --- Bilder: Das große Bild wächst aus dem kleinen heraus und geht dorthin zurück ---
 beleben.push((welt) => {
-  const streifen = $(".streifen", welt);
-  if (!streifen) return;
-  ziehbar(streifen);
-  const alle = $$(".bildknopf", streifen);
+  const fotos = $(".fotos", welt);
+  if (!fotos) return;
+  const alle = $$(".bildknopf", fotos);
   let d, bild, text, nr = 0;
   function baue() {
     d = machen("dialog", "lichtbild");
@@ -22,7 +21,7 @@ beleben.push((welt) => {
     d.addEventListener("keydown", (e) => { const r = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (r) { e.preventDefault(); gehe(r); } });
     let x0 = null, y0 = 0;
     d.addEventListener("touchstart", (e) => { x0 = e.touches.length === 1 && !(visualViewport?.scale > 1.05) ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
-    d.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { e.preventDefault(); gehe(dx < 0 ? 1 : -1); } else if (dy > 80 && dy > Math.abs(dx) * 1.4) { e.preventDefault(); schliesse(); } });
+    d.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (e.cancelable) e.preventDefault(); gehe(dx < 0 ? 1 : -1); } else if (dy > 80 && dy > Math.abs(dx) * 1.4) { if (e.cancelable) e.preventDefault(); schliesse(); } });
   }
   function zeige(i) {
     nr = (i + alle.length) % alle.length;
@@ -39,7 +38,7 @@ beleben.push((welt) => {
     const klein = { transform: `translate(${k.left + k.width / 2 - g.left - g.width / 2}px,${k.top + k.height / 2 - g.top - g.height / 2}px) scale(${k.width / g.width})` }, gross = { transform: "none" };
     return bild.animate(umgekehrt ? [gross, klein] : [klein, gross], { duration: umgekehrt ? 280 : 440, easing: AN, fill: "both" });
   };
-  function gehe(r) { zeige(nr + r); alle[nr].scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" }); if (!ruhig()) bild.animate([{ transform: `translateX(${r * 70}px)`, opacity: 0.2 }, { transform: "none", opacity: 1 }], { duration: 320, easing: AN }); }
+  function gehe(r) { zeige(nr + r); alle[nr].scrollIntoView({ block: "nearest", behavior: "instant" }); if (!ruhig()) bild.animate([{ transform: `translateX(${r * 70}px)`, opacity: 0.2 }, { transform: "none", opacity: 1 }], { duration: 320, easing: AN }); }
   function schliesse() {
     bild.getAnimations().forEach((a) => a.cancel());
     const a = vonNach(true);
@@ -47,7 +46,7 @@ beleben.push((welt) => {
     const ende = () => { d.classList.remove("geht-zu"); d.close(); a?.cancel(); alle[nr].focus({ preventScroll: true }); };
     a ? (a.onfinish = ende) : ende();
   }
-  streifen.addEventListener("click", (e) => {
+  fotos.addEventListener("click", (e) => {
     const k = e.target.closest(".bildknopf");
     if (!k) return;
     if (!d) baue();
@@ -75,11 +74,11 @@ document.addEventListener("click", async (e) => {
   const inhalt = document.importNode(zettelText, true), eine = a.hash && $(`.bestellcds #${CSS.escape(a.hash.slice(1))}`, inhalt);
   if (eine) { for (const li of $$(".bestellcds li", inhalt)) if (li !== eine) li.remove(); inhalt.classList.add("eine"); }
   const leiste = machen("div", "leiste"); // bleibt beim Rollen oben stehen, damit der Knopf nichts verdeckt
-  leiste.append($(".zeile", inhalt), knopfMit("zu", "Schließen", kreuz));
+  leiste.append($("h1", inhalt), knopfMit("zu", "Schließen", kreuz));
   zettel.replaceChildren(leiste, inhalt);
   zettel.showModal();
   zettel.scrollTop = 0;
-  if (!ruhig()) zettel.animate([{ transform: "translateY(60px) rotate(1.2deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 460, easing: AN });
+  if (!ruhig()) zettel.animate([{ transform: "translateY(40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 460, easing: AN });
 });
 function zuklappen() {
   if (ruhig()) return zettel.close();

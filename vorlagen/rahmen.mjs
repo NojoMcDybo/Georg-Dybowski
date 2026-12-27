@@ -4,10 +4,13 @@ import { h, pfad, symbol, heute } from "./hilfen.mjs";
 // Die drei Welten aus dem Prototyp, von links nach rechts. Jede ist eine echte Seite mit eigener Adresse;
 // quelle/js/20-welten.js holt die Nachbarn dazu und schiebt sie nebeneinander.
 export const WELTEN = [
-  { id: "chamberjazz", pfad: "chamberjazz/", name: "ChamberJazz", farbe: "#21170F", punkte: [["klang", "Klang"], ["musiker", "Musiker"], ["cj-platten", "Platten"], ["bilder", "Bilder"]] },
-  { id: "kuenstler", pfad: "", name: "Der Künstler", farbe: "#F2EADC", punkte: [["konzerte", "Konzerte"], ["platten", "Platten"], ["ueber", "Über mich"], ["kontakt", "Kontakt"]] },
-  { id: "social", pfad: "social/", name: "Social", farbe: "#12160E", punkte: [["neu", "Neu"], ["videos", "Videos"], ["garden-gates", "Garden Gates"], ["folgen", "Folgen"]] },
+  { id: "chamberjazz", pfad: "chamberjazz/", name: "ChamberJazz", farbe: "#4F3B30", punkte: [["klang", "Ensemble"], ["musiker", "Musiker"], ["cj-platten", "CDs"], ["bilder", "Fotos"]] },
+  { id: "kuenstler", pfad: "", name: "Der Künstler", farbe: "#E6E9ED", punkte: [["konzerte", "Konzerte"], ["platten", "CDs"], ["ueber", "Über mich"], ["kontakt", "Kontakt"]] },
+  { id: "social", pfad: "social/", name: "Social", farbe: "#27455C", punkte: [["folgen", "Profile"], ["neu", "Neue Musik"], ["videos", "Videos"], ["garden-gates", "Garden Gates"]] },
 ];
+
+// Am Ende jeder Welt: die Türen zu den Nachbarn, in deren Farbe
+export const nachbarn = (links, rechts) => `<nav class="nachbarn" aria-label="Weiter zu den anderen Welten">${[[links, "l"], [rechts, "r"]].filter(([z]) => z).map(([[name, wohin, text], seite]) => `<a class="tuer tuer-${seite}" href="${pfad(wohin)}"><b>${h(name)}</b><span>${h(text)}</span></a>`).join("")}</nav>`;
 
 export const fuss = (kontakt, nachweis = "") => `<footer class="fuss">
   <span>© ${heute().slice(0, 4)} ${h(kontakt.name)}</span>
@@ -53,7 +56,7 @@ const pille = (aktiv) => `<nav class="pille" aria-label="Die drei Welten">
 // Eine der drei Welten
 export function weltseite({ welt, titel, beschreibung, inhalt, opt, daten = "", extra = "", bild }) {
   const nr = WELTEN.findIndex((w) => w.id === welt), w = WELTEN[nr];
-  const rand = (ziel, seite) => (WELTEN[ziel] ? `<a class="rand rand-${seite}" href="${pfad(WELTEN[ziel].pfad)}" tabindex="-1" aria-hidden="true"><svg><path/></svg><span></span></a>` : `<a class="rand rand-${seite}" href="${pfad("")}" tabindex="-1" aria-hidden="true" hidden><svg><path/></svg><span></span></a>`);
+  const rand = (ziel, seite) => `<a class="rand rand-${seite}" href="${pfad(WELTEN[ziel]?.pfad ?? "")}" tabindex="-1" aria-hidden="true"${WELTEN[ziel] ? "" : " hidden"}><i></i><span></span></a>`;
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -72,12 +75,12 @@ ${inhalt}
 </main>
 ${rand(nr - 1, "l")}
 ${rand(nr + 1, "r")}
-<aside class="spieler" aria-label="Plattenspieler" hidden>
-  <button class="spieler-platte" type="button" aria-label="Zum Plattenspieler"><span class="scheibe"><img alt="" width="64" height="64"></span></button>
+<aside class="spieler" aria-label="Hörprobe" hidden>
+  <button class="spieler-cd" type="button" aria-label="Zur CD"><img alt="" width="56" height="56"></button>
   <p class="spieler-text"><b></b><span></span></p>
   <button class="spieler-knopf" type="button" data-tun="wechseln" aria-label="Pause">${symbol("pause")}${symbol("spielen")}</button>
   <button class="spieler-knopf" type="button" data-tun="weiter" aria-label="Nächstes Stück">${symbol("weiter")}</button>
-  <button class="spieler-knopf" type="button" data-tun="aus" aria-label="Platte abnehmen">${symbol("schliessen")}</button>
+  <button class="spieler-knopf" type="button" data-tun="aus" aria-label="Hörprobe beenden">${symbol("schliessen")}</button>
   <span class="spieler-strich" aria-hidden="true"></span>
 </aside>
 ${daten}

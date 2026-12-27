@@ -1,5 +1,5 @@
 // Rechtliche Seiten. Vor Änderungen docs/PROJEKT.md lesen: Die Belehrung folgt wörtlich dem Gesetz.
-import { h, pfad, liste, bild, symbol, zeile, mailto, kennung } from "./hilfen.mjs";
+import { h, pfad, liste, bild, mailto, kennung } from "./hilfen.mjs";
 
 const mail = (k) => `<a href="${h("mailto:" + k.email)}">${h(k.email)}</a>`;
 const anschrift = (k) => `${h(k.name)}<br>${h(k.strasse)}<br>${h(k.ort)}<br>Deutschland`;
@@ -17,10 +17,10 @@ export const fehltZumBestellen = (k, cds) => {
   const lieferbar = liste(cds.cds).filter((c) => c.lieferbar);
   return [["Telefonnummer", leer(k.telefon)], ["Zahlungsart", leer(cds.zahlung)], ["Versandgebiet", leer(cds.versandgebiet)], ["Verpackung", !cds.verpackung], ["Herausgeber der CDs", lieferbar.length && lieferbar.every(ohneHerausgeber)]].filter(([, fehlt]) => fehlt).map(([name]) => name);
 };
-// Bestellknopf an einer Platte. Solange etwas fehlt, verspricht er nichts.
-export const kaufknopf = (k, cds, c, klasse, zeichen = "") => {
+// Bestellknopf an einer CD. Solange etwas fehlt, verspricht er nichts.
+export const kaufknopf = (k, cds, c) => {
   const geht = !ohneHerausgeber(c) && !fehltZumBestellen(k, cds).length;
-  return c.lieferbar ? `<a class="${klasse}${geht || klasse !== "knopf" ? "" : " leise"}" href="${pfad("bestellen/")}#${kennung(c.titel)}" data-bestellen>${geht ? `${zeichen}CD bestellen` : "Bald bestellbar"} · ${h(cds.preis)}</a>` : `<span class="schild">Ausverkauft</span>`;
+  return c.lieferbar ? `<a${geht ? ' class="knopf leise"' : ""} href="${pfad("bestellen/")}#${kennung(c.titel)}" data-bestellen>${geht ? "CD bestellen" : "Bald bestellbar"}, ${h(cds.preis)}</a>` : "<span>Ausverkauft</span>";
 };
 
 // Bestellzettel. Die amtliche Mitteilung zur Gewährleistung (Durchführungsverordnung (EU) 2025/1960) muss vor der
@@ -29,7 +29,7 @@ const MITTEILUNG = "Gesetzliche Gewährleistung. Mindestens zwei Jahre gesetzlic
 export const bestellen = (k, cds) => {
   const zu = fehltZumBestellen(k, cds).length > 0, cdListe = liste(cds.cds).filter((c) => c.lieferbar), satzende = (t) => h(String(t).trim().replace(/\.$/, ""));
   return `<article class="bestellzettel">
-  <header>${zeile("CD bestellen")}<h1>Direkt von mir, mit der Post zu dir.</h1>${zu ? `<p class="gesperrt"><b>Bald möglich.</b> Bestellungen sind noch nicht freigeschaltet. So werden sie ablaufen:</p>` : ""}</header>
+  <header><h1>CD bestellen</h1>${zu ? `<p class="gesperrt"><b>Bald möglich.</b> Bestellungen sind noch nicht freigeschaltet. So werden sie ablaufen:</p>` : ""}</header>
   <div class="bestell-text">
     <ol class="bestellweg">
       <li><b>Du schickst eine E-Mail.</b> Der Knopf öffnet sie fertig vorbereitet in deinem E-Mail-Programm. Das ist eine unverbindliche Anfrage.</li>
@@ -40,10 +40,10 @@ export const bestellen = (k, cds) => {
     <p>Verkäufer${!zu && cdListe.some((c) => c.herausgeber === "selbst") ? " und Hersteller" : ""} ist ${h(k.name)}, ${h(k.strasse)}, ${h(k.ort)}${k.telefon ? `, Telefon ${h(k.telefon)}` : ""}, E-Mail ${mail(k)}.${!zu && cdListe.some(label) ? " Kommt eine CD von einem anderen Hersteller, steht er bei der CD." : ""}</p>
     <p>Du kannst innerhalb von 14 Tagen widerrufen: <a href="${pfad("widerruf.html")}">Widerrufsbelehrung und Formular</a>. Für die CD und die Musik darauf gilt das gesetzliche Gewährleistungsrecht.</p>
   </div>
-  <figure class="mitteilung"><img src="${pfad("recht/gewaehrleistung.svg")}" alt="${h(MITTEILUNG)}" width="595" height="842"><figcaption><a href="https://europa.eu/youreurope/garantien" target="_blank" rel="noopener noreferrer">europa.eu/youreurope/garantien</a> · <a href="${pfad("recht/gewaehrleistung.pdf")}">Groß ansehen (PDF)</a></figcaption></figure>
+  <figure class="mitteilung"><img src="${pfad("recht/gewaehrleistung.svg")}" alt="${h(MITTEILUNG)}" width="595" height="842"><figcaption><a href="https://europa.eu/youreurope/garantien" target="_blank" rel="noopener noreferrer">europa.eu/youreurope/garantien</a> <a href="${pfad("recht/gewaehrleistung.pdf")}">Groß ansehen (PDF)</a></figcaption></figure>
   <ul class="bestellcds">${cdListe.map((c) => {
     const brief = `Hallo Georg,\n\nich hätte gerne diese CD:\n${c.titel} (${c.mit})\nAnzahl: 1\nPreis: ${cds.preis} ${cds.versandhinweis}\n\nMeine Lieferadresse:\n\n\nViele Grüße\n`;
-    return `<li id="${kennung(c.titel)}">${bild(c.cover, { sizes: "72px" })}<div><h2>${h(c.titel)}</h2><p class="mit">${h(c.mit)} <span class="ganz">· ${h(cds.preis)}</span></p>${label(c) ? `<p class="klein">Hersteller: ${h(label(c))}</p>` : ""}</div>${zu ? "" : ohneHerausgeber(c) ? `<span class="schild">Bald bestellbar</span>` : `<a class="knopf" href="${mailto(k.email, `CD: ${c.titel}`, brief)}">${symbol("brief")}Per E-Mail anfragen</a>`}</li>`;
+    return `<li id="${kennung(c.titel)}">${bild(c.cover, { sizes: "72px" })}<div><h2>${h(c.titel)}</h2><p class="namen">${h(c.mit)}</p><p class="klein">${h(cds.preis)}</p>${label(c) ? `<p class="klein">Hersteller: ${h(label(c))}</p>` : ""}</div>${zu ? "" : ohneHerausgeber(c) ? "<span>Bald bestellbar</span>" : `<a class="knopf" href="${mailto(k.email, `CD: ${c.titel}`, brief)}">Per E-Mail anfragen</a>`}</li>`;
   }).join("\n")}</ul>
   ${zu ? "" : `<p class="klein">Mehrere CDs? Schreib die anderen Titel einfach mit in die E-Mail. Es geht auch ohne Knopf: <a href="${h("mailto:" + k.email)}">${h(k.email)}</a></p>`}
 </article>`;

@@ -11,7 +11,7 @@ backend:
 
 app_title: Website von Georg Dybowski
 logo: { src: /bilder/symbol.svg, show_in_header: true }
-theme: { colors: { accent: { light: "#8A5512", dark: "#B8762A" } } }
+theme: { colors: { accent: { light: "#27455C", dark: "#5088AE" } } }
 media_folder: /statisch/bilder/hochgeladen
 public_folder: /bilder/hochgeladen
 
@@ -41,17 +41,17 @@ singletons:
       - name: termine
         label: Termine
         label_singular: Termin
-        hint: Die Reihenfolge ist egal. Der nächste Termin steht groß auf der Startseite, vergangene wandern von selbst zu den früheren Konzerten.
+        hint: Die Reihenfolge ist egal. Der nächste Termin steht ganz oben auf der Startseite, vergangene wandern von selbst zu den früheren Konzerten.
         widget: list
         required: false
         collapsed: true
         add_to_top: true
-        summary: "{{beginn | date('DD.MM.YYYY')}} · {{titel}}"
+        summary: "{{beginn | date('DD.MM.YYYY')}}, {{titel}}"
         fields:
           - { name: titel, label: Titel, widget: string }
           - { name: beginn, label: Datum und Uhrzeit, widget: datetime, format: "YYYY-MM-DDTHH:mm" }
           - { name: ort, label: Ort, widget: string, hint: "Zum Beispiel: Johanneskirche Köln" }
-          - { name: adresse, label: Adresse, widget: string, required: false, hint: Mit Adresse erscheint ein Knopf für die Anfahrt. }
+          - { name: adresse, label: Adresse, widget: string, required: false, hint: Mit Adresse erscheint ein Link für die Anfahrt. }
           - { name: eintritt, label: Eintritt, widget: string, required: false, hint: "Zum Beispiel: Eintritt frei oder 15 €" }
           - { name: text, label: Beschreibung, widget: text, required: false, hint: "Steht hier oder im Titel ChamberJazz, erscheint das Konzert auch auf der Seite von ChamberJazz." }
           - { name: link, label: Link zu Infos oder Karten, widget: string, required: false, pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
@@ -67,15 +67,16 @@ singletons:
           - name: cds
             label: CDs
             label_singular: CD
-            hint: Die Reihenfolge hier ist die Reihenfolge auf der Website.
+            hint: Die Reihenfolge hier ist die Reihenfolge auf der Website. Am besten steht die neueste CD oben.
             widget: list
             collapsed: true
+            add_to_top: true
             thumbnail: cover
-            summary: "{{titel}} · {{mit}}"
+            summary: "{{titel}}, {{mit}}"
             fields:
               - { name: titel, label: Titel, widget: string }
               - { name: mit, label: Von, widget: string, hint: "Zum Beispiel: Georg Dybowski & Fritz Roppel" }
-              - { name: art, label: Besetzung für die Auswahl, widget: select, options: [ChamberJazz, Solo, Duo, Trio, Quartett], hint: ChamberJazz-Alben erscheinen auch auf der Seite von ChamberJazz. }
+              - { name: art, label: Besetzung, widget: select, options: [ChamberJazz, Solo, Duo, Trio, Quartett], hint: CDs von ChamberJazz erscheinen auch auf der Seite von ChamberJazz. }
               - { name: cover, label: Cover, widget: image, choose_url: false, accept: &fotos "image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif", media_folder: /statisch/bilder/alben, public_folder: /bilder/alben, hint: Am besten quadratisch. }
               - { name: text, label: Kurzer Text, widget: text, required: false }
               - { name: besetzung, label: "Wer spielt mit?", widget: string, required: false, hint: "Zum Beispiel: Georg Dybowski (Gitarre), Fritz Roppel (Kontrabass)" }
@@ -103,7 +104,6 @@ singletons:
           - { name: versandgebiet, label: "Wohin verschickst du?", widget: string, required: false, hint: "Vervollständigt den Satz „Ich verschicke …“. Im Ausland gelten eigene Regeln, deshalb ist „nur innerhalb Deutschlands“ am einfachsten." }
           - { name: verpackung, label: Verpackung ist geklärt, widget: boolean, default: false, required: false, hint: "Erst einschalten, wenn du weißt, womit du verschickst. Was zu tun ist, steht in der Hilfe unter „Wenn jemand eine CD möchte“." }
           - { name: hoerproben_zeigen, label: Hörproben auf der Website, widget: boolean, default: true, required: false, hint: Ausschalten nimmt alle Hörproben von der Website. Die Dateien bleiben hier erhalten. }
-          - { name: titel, label: Überschrift über den Platten, widget: string }
 
   - name: kuenstler
     label: Startseite und Über mich
@@ -113,20 +113,20 @@ singletons:
       - name: anfang
         label: Titelbild
         fields:
-          - { name: zeile, label: Kleine Zeile, widget: string }
-          - { name: untertitel, label: Satz unter dem Namen, widget: string }
+          - { name: zeile, label: Zeile unter dem Namen, widget: string }
+          - { name: untertitel, label: Satz darunter, widget: string }
           - { name: motto, label: Motto, widget: string, required: false }
-          - &eigenesbild { name: eigenes_bild, label: Eigenes Titelfoto, widget: image, choose_url: false, accept: *fotos, required: false, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler, hint: "Leer lassen: Dann bleibt das gestaltete Titelbild mit den spielbaren Saiten." }
+          - &eigenesbild { name: eigenes_bild, label: Eigenes Titelfoto, widget: image, choose_url: false, accept: *fotos, required: false, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler, hint: "Leer lassen: Dann bleibt das Foto mit der schwarzen Gitarre." }
           - &eigenesbildfoto { name: eigenes_bild_foto, label: Eigenes Titelfoto von, widget: string, required: false, hint: Name der Fotografin oder des Fotografen. }
       - name: ueber
         label: Über mich
         fields:
-          - { name: einstieg, label: Einleitung (groß geschrieben), widget: text }
+          - { name: einstieg, label: Einleitung, widget: text }
           - { name: text, label: Text über mich, widget: text, hint: Eine Leerzeile beginnt einen neuen Absatz. }
           - name: bilder
-            label: Bilder neben dem Text
+            label: Bilder
             label_singular: Bild
-            hint: Drei Bilder passen am besten.
+            hint: Das erste steht neben dem Text, die anderen in einer Reihe darunter.
             widget: list
             required: false
             collapsed: true
@@ -137,9 +137,8 @@ singletons:
               - &beschreibung { name: beschreibung, label: "Was ist zu sehen?", widget: string, hint: Hilft blinden Menschen und Google. }
               - &fotovon { name: foto, label: Foto von, widget: string, required: false }
       - name: mitspieler
-        label: Mit wem ich spiele
+        label: Mitmusiker
         fields:
-          - { name: mitspieler_titel, label: Überschrift, widget: string }
           - name: besetzungen
             label: Musiker und Gruppen
             label_singular: Eintrag
@@ -148,7 +147,7 @@ singletons:
             required: false
             collapsed: true
             thumbnail: bild
-            summary: "{{name}} · {{instrument}}"
+            summary: "{{name}}, {{instrument}}"
             fields:
               - { name: name, label: Name, widget: string }
               - { name: instrument, label: Instrument oder Besetzung, widget: string }
@@ -156,7 +155,7 @@ singletons:
               - { name: bild, label: Bild, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/kuenstler, public_folder: /bilder/kuenstler }
               - *beschreibung
               - *fotovon
-              - { name: cd, label: Passende CD, widget: string, required: false, hint: "Titel der CD. Dann erscheint ein Knopf, der sie auflegt." }
+              - { name: cd, label: Passende CD, widget: string, required: false, hint: "Titel der CD. Dann erscheint ein Link dorthin." }
 
   - name: chamberjazz
     label: ChamberJazz
@@ -166,15 +165,12 @@ singletons:
       - name: anfang
         label: Titelbild
         fields:
-          - { name: zeile, label: Kleine Zeile, widget: string }
-          - { name: untertitel, label: Satz unter dem Titel, widget: text }
-          - { <<: *eigenesbild, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz, hint: "Leer lassen: Dann bleibt das gestaltete Titelbild mit den beiden Musikern." }
+          - { <<: *eigenesbild, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz, hint: "Leer lassen: Dann bleibt das Foto mit Gitarre und Saxophon." }
           - *eigenesbildfoto
       - name: texte
-        label: Text und Fragen
+        label: Das Ensemble
         fields:
-          - { name: einstieg, label: Einleitung (groß geschrieben), widget: text }
-          - { name: text, label: Text, widget: text, hint: Eine Leerzeile beginnt einen neuen Absatz. }
+          - { name: untertitel, label: Einleitung, widget: text }
           - name: fragen
             label: Fragen und Antworten
             label_singular: Frage
@@ -184,7 +180,7 @@ singletons:
             summary: "{{frage}}"
             fields:
               - { name: frage, label: Frage, widget: string }
-              - { name: antwort, label: Antwort, widget: text }
+              - { name: antwort, label: Antwort, widget: text, hint: Eine Leerzeile beginnt einen neuen Absatz. }
       - name: musiker
         label: Musiker
         fields:
@@ -194,29 +190,28 @@ singletons:
             widget: list
             collapsed: true
             thumbnail: bild
-            summary: "{{name}} · {{instrument}}"
+            summary: "{{name}}, {{instrument}}"
             fields:
               - { name: name, label: Name, widget: string }
               - { name: instrument, label: Instrument, widget: string }
-              - { name: bild, label: Bild, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz, hint: Am besten hochkant. }
+              - { name: bild, label: Bild, widget: image, choose_url: false, accept: *fotos, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz, hint: Am besten im selben Format wie die anderen. }
               - { name: text, label: Kurzer Text, widget: text, required: false }
           - { name: musiker_foto, label: Fotos der Musiker von, widget: string, required: false }
-          - { name: gast, label: Satz unter dem großen Gruppenbild, widget: string, required: false, hint: Leer lassen blendet das Gruppenbild aus. }
-          - { name: gastbild, label: Großes Gruppenbild, widget: image, choose_url: false, accept: *fotos, required: false, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz }
+          - { name: gast, label: Satz unter dem Gruppenbild, widget: string, required: false, hint: Leer lassen blendet das Gruppenbild aus. }
+          - { name: gastbild, label: Gruppenbild, widget: image, choose_url: false, accept: *fotos, required: false, media_folder: /statisch/bilder/chamberjazz, public_folder: /bilder/chamberjazz }
           - { name: gastbild_foto, label: Gruppenbild von, widget: string, required: false }
       - name: abende
-        label: Besondere Abende
+        label: Besondere Konzerte
         fields:
-          - { name: abende_titel, label: Überschrift, widget: string }
           - name: abende
-            label: Abende
-            label_singular: Abend
+            label: Besondere Konzerte
+            label_singular: Konzert
             hint: Die neuesten stehen von selbst oben.
             widget: list
             required: false
             collapsed: true
             add_to_top: true
-            summary: "{{jahr}} · {{titel}}"
+            summary: "{{jahr}}, {{titel}}"
             fields:
               - { name: jahr, label: Jahr, widget: string, pattern: ['^(19|20)\d\d$', "Bitte vierstellig, zum Beispiel 2026"] }
               - { name: titel, label: Titel, widget: string }
@@ -239,16 +234,14 @@ singletons:
       - name: einladung
         label: Für Veranstalter
         fields:
-          - { name: einladung_titel, label: Überschrift, widget: string, required: false, hint: Leer lassen blendet den Abschnitt aus. }
-          - { name: einladung_text, label: Text, widget: text, required: false }
-          - { name: einladung_video, label: Link zu einem Video von ChamberJazz, widget: string, required: false, hint: "Zum Beispiel von YouTube. Dann erscheint ein Knopf „Video ansehen“.", pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
+          - { name: einladung_text, label: Text, widget: text, required: false, hint: Leer lassen blendet den Abschnitt aus. }
+          - { name: einladung_video, label: Link zu einem Video von ChamberJazz, widget: string, required: false, hint: "Zum Beispiel von YouTube. Dann erscheint ein Link „Video von ChamberJazz“.", pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
       - name: bilder
-        label: Bilder
+        label: Fotos
         fields:
-          - { name: bilder_titel, label: Überschrift, widget: string }
           - name: bilder
-            label: Bilder
-            label_singular: Bild
+            label: Fotos
+            label_singular: Foto
             hint: Die Reihenfolge hier ist die Reihenfolge auf der Website.
             widget: list
             required: false
@@ -268,14 +261,13 @@ singletons:
       - name: anfang
         label: Titelbild
         fields:
-          - { name: titel, label: Große Überschrift, widget: string }
-          - { name: untertitel, label: Satz darunter, widget: string }
-          - { <<: *eigenesbild, hint: "Leer lassen: Dann bleibt das gestaltete Titelbild mit den Covern auf den Saiten." }
+          - { name: titel, label: Überschrift, widget: string }
+          - { name: untertitel, label: Zeile darunter, widget: string }
+          - { <<: *eigenesbild, hint: "Leer lassen: Dann bleibt das Foto mit der Hand an der Gitarre." }
           - *eigenesbildfoto
       - name: videos
         label: Videos
         fields:
-          - { name: videos_titel, label: Überschrift, widget: string }
           - name: kanaele
             label: YouTube-Kanäle
             label_singular: Kanal
@@ -305,7 +297,6 @@ singletons:
       - name: neues
         label: Veröffentlichungen
         fields:
-          - { name: neu_titel, label: Überschrift, widget: string }
           - { name: automatisch, label: Neue Musik von selbst übernehmen, widget: boolean, default: true, required: false, hint: "Bei jedem Veröffentlichen schaut die Website nach, was bei Apple Music neu erschienen ist, und zeigt es mit Cover an." }
           - name: zusaetzlich
             label: Von Hand ergänzen
@@ -315,7 +306,7 @@ singletons:
             required: false
             collapsed: true
             thumbnail: bild
-            summary: "{{titel}} · {{von}}"
+            summary: "{{titel}}, {{von}}"
             fields:
               - { name: titel, label: Titel, widget: string }
               - { name: von, label: Von, widget: string, default: Georg Dybowski }
@@ -331,11 +322,10 @@ singletons:
             required: false
             field: { name: titel, label: Titel, widget: string }
       - name: gardengates
-        label: Garden Gates und Profile
+        label: Garden Gates
         fields:
-          - { name: gardengates_text, label: "Garden Gates: Text", widget: text }
-          - { name: gardengates_link, label: "Garden Gates: Link zu Spotify", widget: string }
-          - { name: folgen_titel, label: Überschrift über den Profilen, widget: string, hint: Die Profile selbst stehen unter „Kontakt und Links“. }
+          - { name: gardengates_text, label: Text, widget: text }
+          - { name: gardengates_link, label: Link zu Spotify, widget: string }
 
   - name: kontakt
     label: Kontakt und Links
@@ -368,7 +358,6 @@ singletons:
       - name: veranstalter
         label: Für Veranstalter
         fields:
-          - { name: veranstalter_titel, label: Überschrift, widget: string }
           - { name: kurztext, label: Kurztext zum Kopieren, widget: text, required: false, hint: Für Programmhefte und Ankündigungen. Leer lassen blendet den ganzen Bereich aus. }
           - name: besetzungen
             label: Besetzungen
@@ -394,7 +383,7 @@ singletons:
         widget: list
         collapsed: true
         add_to_top: true
-        summary: "{{jahr}} · {{titel}}"
+        summary: "{{jahr}}, {{titel}}"
         fields:
           - { name: jahr, label: Jahr, widget: string, pattern: ['^(19|20)\d\d$', "Bitte vierstellig, zum Beispiel 2026"] }
           - name: monat

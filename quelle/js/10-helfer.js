@@ -11,7 +11,6 @@ document.documentElement.classList.add("js");
 const beleben = [];
 const belebe = (welt) => { for (const f of beleben) try { f(welt); } catch (e) { console.error(e); } };
 
-const sichtbar = (el, tun, rand = "0px") => new IntersectionObserver((e) => tun(e.at(-1).isIntersecting), { rootMargin: rand }).observe(el);
 // Für Vorleseprogramme: sagt an, was sich gerade geändert hat
 let ansageFeld;
 function ansagen(text) {
@@ -31,4 +30,3 @@ function meldung(text) {
 const holeSeite = (p) => fetch(p).catch(() => Promise.reject(new Error("Netz"))).then((a) => (a.ok ? a.text() : Promise.reject(new Error(a.status)))).then((t) => new DOMParser().parseFromString(t, "text/html"));
 const ohneNetz = (f) => { if (f.message !== "Netz") return false; meldung("Gerade keine Internetverbindung"); return true; };
 const naechsterTakt = () => new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 80); });
-const beiGroesse = (el, tun) => { let z; new ResizeObserver(() => { cancelAnimationFrame(z); z = requestAnimationFrame(tun); }).observe(el); };

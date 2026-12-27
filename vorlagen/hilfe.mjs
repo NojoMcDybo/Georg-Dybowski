@@ -1,26 +1,26 @@
 // Hilfeseite für Georg unter /bearbeiten/hilfe/: So ändert er die Website, und so beantwortet er eine CD-Anfrage.
 // Adresse, Preis und Belehrung kommen aus denselben Quellen wie auf der Website und veralten deshalb nie.
-import { h, pfad, liste, bild, symbol, zeile, mailto } from "./hilfen.mjs";
+import { h, pfad, liste, bild } from "./hilfen.mjs";
 import { widerruf, fehltZumBestellen, label, ohneHerausgeber } from "./recht.mjs";
 
 const formular = (n) => `${pfad("bearbeiten/")}#/collections/_singletons/entries/${n}`;
 const BEREICHE = [
   ["termine", "Konzerttermine", "Kommende Konzerte. Vergangene wandern von selbst zu den früheren."],
   ["cds", "CDs und Hörproben", "Cover, Texte, Preis, Hörproben und der Hinweis „Ausverkauft“."],
-  ["kuenstler", "Startseite und Über mich", "Motto, Titelfoto, der Text über dich und mit wem du spielst."],
-  ["chamberjazz", "ChamberJazz", "Text, Musiker, besondere Abende, Pressestimmen und Bilder."],
+  ["kuenstler", "Startseite und Über mich", "Titelfoto, der Text über dich und deine Mitmusiker."],
+  ["chamberjazz", "ChamberJazz", "Text, Musiker, besondere Konzerte, Pressestimmen und Fotos."],
   ["musik", "Social, Videos und Neues", "YouTube-Videos, neue Musik und Garden Gates."],
   ["kontakt", "Kontakt und Links", "Adresse, E-Mail, Telefon, Profile und der Text für Veranstalter."],
   ["fruehere-konzerte", "Frühere Konzerte", "Das Archiv. Hier musst du nur selten etwas ändern."],
 ];
 const FAELLE = [
-  ["Ein neues Konzert", "termine", "Klicke auf „Termin hinzufügen“. Titel, Datum und Ort genügen. Der nächste Termin steht von selbst groß auf der Startseite, und aus dem Datum wird ein Akkord. Steht ChamberJazz im Titel oder in der Beschreibung, erscheint das Konzert auch auf der Seite von ChamberJazz."],
+  ["Ein neues Konzert", "termine", "Klicke auf „Termin hinzufügen“. Titel, Datum und Ort genügen. Der nächste Termin steht von selbst ganz oben auf der Startseite. Steht ChamberJazz im Titel oder in der Beschreibung, erscheint das Konzert auch auf der Seite von ChamberJazz."],
   ["Ein Konzert fällt aus oder wird verschoben", "termine", "Klappe den Termin auf und ändere das Datum. Fällt er ganz aus, entfernst du ihn mit dem × rechts oben am Eintrag."],
   ["Eine CD ist ausverkauft", "cds", "Klappe die CD auf und schalte „Noch lieferbar“ aus. Statt des Bestellknopfs steht dort dann „Ausverkauft“."],
-  ["Eine neue CD", "cds", "Klicke unten auf „CD hinzufügen“. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens 90 Sekunden, zwei Stücke sind ideal. Spielen andere mit, frag sie vorher. Einen Text dafür findest du weiter unten. Lässt du eine CD neu pressen, gehören dein Name, deine Anschrift, deine E-Mail-Adresse und eine Kennnummer auf die CD oder die Hülle."],
+  ["Eine neue CD", "cds", "Klicke auf „CD hinzufügen“, sie steht dann ganz oben. Lade das Cover hoch, am besten quadratisch. Hörproben sind MP3-Dateien mit höchstens 90 Sekunden, zwei Stücke sind ideal. Spielen andere mit, frag sie vorher. Einen Text dafür findest du weiter unten. Lässt du eine CD neu pressen, gehören dein Name, deine Anschrift, deine E-Mail-Adresse und eine Kennnummer auf die CD oder die Hülle."],
   ["Alle Hörproben ausschalten", "cds", "Unter „Preis, Bestellung, Hörproben“ gibt es einen Schalter für die ganze Website. Die Dateien bleiben gespeichert, du kannst sie jederzeit wieder einschalten."],
   ["Ein neues Foto", "kuenstler", "Klicke auf das Bild und lade ein neues hoch. Handyfotos werden von selbst verkleinert. Trage dazu ein, wer fotografiert hat, und nimm nur Fotos, die du verwenden darfst. Frag auch die Leute, die darauf zu erkennen sind."],
-  ["Ein anderes Titelbild", "kuenstler", "Unter „Titelbild“ kannst du ein eigenes Titelfoto hochladen. Bleibt das Feld leer, zeigt die Startseite das gestaltete Bild mit den spielbaren Saiten. Das geht genauso bei ChamberJazz und Social."],
+  ["Ein anderes Titelbild", "kuenstler", "Unter „Titelbild“ kannst du ein eigenes Titelfoto hochladen. Bleibt das Feld leer, zeigt die Startseite das Foto mit der schwarzen Gitarre. Das geht genauso bei ChamberJazz und Social."],
   ["Ein neues Video", "musik", "Unter „Videos“ den Kanal aufklappen, „Video hinzufügen“ und den Link von YouTube einfügen. Bild und Titel holt sich die Website selbst."],
   ["Neue Musik", "musik", "Was bei Apple Music neu erscheint, kommt beim nächsten Veröffentlichen von selbst dazu. Fehlt etwas oder soll etwas nicht erscheinen, regelst du das unter „Veröffentlichungen“."],
   ["Vom Handy aus", "", "Öffne am Computer das Menü oben rechts und wähle „Mit Mobilgerät anmelden“. Scanne den Code mit der Kamera deines Handys, dann ist es angemeldet und fertig eingerichtet. Zeig den Code niemandem: Wer ihn scannt, kann deine Website ändern."],
@@ -38,7 +38,7 @@ export function hilfe({ kontakt: k, cds }) {
   const daten = { preis, versand: cds.versandhinweis, name: k.name, anschrift: [k.strasse, k.ort, k.telefon, k.email].filter(Boolean).join(", "), belehrung, cds: lieferbar.map((c) => ({ titel: c.titel, mit: c.mit, hersteller: label(c) || undefined, offen: ohneHerausgeber(c) || undefined })), fehlt };
   const offen = lieferbar.filter(ohneHerausgeber);
   return `<article class="hilfeseite">
-<header>${zeile("Hilfe")}<h1>So änderst du deine Website.</h1>
+<header><h1>So änderst du deine Website</h1>
 <p class="unter">Termine, CDs, Fotos, Texte: Alles kannst du selbst ändern. Kaputt machen kannst du dabei nichts, jede ältere Fassung lässt sich zurückholen.</p>
 <p class="knoepfe"><a class="knopf" href="${pfad("bearbeiten/")}">Bearbeitungsseite öffnen</a><a class="knopf leise" href="#bestellung">CD-Anfrage beantworten</a></p></header>
 
@@ -52,7 +52,7 @@ export function hilfe({ kontakt: k, cds }) {
 </ol></section>
 
 <section aria-labelledby="bereiche"><h2 id="bereiche">Was du wo findest</h2>
-<ul class="bereiche">${BEREICHE.map(([n, titel, text]) => `<li><a href="${formular(n)}"><b>${titel}</b><span>${text}</span>${symbol("pfeil")}</a></li>`).join("\n")}</ul></section>
+<ul class="bereiche">${BEREICHE.map(([n, titel, text]) => `<li><a href="${formular(n)}"><b>${titel}</b><span>${text}</span></a></li>`).join("\n")}</ul></section>
 
 <section aria-labelledby="faelle"><h2 id="faelle">Häufige Fälle</h2>
 <div class="faelle">${FAELLE.map(([titel, n, text]) => `<details><summary>${titel}</summary><p>${text}</p>${n ? `<p><a href="${formular(n)}">Direkt zum Formular</a></p>` : ""}</details>`).join("\n")}</div></section>
@@ -74,10 +74,10 @@ ${fehlt.length ? `<p class="noch"><b>Bestellen ist auf der Website noch ausgesch
 <ol class="antworten">
 <li><h3>Zuerst: die Antwort auf die Anfrage</h3><p>Kopiere den Text in deine Antwort-E-Mail und <b>hänge das PDF an</b>, ohne das PDF ist das Angebot nicht vollständig. Die Widerrufsbelehrung am Ende gehört dazu und bleibt unverändert. Mehrere CDs schickst du zusammen in einem Paket.</p>
 <textarea id="antwort-1" rows="14" readonly aria-label="Antwort auf die Anfrage"></textarea>
-<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-1">${symbol("kopieren")}<span>Text kopieren</span></button><a class="knopf leise" href="${pfad("recht/gewaehrleistung.pdf")}" download="Gesetzliche-Gewaehrleistung.pdf">PDF für den Anhang</a></p><p class="luecke" id="luecke-1" role="status"></p></li>
+<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-1"><span>Text kopieren</span></button><a class="knopf leise" href="${pfad("recht/gewaehrleistung.pdf")}" download="Gesetzliche-Gewaehrleistung.pdf">PDF für den Anhang</a></p><p class="luecke" id="luecke-1" role="status"></p></li>
 <li><h3>Danach: wenn das Geld da ist</h3><p>Diese kurze Nachricht bestätigt den Kauf. Antworte damit auf dieselbe E-Mail, dann stehen alle Einzelheiten darunter. Schicke sie spätestens mit der CD.</p>
 <textarea id="antwort-2" rows="12" readonly aria-label="Bestätigung nach der Zahlung"></textarea>
-<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-2">${symbol("kopieren")}<span>Text kopieren</span></button></p><p class="luecke" id="luecke-2" role="status"></p></li>
+<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="antwort-2"><span>Text kopieren</span></button></p><p class="luecke" id="luecke-2" role="status"></p></li>
 </ol>
 <noscript><p>Für diesen Teil muss JavaScript eingeschaltet sein.</p></noscript>
 <details class="einmal"><summary>Jemand widerruft den Kauf</summary>
@@ -97,7 +97,7 @@ Schreib mir bitte dazu, ob du eines der Stücke (mit)komponiert hast, ob du in d
 
 Viele Grüße
 ${h(k.name)}</textarea>
-<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="frage-1">${symbol("kopieren")}<span>Text kopieren</span></button></p></section>
+<p class="knoepfe klein"><button type="button" class="knopf" data-kopiere="frage-1"><span>Text kopieren</span></button></p></section>
 
 <section aria-labelledby="probleme"><h2 id="probleme">Wenn etwas nicht klappt</h2>
 <dl class="probleme">

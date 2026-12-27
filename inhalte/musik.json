@@ -1,13 +1,11 @@
 {
-  "titel": "Folge der Musik über den Bildschirm hinaus.",
-  "untertitel": "Streaming, Videos und ein stilles Nebenprojekt.",
+  "titel": "Hören und Sehen",
+  "untertitel": "Neue Musik, Videos und Profile",
   "eigenes_bild": "",
   "eigenes_bild_foto": "",
-  "neu_titel": "Fast jede Woche etwas Neues.",
   "automatisch": true,
   "zusaetzlich": [],
   "ausblenden": [],
-  "videos_titel": "Zusehen, zuhören, nachspielen.",
   "kanaele": [
     {
       "titel": "Musikvideos",
@@ -84,7 +82,6 @@
       ]
     }
   ],
-  "gardengates_text": "Ruhige, melodische Akustikgitarren-Stücke: der leise, kontemplative Ableger meiner Musik.",
-  "gardengates_link": "https://open.spotify.com/artist/747gFFkNDXVTSnfS3y9giq",
-  "folgen_titel": "Bleib in Verbindung."
+  "gardengates_text": "Unter dem Namen Garden Gates veröffentliche ich ruhige, melodische Stücke für akustische Gitarre.",
+  "gardengates_link": "https://open.spotify.com/artist/747gFFkNDXVTSnfS3y9giq"
 }

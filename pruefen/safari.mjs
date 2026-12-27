@@ -42,7 +42,7 @@ let sitzung;
 for (let i = 0; i < 4 && !sitzung; i++) sitzung = await wd("POST", "/session", { capabilities: { alwaysMatch: wunsch } }).catch((f) => { sag("Sitzung:", f.message); return warte(4000); });
 if (!sitzung) {
   // Ohne Fernsteuerung bleiben die Bilder: jede Seite an ihren Sprungmarken
-  if (ART === "iphone") for (const [p, n] of [["/", "start"], ["/#konzerte", "konzerte"], ["/#platten", "platten"], ["/#ueber", "ueber"], ["/#kontakt", "kontakt"], ["/#veranstalter", "veranstalter"], ["/chamberjazz/", "chamberjazz"], ["/chamberjazz/#klang", "klang"], ["/chamberjazz/#cj-platten", "cj-platten"], ["/chamberjazz/#einladen", "einladen"], ["/chamberjazz/#bilder", "bilder"], ["/social/", "social"], ["/social/#neu", "neu"], ["/social/#videos", "videos"], ["/social/#garden-gates", "garden-gates"], ["/social/#folgen", "folgen"], ["/bestellen/", "bestellen"]]) {
+  if (ART === "iphone") for (const [p, n] of [["/", "start"], ["/#konzerte", "konzerte"], ["/#platten", "cds"], ["/#ueber", "ueber"], ["/#kontakt", "kontakt"], ["/#veranstalter", "veranstalter"], ["/chamberjazz/", "chamberjazz"], ["/chamberjazz/#klang", "klang"], ["/chamberjazz/#cj-platten", "cj-cds"], ["/chamberjazz/#einladen", "einladen"], ["/chamberjazz/#bilder", "bilder"], ["/social/", "social"], ["/social/#neu", "neu"], ["/social/#videos", "videos"], ["/social/#garden-gates", "garden-gates"], ["/social/#folgen", "folgen"], ["/bestellen/", "bestellen"]]) {
     await oeffne(p);
     await warte(5000); ohneSteuerung(n);
   }
@@ -79,7 +79,7 @@ const durch = async (name) => { // Seite von oben bis unten
   const hoch = await js("innerHeight"), lang = await js("document.documentElement.scrollHeight");
   for (let y = 0, i = 0; y < lang && i < 18; y += Math.round(hoch * 0.88), i++) { await js(`(scrollTo({ top: ${y}, behavior: "instant" }), 1)`); await warte(750); await bild(`${name}-${String(i).padStart(2, "0")}`); }
 };
-const lage = () => js(`(() => { const d = document.documentElement; return { pfad: location.pathname, y: Math.round(scrollY), breite: innerWidth, hoehe: innerHeight, ueberlauf: d.scrollWidth - innerWidth, saiten: document.querySelectorAll(".welt .saitenspiel path").length, fehler: window.__fehler || "nicht erfasst" }; })()`);
+const lage = () => js(`(() => { const d = document.documentElement; return { pfad: location.pathname, y: Math.round(scrollY), breite: innerWidth, hoehe: innerHeight, ueberlauf: d.scrollWidth - innerWidth, fehler: window.__fehler || "nicht erfasst" }; })()`);
 
 const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } catch (f) { sag(name, "GING NICHT:", f.message.slice(0, 300)); } const m = await mitschrift().catch(() => ""); if (m) sag("   angekommen:", m.slice(0, 600)); };
 try {
@@ -87,9 +87,8 @@ try {
   // Kontrollseite ohne unsere Gestaltung: Bleibt auch sie leer, liegt es am Mac und nicht an der Website
   await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); return js("document.body.innerText"); });
   await schritt("Start", async () => { await auf("/"); await bild("start"); ohneSteuerung("start"); return lage(); });
-  await schritt("Saiten klingen", async () => { await tippe(".saitenton"); await warte(600); return js(`document.querySelector(".saitenton").getAttribute("aria-pressed") + " markiert: " + (getSelection().toString().length)`); });
-  await schritt("Platte auflegen", async () => { await tippe(".held .knopf"); await warte(2200); await bild("platte"); ohneSteuerung("platte"); return lage(); });
-  await schritt("Hörprobe", async () => { await tippe(".auslage .probe"); await warte(3800); await bild("hoerprobe"); return js(`(() => { const p = document.querySelector(".auslage .probe"); return p.className + " " + p.querySelector(".probe-zeit").textContent; })()`); });
+  await schritt("Hülle antippen", async () => { await tippe(".cd .huelle"); await warte(3800); await bild("cd"); ohneSteuerung("cd"); return { ...(await lage()), cd: await js(`document.querySelector(".cd").className`) }; });
+  await schritt("Hörprobe", async () => { await tippe(".cd .probe", 1); await warte(3800); await bild("hoerprobe"); return js(`(() => { const p = document.querySelectorAll(".cd .probe")[1]; return p.className + " " + p.querySelector(".probe-zeit").textContent; })()`); });
   await schritt("Andere Welt", async () => { await tippe('.pille a[data-welt="2"]'); await warte(2200); await bild("social"); ohneSteuerung("social"); return { ...(await lage()), spieler: await js(`!document.querySelector(".spieler").hidden`) }; });
   await schritt("Zurück", async () => { await js("(history.back(), 1)"); await warte(2200); return lage(); });
   await schritt("Pfeiltaste", async () => { if (ART === "iphone") { await tippe('.pille a[data-welt="0"]'); await warte(2200); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return { statt: "getippt", ...(await lage()) }; } await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return lage(); });

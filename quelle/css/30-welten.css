@@ -1,0 +1,219 @@
+/* Aufbau wie auf den Hüllen: links der Titel, rechts daneben, was dazugehört */
+.welt>section{padding:0 max(var(--rand),calc((100vw - var(--breit))/2));margin-top:var(--luft)}
+.welt>section:last-of-type{margin-bottom:var(--luft)}
+.welt>.held{margin-top:0;padding:0}
+.teil{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:clamp(24px,3.4vw,56px)}
+.teil>div>p,.teil>div>dl{max-width:44em}
+.teil{--sp:clamp(236px,26vw,350px)} /* hier beginnt rechts neben Datum und Hülle der Text */
+section>h2{scroll-margin-top:20px}
+@media (max-width:899px){.teil{grid-template-columns:minmax(0,1fr);row-gap:1.1rem}}
+
+/* --- Titelbilder: das Foto füllt die Fläche, der Titel steht auf der ruhigen Stelle --- */
+.held{position:relative;overflow:hidden}
+.held img{width:100%;height:100%;object-fit:cover}
+.titelzeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 clamp(24px,3.4vw,56px);padding:0 max(var(--rand),calc((100vw - var(--breit))/2))}
+.held .namen{font-size:clamp(1.2rem,1rem + .8vw,1.75rem)}
+.held-termin a{color:var(--schrift);font-weight:500}
+
+.held-k{display:grid;grid-template-columns:58% minmax(0,1fr);height:clamp(560px,100svh,1100px)}
+.held-k>picture{position:absolute;inset:0}
+.held-k>picture img{object-position:40% 35%}
+.held-k .held-text{position:relative;grid-column:2;align-self:center;padding:96px var(--rand) 40px 0}
+.held-k h1{font-size:clamp(2rem,3.95vw,4.9rem);white-space:nowrap}
+.held-k .namen{margin-top:.3em}
+.held-k .unter{margin-top:1.8em}
+.held-k .held-termin{margin-top:1.8em}
+/* Setzt Georg ein eigenes Foto ein, steht es links und der Text daneben */
+.held-k.eigenes>img{grid-column:1;object-position:50% 30%}
+.held-k.eigenes .held-text{grid-row:1;padding-left:clamp(24px,4vw,64px)}
+
+.held-cj{height:clamp(560px,100svh,1100px)}
+.held-s{height:clamp(420px,64svh,760px)}
+.held-cj .titelzeile,.held-s .titelzeile{position:relative;z-index:1;padding-top:clamp(120px,17svh,190px)}
+.held-s .titelzeile{grid-template-columns:minmax(0,1fr);row-gap:.25em}
+.held-cj>picture,.held-s>picture{position:absolute;inset:0}
+.held-cj>picture img{object-position:50% 0}
+.held-s>picture img{object-position:50% 60%}
+.held-cj.eigenes,.held-s.eigenes{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(24px,4vw,44px)}
+.held-cj.eigenes>img,.held-s.eigenes>img{min-height:0;object-position:50% 30%}
+
+@media (max-width:999px),(max-aspect-ratio:3/2){
+  .held-k,.held-cj,.held-s{display:block;height:auto}
+  .held-k>picture,.held-k.eigenes>img,.held-cj>picture,.held-s>picture,.held-cj.eigenes>img,.held-s.eigenes>img{position:static;display:block;width:100%;height:min(68svh,118vw)}
+  .held-k>picture img{object-position:62% 30%}
+  .held-k .held-text,.held-k.eigenes .held-text{padding:28px var(--rand) 0}
+  .held-k h1{font-size:clamp(2.1rem,9.6vw,4rem)}
+  .held-k .unter,.held-k .held-termin{margin-top:1em}
+  .held-cj .titelzeile,.held-s .titelzeile{padding-top:calc(132px + env(safe-area-inset-top));padding-bottom:24px}
+  .held-cj>picture,.held-s>picture{height:min(56svh,72vw)}
+}
+@media (max-width:560px){.titelzeile{grid-template-columns:minmax(0,1fr);row-gap:.4rem}}
+
+/* --- Konzerte --- */
+.termine{display:grid;gap:clamp(36px,4vw,56px)}
+.termin{display:grid;grid-template-columns:var(--sp) minmax(0,1fr);row-gap:.4rem}
+.held-termin,.ensemble .held-termin{display:block}
+.wann time{display:block;font-size:clamp(1.3rem,1.2rem + .4vw,1.55rem);color:var(--akzent)}
+.wann span{color:var(--leise)}
+.termin .wo{margin:.35em 0 .8em}
+.termin h3+.wo+p{margin-top:0}
+.jahre{display:grid;gap:1.5rem;margin-top:1rem}
+.jahre section{display:grid;grid-template-columns:4.2rem minmax(0,1fr)}
+.jahre h4{line-height:1.6;font-size:1.06rem}
+.jahre li{display:grid;grid-template-columns:6.4rem minmax(0,1.15fr) minmax(0,1fr);gap:0 1.2rem;padding:.12em 0}
+.jahre b{font-weight:500;color:var(--schrift)}
+.jahre span{color:var(--leise)}
+.mehr{margin-top:1.4rem}
+.mehr summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:500;color:var(--schrift);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);list-style:none}
+.mehr summary::-webkit-details-marker{display:none}
+@media (max-width:640px){
+  .termin{grid-template-columns:minmax(0,1fr)}
+  .jahre section{grid-template-columns:minmax(0,1fr)}
+  .jahre li{grid-template-columns:5.6rem minmax(0,1fr);padding:.3em 0}
+  .jahre li span:last-child{grid-column:2}
+}
+
+/* --- CDs: Beim Anhören kommt die CD aus der Hülle --- */
+.cds{display:grid;gap:clamp(40px,4.6vw,64px)}
+.cd{--h:calc(var(--sp)*.86);display:grid;grid-template-columns:var(--sp) minmax(0,1fr);grid-template-rows:auto 1fr;row-gap:.7rem;scroll-margin-top:120px}
+.mit-ton .cd{--h:calc(var(--sp)*.65)} /* daneben bleibt Platz für die CD */
+.huelle{position:relative;grid-row:1/3;align-self:start;width:var(--h);aspect-ratio:1}
+.cover{position:relative;width:100%;height:100%;object-fit:cover}
+.scheibe{position:absolute;inset:2.5%;border-radius:50%;overflow:hidden;transition:transform .7s var(--aus);-webkit-mask:radial-gradient(circle,transparent 6.2%,#000 6.6%);mask:radial-gradient(circle,transparent 6.2%,#000 6.6%)}
+.scheibe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75) 16%,transparent 16.6%)}
+.scheibe img{width:100%;height:100%;object-fit:cover;animation:drehen 3.6s linear infinite paused}
+.dreht .scheibe img{animation-play-state:running}
+.offen .scheibe{transform:translateX(47%)}
+@media (hover:hover){.cd:not(.offen) .huelle:hover .scheibe{transform:translateX(14%)}}
+@keyframes drehen{to{rotate:360deg}}
+.cd-kopf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.2rem 1.6rem;align-items:start}
+.cd-text{max-width:40em}
+.cd-text p+.klein{margin-top:.35em}
+.hoerproben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 28px;margin-top:.7em}
+.probe{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:44px;color:var(--schrift)}
+.probe .sym{grid-column:1;grid-row:1;margin-left:-4px}
+.probe-titel{grid-column:2;font-weight:500}
+.probe-zeit{position:absolute;right:0;top:100%;color:var(--leise);font-size:.92rem;line-height:28px;font-variant-numeric:tabular-nums} /* steht neben dem Regler */
+.aktiv .probe-titel{color:var(--akzent)}
+@media (hover:hover){.probe:hover .probe-titel{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}}
+.stelle{-webkit-appearance:none;appearance:none;display:block;width:calc(100% - 3em);height:28px;background:none;cursor:pointer}
+.stelle::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--akzent) calc(var(--f,0)*100%),var(--linie) 0)}
+.stelle::-moz-range-track{height:3px;background:var(--linie)}
+.stelle::-moz-range-progress{height:3px;background:var(--akzent)}
+.stelle::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:var(--akzent)}
+.stelle::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--akzent)}
+.hoerproben audio{width:100%;height:44px}
+.kauf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 1.6em;margin-top:.6em}
+.kauf>:not(.knopf){display:inline-flex;align-items:center;min-height:44px}
+.kauf span{color:var(--leise)}
+.cds-fuss{margin-top:2.4em}
+@media (max-width:640px){
+  .cd,.mit-ton .cd{--h:112px;grid-template-columns:var(--h) minmax(0,1fr);column-gap:18px;grid-template-rows:auto auto}
+  .huelle{grid-row:1}
+  .cd-kopf{grid-template-columns:minmax(0,1fr);align-content:start}
+  .cd-text{grid-column:1/-1}
+  .offen .scheibe{transform:translateX(34%)}
+  .offen .cd-kopf{padding-left:38px;transition:padding .5s var(--aus)}
+  .cd-kopf{transition:padding .5s var(--aus)}
+}
+
+/* --- Über mich, Mitmusiker --- */
+.ueber{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,84px);align-items:start}
+.ueber-text{max-width:42em}
+.ueber-text h2{margin-bottom:.7em}
+.einstieg{font-size:clamp(1.15rem,1.08rem + .35vw,1.38rem);line-height:1.5;color:var(--schrift);margin-bottom:1.1em}
+/* Fotos in einer Reihe: gleich hoch, jedes in seinem Format (--r ist Breite durch Höhe) */
+.reihe{display:flex;gap:clamp(14px,2vw,28px)}
+.reihe>*{flex:var(--r) 1 0;min-width:0}
+.reihe img{width:100%}
+.ueber-bilder{margin:clamp(28px,5vw,72px) max(var(--rand),calc((100vw - var(--breit))/2)) 0}
+.mitmusiker h2,.musiker h2,.bilder h2,.videos h2{margin-bottom:.8em}
+.mitmusiker h3,.musiker h3{margin-top:.75em}
+.mitmusiker .namen,.musiker .namen{margin:.1em 0 .5em}
+.mitmusiker figcaption{margin-top:.5em}
+@media (max-width:760px){
+  .ueber{grid-template-columns:minmax(0,1fr)}
+  .ueber figure{max-width:420px}
+  .mitmusiker .reihe{display:grid;gap:40px}
+}
+
+/* --- Kontakt, Für Veranstalter --- */
+.kontakt .mail{margin-top:.5em;font:500 clamp(1.3rem,.95rem + 1.7vw,2.1rem)/1.3 var(--titel);color:var(--schrift)}
+.kontakt .mail a{overflow-wrap:anywhere}
+.besetzungen div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:0 1.6rem;padding:.3em 0}
+.besetzungen dt{font-weight:600;color:var(--schrift)}
+@media (max-width:560px){.besetzungen div{grid-template-columns:minmax(0,1fr);padding:.5em 0}}
+
+/* --- ChamberJazz --- */
+.ensemble .held-termin{margin-top:1.4em}
+.ensemble .absatz:first-of-type{margin-top:2.4em}
+.musiker ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px clamp(18px,2.4vw,32px)}
+.musiker figure img{width:100%}
+.musiker .gast{margin-top:clamp(40px,5vw,72px)}
+.musiker .gast img{width:100%}
+.abende{display:grid;gap:1.7rem}
+.abende li{display:grid;grid-template-columns:4.2rem minmax(0,1fr)}
+.jahr{font-size:clamp(1.3rem,1.2rem + .4vw,1.55rem);color:var(--akzent)}
+.abende .wo{margin:.15em 0 .3em}
+.presse{display:grid;gap:1.5rem}
+.presse blockquote p{font-size:clamp(1.15rem,1.08rem + .35vw,1.38rem);line-height:1.45;color:var(--schrift)}
+.presse cite{font-style:normal;color:var(--leise)}
+.fotos{--spalt:clamp(6px,.9vw,12px);display:flex;flex-wrap:wrap;column-gap:var(--spalt)}
+.bildknopf,.fotos i{flex:var(--r) 1 calc(var(--r)*50px);min-width:0}
+.bildknopf{cursor:zoom-in}
+.bildknopf img{width:100%}
+.fotos .ende{flex:0 0 100%;height:var(--spalt)}
+.fotos .schmal{display:none}
+@media (max-width:760px){.fotos .breit{display:none}.fotos .schmal{display:block}}
+/* Ein Foto groß ansehen */
+.lichtbild{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:none;color:#fff;overflow:hidden}
+.lichtbild::backdrop{background:rgba(15,17,19,.95);animation:hell .3s both}
+.lichtbild img{position:absolute;inset:0;margin:auto;max-width:92vw;max-height:80dvh;width:auto;height:auto}
+.lichtbild p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));padding:0 20px;text-align:center;font-size:.95rem}
+.lichtbild button{position:absolute;z-index:2;display:grid;place-items:center;width:56px;height:56px}
+.lichtbild button .sym{width:30px;height:30px}
+.lichtbild :focus-visible{outline-color:#fff;outline-offset:-4px}
+.lichtbild .zu{right:14px;top:calc(14px + env(safe-area-inset-top))}
+.lichtbild .vor{right:14px;top:calc(50% - 28px)}
+.lichtbild .zurueck{left:14px;top:calc(50% - 28px)}
+.lichtbild .zurueck .sym{rotate:180deg}
+.lichtbild.geht-zu::backdrop{opacity:0;transition:opacity .25s}
+.lichtbild.geht-zu :is(p,button){opacity:0}
+@media (max-width:760px){.lichtbild .vor,.lichtbild .zurueck{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}.lichtbild .vor{right:calc(50% - 66px)}.lichtbild .zurueck{left:calc(50% - 66px)}.lichtbild img{max-width:100vw;max-height:66dvh}}
+@keyframes hell{from{opacity:0}}
+
+/* --- Social --- */
+.profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px clamp(24px,3vw,48px);margin-bottom:1.4em}
+.profil{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 16px;align-items:center;min-height:68px;text-decoration:none;color:var(--schrift)}
+.profil svg{grid-row:1/3;width:28px;height:28px;color:#fff} /* Zeichen der Plattformen nur in Schwarz oder Weiß, so wollen es die Anbieter */
+.profil b{align-self:end;font-weight:600;line-height:1.3;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.profil span{align-self:start;color:var(--leise);line-height:1.35}
+@media (hover:hover){.profil:hover b,.stueck:hover b,.video:hover b{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:.2em}}
+.neu header{margin-bottom:1.2em}
+.neu header p{margin-top:.5em}
+.auswahl-reihe{display:flex;flex-wrap:wrap;gap:0 1.5em;margin-bottom:1.1em}
+.auswahl-reihe button{min-width:44px;min-height:44px;margin-inline:-7px;padding-inline:7px;color:var(--schrift)}
+.auswahl-reihe [aria-pressed=true]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em;text-decoration-color:var(--akzent)}
+.wand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px clamp(14px,1.7vw,24px)}
+.wand:not(.alle,.auswahl) .spaeter{display:none}
+.stueck{display:block;text-decoration:none;font-size:.95rem;line-height:1.4}
+.stueck img{width:100%;aspect-ratio:1;object-fit:cover}
+.stueck b{display:block;margin-top:.6em;font-weight:600;color:var(--schrift)}
+.stueck span{display:block;color:var(--leise)}
+.neu-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:2.2em}
+.apple img{height:44px;width:auto}
+.kanal+.kanal{margin-top:clamp(40px,4.6vw,64px)}
+.kanal>p{margin:.2em 0 1.1em}
+.kanal ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px clamp(14px,1.7vw,24px)}
+.video{display:block;text-decoration:none;line-height:1.4}
+.video-bild{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#14181C}
+.video-bild img{width:100%;height:100%;object-fit:cover}
+.video-bild .sym{position:absolute;left:0;bottom:0;width:36px;height:36px;padding:7px;background:#14181C;color:#fff}
+.video b{display:block;margin-top:.6em;font-weight:600;color:var(--schrift)}
+.video>span:last-child:not(.video-bild){color:var(--leise)}
+.titelliste{columns:2 280px;column-gap:clamp(24px,3vw,48px);margin-top:1.2em}
+.titelliste li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1em;min-height:44px;break-inside:avoid}
+.titelliste a{color:var(--schrift);font-weight:500;padding:.5em 0}
+.titelliste span{color:var(--leise)}
+@media (max-width:1000px){.wand{grid-template-columns:repeat(4,minmax(0,1fr))}.kanal ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.wand{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}.stueck{font-size:.88rem}.kanal ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
