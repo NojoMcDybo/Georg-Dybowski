@@ -85,3 +85,13 @@
 .welt{position:relative;isolation:isolate;background:var(--grund);color:var(--fliess);outline:0}
 .welt.geht{position:fixed;inset:0;overflow:hidden;z-index:1;scroll-behavior:auto;scrollbar-width:none}
 .welt.geht,.welt.kommt{will-change:transform}
+
+/* Windows-Kontrastmodus: Das System bestimmt die Farben. Was aktiv ist und was ein Knopf ist, muss trotzdem zu sehen sein. */
+@media (forced-colors:active){
+  .insel[data-ton]{--knopf:Highlight;--knopf-schrift:HighlightText;--strich:Highlight;--akzent:CanvasText}
+  .schieber,.pille a[aria-current],.punkte a::after,.spieler-strich{forced-color-adjust:none}
+  .spieler-strich{background:Highlight}
+  .knopf{border:1.5px solid}
+  .dreher,.spieler{border:1px solid}
+  .dreher{--schrift:CanvasText}
+}
