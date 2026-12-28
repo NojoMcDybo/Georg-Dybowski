@@ -211,6 +211,7 @@ html:not(.js) .dreher{display:none}
 .fotos .ende{flex:0 0 100%;height:var(--spalt)}
 .fotos .schmal{display:none}
 @media (max-width:760px){.fotos .breit{display:none}.fotos .schmal{display:block}}
+@media (pointer:coarse){html:has(dialog[open]){overflow:hidden}} /* die Seite hinter einem Fenster bleibt, wo sie ist */
 /* Ein Foto groß ansehen */
 .lichtbild{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0F1113;color:#fff;overflow:hidden;transition:background-color .25s}
 @starting-style{.lichtbild[open]{background-color:transparent}}

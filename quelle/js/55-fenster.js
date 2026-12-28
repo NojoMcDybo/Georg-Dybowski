@@ -20,6 +20,7 @@ beleben.push((welt) => {
     d.addEventListener("click", (e) => { const k = e.target.closest("button"); if (!k) return schliesse(); if (k.className === "zu") schliesse(); else gehe(k.className === "vor" ? 1 : -1); });
     d.addEventListener("cancel", (e) => { e.preventDefault(); schliesse(); });
     d.addEventListener("keydown", (e) => { const r = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (r) { e.preventDefault(); gehe(r); } });
+    d.addEventListener("wheel", (e) => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false }); // sonst rollt die Seite dahinter mit
     let x0 = null, y0 = 0;
     d.addEventListener("touchstart", (e) => { x0 = e.touches.length === 1 && !(visualViewport?.scale > 1.05) ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     d.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (e.cancelable) e.preventDefault(); gehe(dx < 0 ? 1 : -1); } else if (dy > 80 && dy > Math.abs(dx) * 1.4) { if (e.cancelable) e.preventDefault(); schliesse(); } });
