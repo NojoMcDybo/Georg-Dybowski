@@ -22,7 +22,7 @@
 /* Ränder aus dem Prototyp: links und rechts steht eine Saite. Verweilen zieht sie heran, dann bringt sie die Nachbarwelt mit. */
 .grenze{position:fixed;top:0;height:100%;overflow:visible;pointer-events:none}
 .grenze path{fill:none;stroke:var(--saite);stroke-linecap:round;stroke-linejoin:round}
-.grenze .zeit{stroke:var(--akzent)}
+.grenze .zeit{stroke:var(--akzent);stroke-linecap:butt} /* mit runden Enden bliebe beim Wischen ein Punkt stehen */
 .naht{left:-70px;width:140px;z-index:60;visibility:hidden}
 .schiebt~.naht{visibility:visible}
 .schiebt~.rand{visibility:hidden}

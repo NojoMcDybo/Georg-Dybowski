@@ -10,8 +10,8 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms)), protokoll = [];
 const sag = (...t) => { const z = t.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); protokoll.push(z); console.log(z); };
 
 const fahrer = spawn("safaridriver", ["-p", String(PORT)], { stdio: "inherit" });
-const wd = async (methode, pfad, inhalt) => {
-  const r = await fetch(`http://localhost:${PORT}${pfad}`, { method: methode, headers: { "Content-Type": "application/json" }, body: inhalt ? JSON.stringify(inhalt) : undefined });
+const wd = async (methode, pfad, inhalt, frist = 280000) => {
+  const r = await fetch(`http://localhost:${PORT}${pfad}`, { method: methode, headers: { "Content-Type": "application/json" }, body: inhalt ? JSON.stringify(inhalt) : undefined, signal: AbortSignal.timeout(frist) });
   const j = await r.json();
   if (j.value?.error) throw new Error(`${j.value.error}: ${j.value.message}`);
   return j.value;
@@ -63,7 +63,7 @@ const bild = async (name) => {
 const MITSCHRIFT = `(() => { if (window.__t) return 1; window.__t = []; for (const e of ["pointerdown", "pointerup", "pointercancel", "click", "contextmenu"]) addEventListener(e, (x) => __t.push(e + "@" + Math.round(performance.now()) + ">" + String(x.target?.closest?.("a,button")?.className ?? x.target?.nodeName).slice(0, 24)), { capture: true, passive: true }); return 1; })()`;
 const mitschrift = () => js("(window.__t || []).splice(0).join(\" \")");
 const auf = async (p) => { await wd("POST", `${s}/url`, { url: BASIS + p }); await js(`document.fonts.ready.then(() => 1)`); await js(MITSCHRIFT); await warte(2600); };
-let tippenGeht = true; // im Simulator kommen Tipps manchmal gar nicht an, auch nicht auf der Kontrollseite
+let tippenGeht = true; // im Simulator bleibt ein Tipp manchmal hängen, auch auf der leeren Kontrollseite. Dann wird per Programm geklickt und gewischt
 const finger = ART === "mac" ? { type: "pointer", id: "maus", parameters: { pointerType: "mouse" } } : { type: "pointer", id: "finger", parameters: { pointerType: "touch" } };
 const tippe = async (wahl, nr = 0) => {
   const wo = await js(`(() => { const e = document.querySelectorAll(${JSON.stringify(wahl)})[${nr}]; if (!e) return null; const r = e.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 30) e.scrollIntoView({ block: "center", behavior: "instant" }); const n = e.getBoundingClientRect(); return [Math.round(n.x + n.width / 2), Math.round(n.y + n.height / 2)]; })()`);
@@ -72,7 +72,7 @@ const tippe = async (wahl, nr = 0) => {
   if (!tippenGeht) return js(`(document.querySelectorAll(${JSON.stringify(wahl)})[${nr}].click(), 1)`);
   if (ART === "iphone") { // Safaris eigener Klickbefehl: ein echter kurzer Tipp, auch wenn der Simulator lahmt
     const e = (await wd("POST", `${s}/elements`, { using: "css selector", value: wahl }))[nr];
-    return wd("POST", `${s}/element/${Object.values(e)[0]}/click`, {});
+    return wd("POST", `${s}/element/${Object.values(e)[0]}/click`, {}, 45000);
   }
   await wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: wo[0], y: wo[1] }, { type: "pointerDown", button: 0 }, { type: "pause", duration: 60 }, { type: "pointerUp", button: 0 }] }] });
 };
@@ -91,7 +91,7 @@ const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } c
 try {
   if (ART === "mac") await wd("POST", `${s}/window/rect`, { x: 0, y: 0, width: 1366, height: 860 });
   // Kontrollseite ohne unsere Gestaltung: Bleibt auch sie leer, liegt es am Mac und nicht an der Website
-  await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); await tippe("button"); await warte(1500); tippenGeht = await js(`document.querySelector("button").textContent === "angekommen"`); return tippenGeht ? "Tippen geht" : "Tippen kommt auch hier nicht an, ab jetzt wird per Programm geklickt. Töne lassen sich so nicht prüfen."; });
+  await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); tippenGeht = await tippe("button").then(() => warte(1500)).then(() => js(`document.querySelector("button").textContent === "angekommen"`)).catch(() => false); return tippenGeht ? "Tippen geht" : "Tippen kommt auch hier nicht an, ab jetzt wird per Programm geklickt. Töne lassen sich so nicht prüfen."; });
   await schritt("Start", async () => { await auf("/"); await bild("start"); ohneSteuerung("start"); return { ...(await lage()), saiten: await saiten() }; });
   await schritt("Plattenspieler", async () => { await tippe(K + ".start"); await warte(3800); await bild("platte"); ohneSteuerung("platte"); return spieler(); });
   await schritt("Zweites Stück", async () => { await tippe(K + ".cd .probe", 1); await warte(3800); await bild("hoerprobe"); return spieler(); });
@@ -99,7 +99,15 @@ try {
   await schritt("Andere Welt", async () => { await tippe('.pille a[data-welt="2"]'); await warte(2200); await bild("social"); ohneSteuerung("social"); return { ...(await lage()), spieler: await js(`!document.querySelector(".spieler").hidden`) }; });
   await schritt("Zurück", async () => { await js("(history.back(), 1)"); await warte(2200); return lage(); });
   await schritt("Pfeiltaste", async () => { if (ART === "iphone") { await tippe('.pille a[data-welt="0"]'); await warte(2200); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return { statt: "getippt", ...(await lage()) }; } await js("(scrollTo({ top: 0, behavior: 'instant' }), 1)"); await wd("POST", `${s}/actions`, { actions: [{ type: "key", id: "tasten", actions: [{ type: "keyDown", value: "\uE012" }, { type: "keyUp", value: "\uE012" }] }] }); await warte(2000); await bild("chamberjazz"); ohneSteuerung("chamberjazz"); return lage(); });
-  await schritt("Wischen", async () => { if (ART === "mac") return "nur iPhone"; await auf("/"); const h = await js("innerHeight"); await wische(330, 40, Math.round(h * 0.75)); await warte(1800); await bild("gewischt"); return lage(); });
+  await schritt("Wischen", async () => { if (ART === "mac") return "nur iPhone"; await auf("/"); const h = await js("innerHeight"), y = Math.round(h * 0.75);
+    if (tippenGeht) await wische(330, 40, y);
+    else { // halb gewischt anhalten, damit ein Bild davon entsteht
+      const finger = (art, x) => js(`(document.elementFromPoint(200, ${y}).dispatchEvent(Object.assign(new Event("${art}", { bubbles: true, cancelable: true }), { touches: ${art === "touchend" ? "[]" : `[{ clientX: ${x}, clientY: ${y} }]`}, changedTouches: [{ clientX: ${x}, clientY: ${y} }] })), 1)`);
+      await js(`(scrollTo({ top: 1400, behavior: "instant" }), 1)`); await warte(2000); await finger("touchstart", 330);
+      for (let x = 315; x >= 180; x -= 15) await finger("touchmove", x);
+      await warte(300); await bild("halb-gewischt"); ohneSteuerung("halb-gewischt"); for (let x = 165; x >= 45; x -= 15) await finger("touchmove", x); await finger("touchend", 45);
+    }
+    await warte(1800); await bild("gewischt"); return lage(); });
   await schritt("Rand", async () => { // Zeiger an den rechten Rand: Die Saite spannt sich, dann wechselt die Welt
     if (ART !== "mac") return "nur Mac";
     await auf("/chamberjazz/"); const b = await js("innerWidth");
