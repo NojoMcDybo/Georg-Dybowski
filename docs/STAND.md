@@ -4,7 +4,7 @@
 
 ## Jetzt
 Die Website ist fertig gebaut und seit dem 27.12. ruhiger gestaltet, nach dem Vorbild von Georgs CD-Hüllen (DESIGN.md). Navigation, Saiten und Plattenspieler sind geblieben. Sie liegt im Zweig `neue-website`.
-- **Online steht noch die Fassung davor.** Die neue folgt, sobald die Telefonnummer da ist.
+- **Online steht noch die allererste Fassung vom 24.12.**, mit einfachem Menü statt der drei Welten. Die neue folgt, sobald die Telefonnummer da ist.
 - Testadresse: https://georg-dybowski.netlify.app, öffentlich, für Suchmaschinen gesperrt
 - Vorschau: `node bauen.mjs --vorschau`, dann http://localhost:4180. Üben ohne Folgen: http://localhost:4180/ausprobieren/
 - Der Prototyp liegt unverändert im Zweig `main` und auf https://nojomcdybo.github.io/Georg-Dybowski/
