@@ -1,7 +1,7 @@
 /* iPhone: Hinter den Leisten von Safari steht immer die Farbe des Seitenkörpers. Ein offenes Fenster nimmt sie mit. */
 @supports (-webkit-touch-callout:none){
   body:not(:has(.schiebt)){transition-duration:.25s}
-  body:has(.lichtbild[open]:not(.geht-zu)){background:#0F1113}
+  body:has(.lichtbild[open]:not(.geht-zu)){background:#0F1113;transition:none} /* sofort: Sobald die Galerie alles verdeckt, fragt Safari nicht mehr nach */
   body:has(.zettel[open]){background:color-mix(in srgb,#0F1113 72%,var(--grund))}
 }
 
