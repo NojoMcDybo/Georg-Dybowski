@@ -28,6 +28,7 @@ a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.22em;text
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 button,a,summary,[tabindex]{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+:is(h1,h2,p)[tabindex]{outline:none} /* nur Lesestelle für Vorleseprogramme, nichts zum Bedienen */
 [hidden]{display:none!important}
 ::selection{background:var(--schrift);color:var(--grund)}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

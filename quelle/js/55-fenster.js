@@ -8,12 +8,13 @@ beleben.push((welt) => {
   const fotos = $(".fotos", welt);
   if (!fotos) return;
   const alle = $$(".bildknopf", fotos);
-  let d, bild, text, nr = 0;
+  let d, bild, text, nr = 0, dran = 0;
   function baue() {
     d = machen("dialog", "lichtbild");
     d.setAttribute("aria-label", "Bild groß ansehen");
     bild = new Image();
     text = machen("p");
+    text.tabIndex = -1;
     d.append(bild, text, knopfMit("zurueck", "Vorheriges Bild", pfeilzeichen), knopfMit("vor", "Nächstes Bild", pfeilzeichen), knopfMit("zu", "Schließen", kreuz));
     document.body.append(d);
     d.addEventListener("click", (e) => { const k = e.target.closest("button"); if (!k) return schliesse(); if (k.className === "zu") schliesse(); else gehe(k.className === "vor" ? 1 : -1); });
@@ -25,11 +26,13 @@ beleben.push((welt) => {
   }
   function zeige(i) {
     nr = (i + alle.length) % alle.length;
-    const k = alle[nr], klein = $("img", k);
-    bild.src = k.dataset.gross;
+    const k = alle[nr], klein = $("img", k), gross = new Image(), diesmal = ++dran;
+    if (klein.naturalWidth) bild.src = klein.currentSrc; else bild.removeAttribute("src"); // das kleine Foto ist schon da, das große löst es ab
+    gross.src = k.dataset.gross;
+    gross.decode().then(() => { if (diesmal === dran) bild.src = gross.src; }).catch(() => {}); // ohne Netz bleibt das kleine
     bild.alt = klein.alt;
-    bild.width = klein.getAttribute("width");
-    bild.height = klein.getAttribute("height");
+    bild.style.setProperty("--b", klein.getAttribute("width"));
+    bild.style.setProperty("--h", klein.getAttribute("height"));
     text.textContent = k.dataset.text;
   }
   const vonNach = (umgekehrt) => {
@@ -52,12 +55,13 @@ beleben.push((welt) => {
     if (!d) baue();
     zeige(+k.dataset.bild);
     d.showModal();
+    text.focus({ preventScroll: true }); // sonst rahmt Safari den ersten Knopf ein
     vonNach(false);
   });
 });
 
 // --- Bestellzettel: dieselbe Seite wie /bestellen/, nur ohne die Musik zu unterbrechen ---
-let zettel, zettelText;
+let zettel, zettelText, woher;
 document.addEventListener("click", async (e) => {
   const a = e.target.closest("a[data-bestellen]");
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || !window.HTMLDialogElement) return;
@@ -74,13 +78,18 @@ document.addEventListener("click", async (e) => {
   const inhalt = document.importNode(zettelText, true), eine = a.hash && $(`.bestellcds #${CSS.escape(a.hash.slice(1))}`, inhalt);
   if (eine) { for (const li of $$(".bestellcds li", inhalt)) if (li !== eine) li.remove(); inhalt.classList.add("eine"); }
   const leiste = machen("div", "leiste"); // bleibt beim Rollen oben stehen, damit der Knopf nichts verdeckt
-  leiste.append($("h1", inhalt), knopfMit("zu", "Schließen", kreuz));
+  const titel = $("h1", inhalt);
+  titel.tabIndex = -1;
+  leiste.append(titel, knopfMit("zu", "Schließen", kreuz));
   zettel.replaceChildren(leiste, inhalt);
+  woher = a;
   zettel.showModal();
+  titel.focus({ preventScroll: true });
   zettel.scrollTop = 0;
   if (!ruhig()) zettel.animate([{ transform: "translateY(40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 460, easing: AN });
 });
 function zuklappen() {
-  if (ruhig()) return zettel.close();
-  zettel.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(40px)", opacity: 0 }], { duration: 200, easing: "ease-in" }).onfinish = () => zettel.close();
+  const zu = () => { zettel.close(); woher.focus({ preventScroll: true }); }; // Safari findet sonst nicht dorthin zurück
+  if (ruhig()) return zu();
+  zettel.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(40px)", opacity: 0 }], { duration: 200, easing: "ease-in" }).onfinish = zu;
 }

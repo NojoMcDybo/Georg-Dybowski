@@ -11,14 +11,16 @@ const sag = (...t) => { const z = t.map((x) => (typeof x === "string" ? x : JSON
 
 const fahrer = spawn("safaridriver", ["-p", String(PORT)], { stdio: "inherit" });
 const wd = async (methode, pfad, inhalt, frist = 280000) => {
-  const r = await fetch(`http://localhost:${PORT}${pfad}`, { method: methode, headers: { "Content-Type": "application/json" }, body: inhalt ? JSON.stringify(inhalt) : undefined, signal: AbortSignal.timeout(frist) });
+  const frage = () => fetch(`http://localhost:${PORT}${pfad}`, { method: methode, headers: { "Content-Type": "application/json", Connection: "close" }, body: inhalt ? JSON.stringify(inhalt) : undefined, signal: AbortSignal.timeout(frist) });
+  const r = await frage().catch(async (f) => { if (f.name === "TimeoutError") throw f; await warte(1000); return frage(); }); // nach langer Pause legt der Fahrer manchmal auf
   const j = await r.json();
   if (j.value?.error) throw new Error(`${j.value.error}: ${j.value.message}`);
   return j.value;
 };
 
 // Bilder ohne Fernsteuerung: der echte Bildschirm mit den Leisten von Safari
-const ohneSteuerung = (name) => { try { ART === "iphone" ? execFileSync("xcrun", ["simctl", "io", geraet.udid, "screenshot", "--type=jpeg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }) : execFileSync("screencapture", ["-x", "-t", "jpg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }); } catch (f) { sag("Bildschirmfoto:", f.message.slice(0, 120)); } };
+let schirmGeht = true;
+const ohneSteuerung = (name) => { if (schirmGeht) try { ART === "iphone" ? execFileSync("xcrun", ["simctl", "io", geraet.udid, "screenshot", "--type=jpeg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }) : execFileSync("screencapture", ["-x", "-t", "jpg", `${ORDNER}/schirm-${name}.jpg`], { stdio: "ignore", timeout: 30000 }); } catch (f) { schirmGeht = false; sag("Bildschirmfotos gehen nicht:", f.message.slice(0, 120)); } };
 // Der Simulator braucht nach dem Start eine Weile, bis er Adressen öffnet
 const oeffne = async (p) => { for (let i = 0; i < 8; i++) { try { execFileSync("xcrun", ["simctl", "openurl", geraet.udid, BASIS + p], { stdio: "ignore", timeout: 90000 }); return; } catch (f) { if (i === 7) throw f; await warte(10000); } } };
 let geraet;
@@ -114,7 +116,7 @@ try {
     const zeige = (x, y) => wd("POST", `${s}/actions`, { actions: [{ ...finger, actions: [{ type: "pointerMove", duration: 0, x: 500, y: 380 }, { type: "pointerMove", duration: 120, x, y }] }] });
     await zeige(b - 30, 420); await warte(250); await bild("rand"); await warte(2200); await bild("nach-rand"); return lage();
   });
-  await schritt("Galerie", async () => { await auf("/chamberjazz/"); await tippe(".bildknopf"); await warte(1500); await bild("galerie"); const da = await js(`document.querySelector("dialog[open]")?.className`); await js(`(document.querySelector("dialog[open]")?.close(), 1)`); return da; });
+  await schritt("Galerie", async () => { await auf("/chamberjazz/"); await tippe(".bildknopf"); await warte(1500); await bild("galerie"); await warte(3000); await bild("galerie-spaeter"); const da = await js(`(() => { const d = document.querySelector("dialog[open]"), i = d?.querySelector("img"), r = i?.getBoundingClientRect(); return d && { fenster: d.className, grund: getComputedStyle(d).backgroundColor, foto: i.currentSrc, geladen: i.naturalWidth, groesse: [Math.round(r.width), Math.round(r.height)], fokus: document.activeElement.nodeName }; })()`); await js(`(document.querySelector("dialog[open]")?.close(), 1)`); return da; });
   await schritt("Bestellzettel", async () => { await warte(600); await tippe(".welt.chamberjazz [data-bestellen]"); await warte(1600); await bild("bestellzettel"); return { ...(await lage()), zettel: await js(`document.querySelector("dialog[open]")?.className`) }; });
   for (const [p, n] of [["/", "seite-start"], ["/chamberjazz/", "seite-chamberjazz"], ["/social/", "seite-social"]]) await schritt(n, async () => { await auf(p); await durch(n); return lage(); });
   for (const [p, n] of [["/bestellen/", "bestellen"], ["/links/", "links"], ["/bearbeiten/hilfe/", "hilfe"], ["/gibtsnicht", "nicht-gefunden"]]) await schritt(n, async () => { await auf(p); await bild(n); return lage(); });

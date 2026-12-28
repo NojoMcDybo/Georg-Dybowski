@@ -212,9 +212,10 @@ html:not(.js) .dreher{display:none}
 .fotos .schmal{display:none}
 @media (max-width:760px){.fotos .breit{display:none}.fotos .schmal{display:block}}
 /* Ein Foto groß ansehen */
-.lichtbild{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:none;color:#fff;overflow:hidden}
-.lichtbild::backdrop{background:rgba(15,17,19,.95);animation:hell .3s both}
-.lichtbild img{position:absolute;inset:0;margin:auto;max-width:92vw;max-height:80dvh;width:auto;height:auto}
+.lichtbild{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0F1113;color:#fff;overflow:hidden;transition:background-color .25s}
+@starting-style{.lichtbild[open]{background-color:transparent}}
+.lichtbild::backdrop{background:none}
+.lichtbild img{--max-b:92vw;--max-h:80dvh;position:absolute;inset:0;margin:auto;--w:min(var(--max-b),var(--max-h)*var(--b)/var(--h),var(--b)*1px);width:var(--w);height:calc(var(--w)*var(--h)/var(--b))} /* steht sofort in voller Größe da, auch solange das große Foto noch lädt */
 .lichtbild p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));padding:0 20px;text-align:center;font-size:.95rem}
 .lichtbild button{position:absolute;z-index:2;display:grid;place-items:center;width:56px;height:56px}
 .lichtbild button .sym{width:30px;height:30px}
@@ -223,9 +224,9 @@ html:not(.js) .dreher{display:none}
 .lichtbild .vor{right:14px;top:calc(50% - 28px)}
 .lichtbild .zurueck{left:14px;top:calc(50% - 28px)}
 .lichtbild .zurueck .sym{rotate:180deg}
-.lichtbild.geht-zu::backdrop{opacity:0;transition:opacity .25s}
+.lichtbild.geht-zu{background-color:transparent}
 .lichtbild.geht-zu :is(p,button){opacity:0}
-@media (max-width:760px){.lichtbild .vor,.lichtbild .zurueck{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}.lichtbild .vor{right:calc(50% - 66px)}.lichtbild .zurueck{left:calc(50% - 66px)}.lichtbild img{max-width:100vw;max-height:66dvh}}
+@media (max-width:760px){.lichtbild .vor,.lichtbild .zurueck{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}.lichtbild .vor{right:calc(50% - 66px)}.lichtbild .zurueck{left:calc(50% - 66px)}.lichtbild img{--max-b:100vw;--max-h:66dvh}}
 @keyframes hell{from{opacity:0}}
 
 /* --- Social --- */
