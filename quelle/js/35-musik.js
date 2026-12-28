@@ -62,6 +62,7 @@ const spieler = $(".spieler");
 if (spieler) {
   const bild = $("img", spieler), wechsel = $("[data-tun=wechseln]", spieler), dreht = $(".scheibe", spieler).animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 1800, iterations: Infinity });
   dreht.pause();
+  new ResizeObserver(() => document.body.style.setProperty("--leiste", `${spieler.offsetHeight}px`)).observe(spieler); // so hoch bleibt der Platz am Seitenende frei
   Musik.hoerer.add(() => {
     const cd = Musik.platten[Musik.nr], s = cd?.proben[Musik.probe], da = !!s && !Musik.tisch;
     spieler.hidden = !da;

@@ -227,7 +227,17 @@ html:not(.js) .dreher{display:none}
 .lichtbild .zurueck .sym{rotate:180deg}
 .lichtbild.geht-zu,.lichtbild.geht-zu::backdrop{background-color:transparent}
 .lichtbild.geht-zu :is(p,button){opacity:0}
-@media (max-width:760px){.lichtbild .vor,.lichtbild .zurueck{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}.lichtbild .vor{right:calc(50% - 66px)}.lichtbild .zurueck{left:calc(50% - 66px)}.lichtbild img{--max-b:100vw;--max-h:66dvh}}
+@media (min-width:761px) and (min-height:600px){.lichtbild img{--max-h:min(80dvh,100dvh - 9rem)}}
+@media (max-width:760px){ /* Pfeile über der Unterschrift. Sie bleiben beim Blättern stehen und rücken nur bei sehr großer Schrift nach oben */
+  .lichtbild[open]{display:grid;grid-template:1fr auto auto/1fr 1fr;gap:17px 20px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .lichtbild p{position:static;z-index:1;grid-area:3/1/auto/-1;min-height:3.2em;line-height:1.6}
+  .lichtbild :is(.vor,.zurueck){position:static;grid-row:2}
+  .lichtbild .vor{grid-column:2}
+  .lichtbild .zurueck{grid-column:1;justify-self:end}
+  .lichtbild img{--max-b:100vw;--max-h:66dvh}
+  .gross .lichtbild img{--max-h:54dvh;bottom:36%}
+  .gross .lichtbild p{font-size:.8rem}
+}
 @keyframes hell{from{opacity:0}}
 
 /* --- Social --- */
