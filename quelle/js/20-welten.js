@@ -13,6 +13,22 @@ function schieber(stelle, gleitend) {
   s.style.setProperty("--w", `${misch(a.offsetWidth, b.offsetWidth, t)}px`);
 }
 
+// Wer am Handy eine sehr große Schrift einstellt, bekommt jede Reihe der Pille so groß, wie sie ins Bild passt
+function einpassen() {
+  let eng = false;
+  for (const reihe of $$(".punkte,.pille", insel)) {
+    const a = $$("a", reihe), fest = a.length ? a.length * 2 * parseFloat(getComputedStyle(a[0]).paddingLeft) + 4 : 0, platz = document.documentElement.clientWidth - 32;
+    const breit = () => a.reduce((s, e) => s + e.offsetWidth, 4);
+    reihe.style.removeProperty("--passt");
+    for (let f = 1, i = 0; i < 3 && breit() > platz + 3; i++) {
+      eng = true;
+      f *= (platz - fest) / (breit() - fest);
+      reihe.style.setProperty("--passt", f.toFixed(3));
+    }
+  }
+  document.documentElement.classList.toggle("gross", eng);
+}
+
 if (haupt) {
   const basis = haupt.dataset.basis, PFADE = [`${basis}chamberjazz/`, basis, `${basis}social/`], NAMEN = ["ChamberJazz", "Künstler", "Social"];
   const weltVon = (p) => PFADE.indexOf(p.replace(/index\.html$/, ""));
@@ -42,6 +58,7 @@ if (haupt) {
     insel.dataset.ton = el.classList[1];
     insel.classList.remove("schmal");
     punkte.innerHTML = menues[ziel];
+    einpassen();
     schieber(ziel, gleitend); // erst jetzt: Die Abschnitte bestimmen mit, wie breit die Pille ist
     if (gleitend && !ruhig()) punkte.animate([{ opacity: 0, transform: `translateX(${ziel > Welten.nr ? 24 : -24}px)` }, { opacity: 1, transform: "none" }], { duration: 500, delay: 260, easing: AN, fill: "backwards" });
     document.body.classList.replace(document.body.classList[0], el.classList[1]); // die erste Klasse ist die Welt, „mit-spieler“ bleibt
@@ -300,8 +317,9 @@ if (haupt) {
   };
 }
 if (pille) {
-  const neu = () => schieber(Math.max(0, $$("a", pille).findIndex((a) => a.hasAttribute("aria-current"))), false);
+  const neu = () => { einpassen(); schieber(Math.max(0, $$("a", pille).findIndex((a) => a.hasAttribute("aria-current"))), false); };
   addEventListener("resize", neu);
   document.fonts?.ready.then(neu);
+  if ($(".sprung")) new ResizeObserver(neu).observe($(".sprung")); // seine Breite hängt nur an der Schriftgröße
   if (!haupt) $(".schieber", pille).hidden = true;
 }

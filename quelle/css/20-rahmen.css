@@ -4,18 +4,18 @@
 .insel[data-ton=chamberjazz]{--flaeche:#3A2A21;--kante:#6B5548;--schrift:#FBF7F3;--knopf:#F4ECE5;--knopf-schrift:#2E2119;--strich:#E6CBB4}
 .insel[data-ton=social]{--flaeche:#1B3345;--kante:#48687F;--schrift:#fff;--knopf:#fff;--knopf-schrift:#1B3345;--strich:#A9CFE8}
 .pille{position:relative;display:flex;gap:2px}
-.pille a{position:relative;z-index:1;flex:1 0 auto;text-align:center;padding:10px 17px;border-radius:999px;font-size:.95rem;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none;transition:color .5s}
+.pille a{position:relative;z-index:1;flex:1 0 auto;text-align:center;padding:10px 17px;border-radius:999px;font-size:calc(.95rem*var(--passt,1));font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:none;transition:color .5s}
 .pille a[aria-current]{color:var(--knopf-schrift);background:var(--knopf)}
 .schieber{display:none}
 .js .pille a[aria-current]{background:none}
 .js .schieber{display:block;position:absolute;left:0;top:0;height:100%;width:var(--w,0);transform:translateX(var(--x,0));border-radius:999px;background:var(--knopf);transition:background-color .6s}
 .punkte{display:flex;justify-content:center;overflow:hidden;max-height:44px;transition:max-height .45s var(--aus),opacity .3s}
-.punkte a{position:relative;padding:11px 12px 9px;font-size:.9rem;line-height:1.35;text-decoration:none;white-space:nowrap}
+.punkte a{position:relative;flex:none;padding:11px 12px 9px;font-size:calc(.9rem*var(--passt,1));line-height:1.35;text-decoration:none;white-space:nowrap}
 .punkte a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--strich);opacity:0}
 .punkte a.hier::after{opacity:1}
 @media (hover:hover){.punkte a:hover::after{opacity:1}}
 .insel.schmal .punkte{max-height:0;opacity:0;visibility:hidden;transition:max-height .35s var(--aus),opacity .15s,visibility 0s .35s}
-@media (max-width:480px){.insel{top:calc(10px + env(safe-area-inset-top))}.pille a{padding-inline:13px;font-size:.9rem}.punkte a{padding-inline:8px;font-size:.86rem}.punkte a::after{left:8px;right:8px}}
+@media (max-width:480px){.insel{top:calc(10px + env(safe-area-inset-top))}.pille a{padding-inline:13px;font-size:calc(.9rem*var(--passt,1))}.punkte a{padding-inline:8px;font-size:calc(.86rem*var(--passt,1))}.punkte a::after{left:8px;right:8px}}
 @media (hover:none),(max-width:900px){.pille a,.punkte a{display:grid;place-items:center;min-width:44px;min-height:44px;padding-block:4px}} /* Platz für den Daumen */
 @media (max-width:999px) and (max-height:500px){.insel{top:calc(8px + env(safe-area-inset-top))}.punkte{display:none}} /* Handy quer: Höhe ist knapp */
 
@@ -59,8 +59,9 @@
 .spieler-strich{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--f,0));background:#fff}
 
 /* Türen zu den Nachbarwelten, in deren Farben */
-.nachbarn{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
-.tuer{display:grid;align-content:center;gap:.2em;min-height:clamp(150px,20vh,210px);padding:32px var(--rand);text-decoration:none}
+.nachbarn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.gross .nachbarn{grid-auto-flow:row}
+.tuer{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:.2em;min-height:clamp(150px,20vh,210px);padding:32px var(--rand);text-decoration:none}
 .tuer b{font:500 clamp(1.5rem,1.2rem + 1.2vw,2.2rem)/1.1 var(--titel);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .tuer-r{justify-items:end;text-align:right}
 .tuer[href$="chamberjazz/"]{background:#4F3B30;color:#FBF7F3}

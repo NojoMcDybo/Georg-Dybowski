@@ -21,6 +21,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:104p
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{font:400 1.0625rem/1.6 var(--text);color:var(--fliess);background:var(--grund);overflow-x:clip;overflow-wrap:break-word;min-height:100svh;-webkit-font-smoothing:antialiased;transition:background-color .95s var(--gleiten)}
 @media (min-width:1500px){body{font-size:1.125rem}}
+.gross body{hyphens:auto} /* sehr große Schrift auf kleinem Bildschirm, siehe einpassen() in 20-welten.js */
 img,svg{display:block;max-width:100%}
 img{height:auto}
 img[loading=lazy]:not([src$=".svg"]){background:var(--hell)} /* ruhige Fläche, solange das Bild noch lädt */

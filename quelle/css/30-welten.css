@@ -231,7 +231,7 @@ html:not(.js) .dreher{display:none}
 @keyframes hell{from{opacity:0}}
 
 /* --- Social --- */
-.kanal>p a{white-space:nowrap}
+.kanal>p a{display:inline-block}
 .profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px clamp(24px,3vw,48px);margin-bottom:1.4em}
 .profil{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 16px;align-items:center;min-height:68px;text-decoration:none;color:var(--schrift)}
 .profil svg{grid-row:1/3;width:28px;height:28px;color:#fff} /* Zeichen der Plattformen nur in Schwarz oder Weiß, so wollen es die Anbieter */

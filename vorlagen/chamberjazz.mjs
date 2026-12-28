@@ -35,7 +35,7 @@ export function chamberjazzwelt({ chamberjazz: cj, cds, kontakt }, { kommend }) 
   const namen = [...new Set(fotos.map((b) => b.foto).filter(Boolean))];
   return `
 <section class="held held-cj${eigenes ? " eigenes" : ""}">
-  <div class="titelzeile"><h1>ChamberJazz</h1><p class="namen">${liste(cj.musiker).map((m) => `<span>${h(m.name)}</span>`).join(" ")}</p></div>
+  <div class="titelzeile"><h1>Chamber<wbr>Jazz</h1><p class="namen">${liste(cj.musiker).map((m) => `<span>${h(m.name)}</span>`).join(" ")}</p></div>
   ${eigenes ? bild(cj.eigenes_bild, { alt: "Das Ensemble ChamberJazz", sofort: true }) : titelbild(TITELFOTO.quer, TITELFOTO.hoch, "Georg Dybowski mit Gitarre und Matthias Keidel mit Saxophon auf der Bühne")}
 </section>
 <section class="teil ensemble" id="klang">

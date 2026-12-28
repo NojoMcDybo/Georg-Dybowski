@@ -4,12 +4,12 @@
 .gesperrt{max-width:36em;margin-top:1.1em}
 .gesperrt b,.bestellweg b{font-weight:600;color:var(--schrift)}
 .bestell-text{grid-column:1;max-width:38em}
-.bestellweg{counter-reset:weg;display:grid;gap:1em;margin-bottom:1.7em}
+.bestellweg{counter-reset:weg;display:grid;grid-template-columns:minmax(0,1fr);gap:1em;margin-bottom:1.7em}
 .bestellweg li{counter-increment:weg;position:relative;padding-left:2.2rem}
 .bestellweg li::before{content:counter(weg);position:absolute;left:0;top:-.14em;font:500 1.45rem/1.4 var(--titel);color:var(--akzent)}
 .mitteilung{grid-column:2;grid-row:1/4}
 .mitteilung img{width:100%;height:auto;background:#fff}
-.mitteilung figcaption a{display:inline-flex;align-items:center;min-height:44px;margin-right:1.2em;color:var(--schrift)}
+.mitteilung figcaption a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px;margin-right:1.2em;color:var(--schrift)}
 .bestellcds{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:30px clamp(28px,7vw,112px);margin-top:clamp(10px,2vw,28px)}
 .bestellcds li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px 20px;align-items:center;scroll-margin-top:110px}
 .bestellcds img{width:96px;height:96px;object-fit:cover}
@@ -71,5 +71,6 @@ dialog.zettel::backdrop{background:rgba(15,17,19,.72);animation:hell .3s both}
 html:not(.js) :is([data-kopieren],[data-kopieren-von],.auswahl-reihe,[data-mehr],.probe .sym){display:none}
 html:not(.js) .wand .spaeter{display:block}
 html:not(.js) :is(.probe,.huelle,.bildknopf){cursor:default}
+html:not(.js) :is(.pille,.punkte){flex-wrap:wrap;justify-content:center;max-height:none}
 html:not(.js) .probe{grid-template-columns:minmax(0,1fr) auto}
 html:not(.js) .probe-titel{grid-column:1}
