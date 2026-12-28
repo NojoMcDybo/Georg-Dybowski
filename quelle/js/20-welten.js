@@ -166,14 +166,15 @@ if (haupt) {
   addEventListener("scroll", () => {
     if (Welten.schiebt) return;
     const y = scrollY, d = y - letzte;
-    if (y < 140 || (d < -7 && !springt) || (maus.matches && insel.matches(":hover"))) insel.classList.remove("schmal"); else if (d > 7 || springt) insel.classList.add("schmal");
+    if (y < 140 || (!springt && (d < -7 || (maus.matches && insel.matches(":hover"))))) insel.classList.remove("schmal"); else if (d > 7 || springt) insel.classList.add("schmal");
     letzte = y;
     entspanne();
     clearTimeout(merkZeit);
     merkZeit = setTimeout(merke, 260);
   }, { passive: true });
   insel.addEventListener("focusin", () => insel.classList.remove("schmal"));
-  insel.addEventListener("pointerenter", () => insel.classList.remove("schmal"));
+  for (const art of ["pointerenter", "pointermove"]) insel.addEventListener(art, () => { if (!springt) insel.classList.remove("schmal"); });
+  insel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && scrollY >= 140 && !$(":focus-visible", insel)) insel.classList.add("schmal"); });
 
   function beobachte(welt) {
     beob?.disconnect();
