@@ -140,7 +140,7 @@ if (haupt) {
     const u = new URL(a.href), ziel = u.origin === location.origin ? weltVon(u.pathname) : -1;
     if (ziel < 0) return;
     if (ziel !== Welten.nr) { e.preventDefault(); gehe(ziel, { anker: u.hash, fokus: !a.closest(".insel,.rand") }); }
-    else if (!u.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: ruhig() ? "instant" : "smooth" }); }
+    else if (!u.hash) { e.preventDefault(); if (location.hash) history.replaceState(history.state, "", PFADE[ziel]); scrollTo({ top: 0, behavior: ruhig() ? "instant" : "smooth" }); }
     else { springt = true; clearTimeout(sprungEnde); sprungEnde = setTimeout(() => (springt = false), 1600); }
   });
 
