@@ -4,7 +4,8 @@
   *,*::before,*::after{animation:none!important;transition:none!important}
   .kuenstler,.chamberjazz,.social{--grund:#fff;--hell:#fff;--schrift:#000;--fliess:#000;--leise:#444;--akzent:#000;--linie:#999;--rand:0px;--luft:9mm}
   body{font-size:11pt}
-  .insel,.sprung,.rand,.grenze,.saiten,.spieler,.meldung,.dreher,.nachbarn,.fuss,.abzeichen,.held>picture,.knopf,button:not(.huelle,.bildknopf,.probe),.probe .sym{display:none!important}
+  .insel,.sprung,.rand,.grenze,.saiten,.spieler,.meldung,.dreher,.nachbarn,.fuss,.abzeichen,.apple,.held>picture,.knopf,button:not(.huelle,.bildknopf,.probe),:is(.probe,.video-bild) .sym{display:none!important}
+  .profil svg{color:#000}
   .held{height:auto!important}
   .held :is(.held-text,.titelzeile){padding:0 0 8mm!important}
   .schlicht>main{padding:0}
