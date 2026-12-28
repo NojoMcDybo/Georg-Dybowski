@@ -215,7 +215,7 @@ html:not(.js) .dreher{display:none}
 .lichtbild{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0F1113;color:#fff;overflow:hidden;transition:background-color .25s}
 @starting-style{.lichtbild[open]{background-color:transparent}}
 .lichtbild::backdrop{background:none}
-.lichtbild img{--max-b:92vw;--max-h:80dvh;position:absolute;inset:0;margin:auto;--w:min(var(--max-b),var(--max-h)*var(--b)/var(--h),var(--b)*1px);width:var(--w);height:calc(var(--w)*var(--h)/var(--b))} /* steht sofort in voller Größe da, auch solange das große Foto noch lädt */
+.lichtbild img{--max-b:92vw;--max-h:80dvh;position:absolute;inset:0;margin:auto;--w:min(var(--max-b),var(--max-h)*var(--b)/var(--h),var(--b)*1px);width:var(--w);height:calc(var(--w)*var(--h)/var(--b));background:#1F2327;color:transparent} /* steht sofort in voller Größe da, auch solange das Foto noch lädt */
 .lichtbild p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));padding:0 20px;text-align:center;font-size:.95rem}
 .lichtbild button{position:absolute;z-index:2;display:grid;place-items:center;width:56px;height:56px}
 .lichtbild button .sym{width:30px;height:30px}

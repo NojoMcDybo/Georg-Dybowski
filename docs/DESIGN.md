@@ -23,6 +23,7 @@ Saira für Titel und Namen, weil sie der Schrift auf den Hüllen ähnelt. Asap f
 - Überschrift links, Inhalt rechts, auf dem Handy untereinander. Alles steht an denselben zwei Linien.
 - Fotos bleiben, wie sie aufgenommen wurden, rechteckig und mit dem Namen des Fotografen.
 - Cover sind klein und stehen neben dem Titel, außer bei den CDs selbst. Georgs Fotos sind immer das Größte auf der Seite.
+- Solange ein Bild lädt, steht an seiner Stelle eine ruhige Fläche. Die Galerie zeigt sofort das kleine Foto und tauscht es gegen das große, sobald es da ist.
 - Linien nur in echten Listen. Ein Knopf nur für das, was man wirklich tun soll, sonst unterstrichene Links.
 - Rechtecke ohne Schmuck. Rund ist nur, was auch in echt rund ist: Platte, Teller und die Pille aus dem Prototyp.
 - Überschriften nennen, was kommt: „Konzerte“, „CDs“, „Kontakt“.
