@@ -62,7 +62,6 @@ if (haupt) {
     schieber(ziel, gleitend); // erst jetzt: Die Abschnitte bestimmen mit, wie breit die Pille ist
     if (gleitend && !ruhig()) punkte.animate([{ opacity: 0, transform: `translateX(${ziel > Welten.nr ? 24 : -24}px)` }, { opacity: 1, transform: "none" }], { duration: 500, delay: 260, easing: AN, fill: "backwards" });
     document.body.classList.replace(document.body.classList[0], el.classList[1]); // die erste Klasse ist die Welt, „mit-spieler“ bleibt
-    document.body.classList.remove("unten");
     document.title = el.dataset.titel;
     $("meta[name=theme-color]").content = el.dataset.farbe;
     for (const [s, n] of [["l", ziel - 1], ["r", ziel + 1]]) {
@@ -194,11 +193,8 @@ if (haupt) {
   for (const art of ["pointerenter", "pointermove"]) insel.addEventListener(art, () => { if (!springt) insel.classList.remove("schmal"); });
   insel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && scrollY >= 140 && !$(":focus-visible", insel)) insel.classList.add("schmal"); });
 
-  const amFuss = new IntersectionObserver((e) => document.body.classList.toggle("unten", e.at(-1).isIntersecting));
   function beobachte(welt) {
     beob?.disconnect();
-    amFuss.disconnect();
-    amFuss.observe($(".fuss", welt));
     const links = $$("a", punkte), ziele = links.map((a) => $(a.hash, welt)), drin = new Set();
     beob = new IntersectionObserver((e) => {
       for (const x of e) x.isIntersecting ? drin.add(x.target) : drin.delete(x.target);

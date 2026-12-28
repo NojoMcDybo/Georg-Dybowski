@@ -214,7 +214,7 @@ html:not(.js) .dreher{display:none}
 @media (pointer:coarse){html:has(dialog[open]){overflow:hidden}} /* die Seite hinter einem Fenster bleibt, wo sie ist */
 /* Ein Foto groß ansehen */
 .lichtbild{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#0F1113;color:#fff;overflow:hidden;transition:background-color .25s}
-.lichtbild::backdrop{background:#0F1113;transition:background-color .25s} /* reicht auf dem iPhone auch hinter die Leisten von Safari */
+.lichtbild::backdrop{background:#0F1113;transition:background-color .25s} /* deckt auch, während Safari seine Leisten ein- und ausfährt */
 @starting-style{.lichtbild[open],.lichtbild[open]::backdrop{background-color:transparent}}
 .lichtbild img{--max-b:92vw;--max-h:80dvh;position:absolute;inset:0;margin:auto;--w:min(var(--max-b),var(--max-h)*var(--b)/var(--h),var(--b)*1px);width:var(--w);height:calc(var(--w)*var(--h)/var(--b));background:#1F2327;color:transparent} /* steht sofort in voller Größe da, auch solange das Foto noch lädt */
 .lichtbild p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));padding:0 20px;text-align:center;font-size:.95rem}

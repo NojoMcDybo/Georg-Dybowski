@@ -72,10 +72,7 @@
 .fuss{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding:22px var(--rand) calc(22px + env(safe-area-inset-bottom));background:var(--grund);color:var(--leise);font-size:.94rem}
 .fuss nav{display:flex;flex-wrap:wrap;gap:0 22px}
 .fuss a{display:inline-flex;align-items:center;min-height:44px;color:var(--schrift)}
-.nachbarn+.fuss{background:#14181C;--leise:#C3CAD1;--schrift:#fff}
-.nachbarn+.fuss :focus-visible{outline-color:#fff}
 .mit-spieler .fuss{padding-bottom:calc(var(--leiste,75px) + 29px + env(safe-area-inset-bottom))}
-@supports (-webkit-touch-callout:none){.unten{background:#14181C;transition:none}} /* iPhone: Unter dem Fuß schwebt die Leiste von Safari, bis dorthin geht seine Farbe weiter */
 
 /* Auf der kostenlosen Testadresse klebt unten rechts ein Netlify-Abzeichen */
 [data-netlify]:not(.mit-spieler) .fuss{padding-bottom:88px}
