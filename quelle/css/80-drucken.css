@@ -1,0 +1,15 @@
+/* Ausdrucken: nur der Inhalt, schwarz auf weiß. Auf A4 gilt sonst die Anordnung vom Handy. */
+@page{margin:16mm 17mm}
+@media print{
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .kuenstler,.chamberjazz,.social{--grund:#fff;--hell:#fff;--schrift:#000;--fliess:#000;--leise:#444;--akzent:#000;--linie:#999;--rand:0px;--luft:9mm}
+  body{font-size:11pt}
+  .insel,.sprung,.rand,.grenze,.saiten,.spieler,.meldung,.dreher,.nachbarn,.fuss,.abzeichen,.held>picture,.knopf,button:not(.huelle,.bildknopf,.probe),.probe .sym{display:none!important}
+  .held{height:auto!important}
+  .held :is(.held-text,.titelzeile){padding:0 0 8mm!important}
+  .schlicht>main{padding:0}
+  h1,h2,h3{break-after:avoid}
+  figure,img,.cd,.stueck,.formular li{break-inside:avoid}
+  h2:has(+p+.formular){break-before:page} /* das Widerrufsformular bekommt sein eigenes Blatt, mit Platz zum Ausfüllen */
+  .formular li+li{padding:.6em 0 13mm;border-bottom:.5pt solid #000}
+}

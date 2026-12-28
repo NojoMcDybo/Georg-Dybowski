@@ -44,8 +44,9 @@ Die Prüfberichte liegen nur auf Nojos Rechner (`docs/PRUEFUNG.md`).
 - [x] EU-Mitteilung zur Gewährleistung, sichtbar vor der Bestellung
 - [x] Bestellablauf: Anfrage, Angebot mit allen Angaben, Vertrag erst mit der Zahlung
 - [x] Bearbeiten, Speichern, Foto und Hörprobe hochladen getestet
-- [x] Edge, Firefox und Safari auf dem Mac geprüft
-- [ ] Echtes iPhone in die Hand nehmen: Wischen, Hörprobe, Stummschalter
+- [x] Edge, Firefox und Safari auf dem Mac geprüft, dazu Drucken und der Windows-Kontrastmodus
+- [x] iPhone-Simulator mit echtem Safari: alle Seiten, Wischen, Galerie und Bestellfenster, dort aber nur per Programm bedient
+- [ ] Echtes iPhone in die Hand nehmen: Tippen, Wischen, Hörprobe, Stummschalter
 - [ ] Dasselbe mit Georgs Konto auf seinem Gerät (TESTADRESSE.md Schritt 7 und 9)
 - [ ] Georg schickt mit jedem Angebot die Belehrung und das PDF mit (Hilfeseite)
 

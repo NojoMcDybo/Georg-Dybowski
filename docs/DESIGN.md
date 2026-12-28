@@ -27,6 +27,7 @@ Saira für Titel und Namen, weil sie der Schrift auf den Hüllen ähnelt. Asap f
 - Linien nur in echten Listen. Ein Knopf nur für das, was man wirklich tun soll, sonst unterstrichene Links.
 - Rechtecke ohne Schmuck. Rund ist nur, was auch in echt rund ist: Platte, Teller und die Pille aus dem Prototyp.
 - Überschriften nennen, was kommt: „Konzerte“, „CDs“, „Kontakt“.
+- Ausgedruckt bleibt nur der Inhalt, schwarz auf weiß. Das Widerrufsformular bekommt ein eigenes Blatt mit Platz zum Ausfüllen (`quelle/css/80-drucken.css`).
 
 ## Saiten
 Die sechs Saiten von Georgs Gitarre laufen durch die Website. Im Titelfoto liegen sie genau auf den echten Saiten, darunter spannen sie sich weiter bis zum nächsten Foto. So trennen sie auch die Überschriften links vom Inhalt rechts.
