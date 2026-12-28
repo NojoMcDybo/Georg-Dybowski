@@ -9,7 +9,8 @@ fs.mkdirSync(ORDNER, { recursive: true });
 const warte = (ms) => new Promise((r) => setTimeout(r, ms)), protokoll = [];
 const sag = (...t) => { const z = t.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); protokoll.push(z); console.log(z); };
 
-const fahrer = spawn("safaridriver", ["-p", String(PORT)], { stdio: "inherit" });
+const starteFahrer = () => spawn("safaridriver", ["-p", String(PORT)], { stdio: "inherit" });
+let fahrer = starteFahrer();
 const wd = async (methode, pfad, inhalt, frist = 280000) => {
   const frage = () => fetch(`http://localhost:${PORT}${pfad}`, { method: methode, headers: { "Content-Type": "application/json", Connection: "close" }, body: inhalt ? JSON.stringify(inhalt) : undefined, signal: AbortSignal.timeout(frist) });
   const r = await frage().catch(async (f) => { if (f.name === "TimeoutError") throw f; await warte(1000); return frage(); }); // nach langer Pause legt der Fahrer manchmal auf
@@ -41,7 +42,17 @@ await warte(1500);
 
 const wunsch = ART === "mac" ? { browserName: "Safari" } : { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": geraet.udid };
 let sitzung;
-for (let i = 0; i < 4 && !sitzung; i++) sitzung = await wd("POST", "/session", { capabilities: { alwaysMatch: wunsch } }).catch((f) => { sag("Sitzung:", f.message); return warte(4000); });
+for (let i = 0; i < 4 && !sitzung; i++) {
+  if (i) { // ein hängender Versuch hält Safari besetzt, deshalb beides neu starten
+    fahrer.kill("SIGKILL");
+    if (ART === "iphone") try { execFileSync("xcrun", ["simctl", "terminate", geraet.udid, "com.apple.mobilesafari"], { stdio: "ignore", timeout: 60000 }); } catch {}
+    await warte(3000);
+    fahrer = starteFahrer();
+    if (ART === "iphone") await oeffne("/links/");
+    await warte(ART === "iphone" ? 15000 : 1500);
+  }
+  sitzung = await wd("POST", "/session", { capabilities: { alwaysMatch: wunsch } }).catch((f) => { sag("Sitzung:", f.message); return null; });
+}
 if (!sitzung) {
   // Ohne Fernsteuerung bleiben die Bilder: jede Seite an ihren Sprungmarken
   if (ART === "iphone") for (const [p, n] of [["/", "start"], ["/#konzerte", "konzerte"], ["/#platten", "cds"], ["/#ueber", "ueber"], ["/#kontakt", "kontakt"], ["/#veranstalter", "veranstalter"], ["/chamberjazz/", "chamberjazz"], ["/chamberjazz/#klang", "klang"], ["/chamberjazz/#cj-platten", "cj-cds"], ["/chamberjazz/#einladen", "einladen"], ["/chamberjazz/#bilder", "bilder"], ["/social/", "social"], ["/social/#neu", "neu"], ["/social/#videos", "videos"], ["/social/#garden-gates", "garden-gates"], ["/social/#folgen", "folgen"], ["/bestellen/", "bestellen"]]) {
