@@ -22,13 +22,14 @@ Saira für Titel und Namen, weil sie der Schrift auf den Hüllen ähnelt. Asap f
 ## Form
 - Überschrift links, Inhalt rechts, auf dem Handy untereinander. Alles steht an denselben zwei Linien.
 - Fotos bleiben, wie sie aufgenommen wurden, rechteckig und mit dem Namen des Fotografen.
+- Cover sind klein und stehen neben dem Titel, außer bei den CDs selbst. Georgs Fotos sind immer das Größte auf der Seite.
 - Linien nur in echten Listen. Ein Knopf nur für das, was man wirklich tun soll, sonst unterstrichene Links.
 - Rechtecke ohne Schmuck. Rund ist nur, was auch in echt rund ist: Platte, Teller und die Pille aus dem Prototyp.
 - Überschriften nennen, was kommt: „Konzerte“, „CDs“, „Kontakt“.
 
 ## Saiten
 Die sechs Saiten von Georgs Gitarre laufen durch die Website. Im Titelfoto liegen sie genau auf den echten Saiten, darunter spannen sie sich weiter bis zum nächsten Foto. So trennen sie auch die Überschriften links vom Inhalt rechts.
-- **Gespannt, nicht verziert:** gerade Linien, dünn bis dick wie auf der Gitarre, eine Farbe je Welt, nie über Text und außer im Titelfoto nie über Bildern. Auf dem Handy gibt es sie nur neben dem Namen, sonst fehlt dem Text der Platz.
+- **Gespannt, nicht verziert:** gerade Linien, dünn bis dick wie auf der Gitarre, eine Farbe je Welt, nie über Text und außer im Titelfoto nie über Bildern. Auf dem Handy stehen die sechs nur neben Georgs Namen, sonst fehlt dem Text der Platz. Die Saiten am Rand gibt es überall.
 - **Zupfen:** Wer mit der Maus darüberfährt, lässt sie kurz schwingen, ohne Ton. Beim Öffnen schwingen sie einmal leicht an.
 - **Seitenwechsel:** An jedem Rand steht eine Saite. Der Zeiger spannt sie, nach 0,72 Sekunden schnellt sie los und die nächste Welt gleitet herein. Beim Wischen liegt sie auf der Naht zwischen den Welten.
 

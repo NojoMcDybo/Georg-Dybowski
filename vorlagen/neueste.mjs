@@ -42,12 +42,17 @@ export async function veroeffentlichungen({ musik = {}, veroeffentlichungen: fes
 
 const videonummer = (link) => /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/.exec(link || "")?.[1];
 
-export async function videos(kanaele) {
+async function mitTitel(v) {
+  const nr = videonummer(v.link);
+  if (nr && !v.titel) v.titel = await holen(`https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${nr}`).then((a) => a.json()).then((a) => a.title).catch(() => "Video");
+  return nr;
+}
+
+export async function videos(kanaele, ohneBild) {
+  await Promise.all(liste(ohneBild).map(mitTitel));
   await Promise.all(liste(kanaele).flatMap((k) => liste(k.videos)).map(async (v) => {
-    const nr = videonummer(v.link);
-    if (!nr) return;
-    if (!v.titel) v.titel = await holen(`https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${nr}`).then((a) => a.json()).then((a) => a.title).catch(() => "Video");
-    if (v.bild && vorhanden(v.bild)) return;
+    const nr = await mitTitel(v);
+    if (!nr || (v.bild && vorhanden(v.bild))) return;
     const p = `/bilder/videos/${nr}.jpg`;
     for (const groesse of ["maxresdefault", "hqdefault"]) {
       try {

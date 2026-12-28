@@ -138,7 +138,7 @@ singletons:
               - &beschreibung { name: beschreibung, label: "Was ist zu sehen?", widget: string, hint: Hilft blinden Menschen und Google. }
               - &fotovon { name: foto, label: Foto von, widget: string, required: false }
       - name: mitspieler
-        label: Mitmusiker
+        label: Duos und Quartett
         fields:
           - name: besetzungen
             label: Musiker und Gruppen
@@ -207,7 +207,7 @@ singletons:
           - name: abende
             label: Besondere Konzerte
             label_singular: Konzert
-            hint: Die neuesten stehen von selbst oben.
+            hint: Die Reihenfolge hier ist die Reihenfolge auf der Website.
             widget: list
             required: false
             collapsed: true
@@ -236,6 +236,7 @@ singletons:
         label: Für Veranstalter
         fields:
           - { name: einladung_text, label: Text, widget: text, required: false, hint: Leer lassen blendet den Abschnitt aus. }
+          - { name: kurztext, label: Kurztext für Programmheft und Presse, widget: text, required: false, hint: Veranstalter können ihn mit einem Klick kopieren. }
           - { name: einladung_video, label: Link zu einem Video von ChamberJazz, widget: string, required: false, hint: "Zum Beispiel von YouTube. Dann erscheint ein Link „Video von ChamberJazz“.", pattern: ["^(https?://.+)?$", "Bitte mit https:// beginnen"] }
       - name: bilder
         label: Fotos
@@ -327,6 +328,18 @@ singletons:
         fields:
           - { name: gardengates_text, label: Text, widget: text }
           - { name: gardengates_link, label: Link zu Spotify, widget: string }
+          - name: gardengates_videos
+            label: Videos von Garden Gates
+            label_singular: Video
+            hint: Sie stehen als Links unter den Titeln. Es genügt der Link, den Titel holt sich die Website selbst.
+            widget: list
+            required: false
+            collapsed: true
+            add_to_top: true
+            summary: "{{titel}} {{link}}"
+            fields:
+              - { name: link, label: Link zum Video bei YouTube, widget: string, pattern: ["^https?://.+$", "Bitte mit https:// beginnen"] }
+              - { name: titel, label: Titel, widget: string, required: false, hint: Leer lassen übernimmt den Titel von YouTube. }
 
   - name: kontakt
     label: Kontakt und Links

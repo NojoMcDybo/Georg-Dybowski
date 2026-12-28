@@ -1,5 +1,5 @@
 // Mittlere Welt: Der Künstler
-import { h, pfad, liste, absaetze, bild, bildmasse, titelbild, mailto, extern, istLink, kennung, vorhanden, MONATE } from "./hilfen.mjs";
+import { h, pfad, liste, absaetze, bild, bildmasse, titelbild, mailto, extern, istLink, kennung, vorhanden, MONATE, heute } from "./hilfen.mjs";
 import { fuss, nachbarn } from "./rahmen.mjs";
 import { cdteil } from "./cds.mjs";
 
@@ -26,11 +26,17 @@ function frueherTeil(frueher) {
   const nach = new Map();
   for (const k of frueher) nach.set(+k.jahr, [...(nach.get(+k.jahr) || []), k]);
   const jahre = [...nach].sort((a, b) => b[0] - a[0]).map(([j, l]) => [j, [...l].sort((a, b) => (b.monat || 0) - (a.monat || 0))]);
-  const vorn = jahre.slice(0, 2), rest = jahre.slice(2);
-  return `<h3 class="absatz">Frühere Konzerte</h3>
-    ${jahrgaenge(vorn)}
-    ${rest.length ? `<details class="mehr"><summary>Ältere Konzerte, ${rest.at(-1)[0]} bis ${rest[0][0]}</summary>${jahrgaenge(rest)}</details>` : ""}`;
+  // Offen steht nur, was noch frisch ist: dieses und letztes Jahr
+  const frisch = jahre.filter(([j]) => j >= +heute().slice(0, 4) - 1), rest = jahre.slice(frisch.length);
+  return `${frisch.length ? `<h3 class="absatz">Frühere Konzerte</h3>${jahrgaenge(frisch)}` : ""}
+    ${rest.length ? `<details class="mehr"><summary>${frisch.length ? "Ältere" : "Frühere"} Konzerte, ${rest.length > 1 ? `${rest.at(-1)[0]} bis ` : ""}${rest[0][0]}</summary>${jahrgaenge(rest)}</details>` : ""}`;
 }
+
+// --- Für Veranstalter, auch auf der Seite von ChamberJazz ---
+export const pressefotos = (k) => `<a class="knopf leise" href="${mailto(k.email, "Pressefotos", "Hallo Georg,\n\nich brauche druckfähige Fotos für:\n\nVeranstaltung:\nErscheint am:\n\nViele Grüße\n")}">Pressefotos anfragen</a>`;
+export const kurztext = (text, id, dazu = "") => `<h3 class="absatz">Kurztext für Programmheft und Presse</h3>
+    <p id="${id}">${h(text)}</p>
+    <p class="verweise"><button type="button" data-kopieren-von="${id}">Kurztext kopieren</button>${dazu}</p>`;
 
 // --- Fotos in einer Reihe: alle gleich hoch, jedes in seinem eigenen Format ---
 const verhaeltnis = (p) => { const m = bildmasse(p); return m ? (m[0] / m[1]).toFixed(3) : 1.5; };
@@ -64,11 +70,12 @@ ${cdteil(cds, kontakt, "platten")}
   <div class="ueber-text"><h2>Über mich</h2><p class="einstieg">${h(k.einstieg)}</p>${absaetze(k.text)}</div>
 </section>
 ${liste(k.besetzungen).length ? `<section class="mitmusiker" id="mitspieler">
-  <h2>Mitmusiker</h2>
+  <h2>Duos und Quartett</h2>
   <ul class="reihe">${liste(k.besetzungen).map((b) => `<li style="--r:${verhaeltnis(b.bild)}">
-    <figure>${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 92vw, 42vw" })}${nachweis(b.foto)}</figure>
+    ${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 92vw, 42vw" })}
     <h3>${h(b.name)}</h3><p class="namen">${h(b.instrument)}</p>${b.text ? `<p>${h(b.text)}</p>` : ""}
     ${b.cd && cd(b.cd) ? `<p><a href="#cd-${kennung(b.cd)}">Zur CD „${h(cd(b.cd).titel)}“</a></p>` : ""}
+    ${b.foto ? `<p class="klein">Foto: ${h(b.foto)}</p>` : ""}
   </li>`).join("\n")}</ul>
 </section>` : ""}
 ${weitere.length ? `<div class="reihe ueber-bilder">${weitere.map((b) => `<figure style="--r:${verhaeltnis(b.bild)}">${bild(b.bild, { alt: b.beschreibung, sizes: "(max-width: 760px) 92vw, 60vw" })}${nachweis(b.foto)}</figure>`).join("\n")}</div>` : ""}
@@ -85,10 +92,8 @@ ${kontakt.kurztext ? `<section class="teil veranstalter" id="veranstalter">
   <h2>Für Veranstalter</h2>
   <div>
     ${liste(kontakt.besetzungen).length ? `<dl class="besetzungen">${liste(kontakt.besetzungen).map((b) => `<div><dt>${h(b.name)}</dt><dd>${h(b.info)}</dd></div>`).join("")}</dl>` : ""}
-    <p class="knoepfe"><a class="knopf" href="${mailto(kontakt.email, "Konzertanfrage", "Hallo Georg,\n\nwir möchten dich gerne für ein Konzert anfragen.\n\nAnlass:\nDatum:\nOrt:\n\nViele Grüße\n")}">Konzert anfragen</a><a class="knopf leise" href="${mailto(kontakt.email, "Pressefotos", "Hallo Georg,\n\nich brauche druckfähige Fotos für:\n\nVeranstaltung:\nErscheint am:\n\nViele Grüße\n")}">Pressefotos anfragen</a></p>
-    <h3 class="absatz">Kurztext für Programmheft und Presse</h3>
-    <p id="kurztext">${h(kontakt.kurztext)}</p>
-    <p class="verweise"><button type="button" data-kopieren-von="kurztext">Kurztext kopieren</button>${istLink(kontakt.livevideo) ? extern(kontakt.livevideo, "", "Live-Video bei YouTube") : ""}</p>
+    <p class="knoepfe"><a class="knopf" href="${mailto(kontakt.email, "Konzertanfrage", "Hallo Georg,\n\nwir möchten dich gerne für ein Konzert anfragen.\n\nAnlass:\nDatum:\nOrt:\n\nViele Grüße\n")}">Konzert anfragen</a>${pressefotos(kontakt)}</p>
+    ${kurztext(kontakt.kurztext, "kurztext", istLink(kontakt.livevideo) ? extern(kontakt.livevideo, "", "Live-Video bei YouTube") : "")}
   </div>
 </section>` : ""}
 ${nachbarn(["ChamberJazz", "chamberjazz/", "Gitarre, Saxophon und Bass"], ["Social", "social/", "Neue Musik, Videos und Profile"])}

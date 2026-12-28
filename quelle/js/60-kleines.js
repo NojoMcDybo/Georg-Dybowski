@@ -15,7 +15,7 @@ document.addEventListener("click", async (e) => {
 
 // Veröffentlichungen: alle zeigen oder nach Reihe auswählen
 beleben.push((welt) => {
-  const wand = $(".neu .wand", welt), teil = wand?.closest(".neu");
+  const wand = $(".neu .stuecke", welt), teil = wand?.closest(".neu");
   if (!teil) return;
   const stuecke = $$("li", wand), mehr = $("[data-mehr]", teil), knoepfe = $$(".auswahl-reihe button", teil);
   mehr?.addEventListener("click", () => {

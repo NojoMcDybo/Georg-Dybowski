@@ -1,6 +1,6 @@
 # Stand
 
-**Zuletzt:** 27.12.2026 · **Nächster Checkpoint:** Nojo sieht sich die neue Website an, dann Übergabe an Georg
+**Zuletzt:** 28.12.2026 · **Nächster Checkpoint:** Nojo sieht sich die neue Website an, dann Übergabe an Georg
 
 ## Jetzt
 Die Website ist fertig gebaut und seit dem 27.12. ruhiger gestaltet, nach dem Vorbild von Georgs CD-Hüllen (DESIGN.md). Navigation, Saiten und Plattenspieler sind geblieben. Sie liegt im Zweig `neue-website`.
@@ -30,6 +30,8 @@ Ein Push nach `neue-website` veröffentlicht sofort und kostet 15 Punkte. Ohne V
 - [ ] Welche E-Mail-Adresse: Gmail (steht jetzt drin) oder info@dybomusic.de?
 - [ ] Sind außer „Weihnachten“ alle CDs lieferbar? In welchem Jahr ist welche erschienen? Sie stehen jetzt ungefähr nach dem Alter, die neueste oben, und lassen sich im Formular verschieben.
 - [ ] ChamberJazz: Die Seite beschreibt ein Trio, die Konzertankündigung für Mai 2027 ein Quartett.
+- [ ] Zwei neue Texte gegenlesen: den Kurztext über ChamberJazz (ChamberJazz, Für Veranstalter) und die zwei Sätze zum Konzert im Mai 2027. Beide sagen nur, was schon auf der Website stand.
+- [ ] Ein Foto vom Duo mit Gregorio Mangano. Bis dahin steht dort nur Text.
 - [ ] Dürfen Veranstalter Pressefotos herunterladen? Bis dahin gibt es sie auf Anfrage.
 - [ ] Konzerte seit 2022 nachtragen, ein ChamberJazz-Video auswählen, Dauer und Technik für Veranstalter
 - [ ] Datum und Autor der drei Pressezitate
@@ -54,6 +56,11 @@ Die Prüfberichte liegen nur auf Nojos Rechner (`docs/PRUEFUNG.md`).
 ## Entscheidungen
 | Datum | Entscheidung | Warum | Zurück geht so |
 |---|---|---|---|
+| 28.12.2026 | Neue Musik und Garden Gates stehen als Liste, die Cover sind klein | 87 bunte Cover nebeneinander überdeckten alles andere | `vorlagen/social.mjs` |
+| 28.12.2026 | Solange die Bestellung gesperrt ist, steht das einmal unter den CDs statt bei jeder | neunmal „Bald bestellbar“ störte beim Lesen | `kaufknopf` in vorlagen/recht.mjs |
+| 28.12.2026 | Frühere Konzerte sind eingeklappt, sobald sie mehr als ein Jahr her sind | wer kommt, sucht das nächste Konzert | `vorlagen/kuenstler.mjs` |
+| 28.12.2026 | ChamberJazz hat einen eigenen Kurztext für Veranstalter | vorher gab es nur den über Georg | `kurztext` in chamberjazz.json |
+| 28.12.2026 | Die Randsaiten gibt es auch auf dem Handy | sie zeigen, dass es zur Seite weitergeht | `.rand` in quelle/css/20-rahmen.css |
 | 27.12.2026 | Ruhige Gestaltung nach den CD-Hüllen statt Serifenschrift auf Creme, Lichtschein und Sinnsprüchen | Nojo fand die Fassung vom 24.12. kitschig, sie sah außerdem nach KI-Vorlage aus | Commit ab51cfb |
 | 27.12.2026 | Saiten durch die Website, Seitenwechsel an der Randsaite und Plattenspieler bleiben, aber schlicht gezeichnet | Wunsch von Nojo | |
 | 27.12.2026 | Tor bei Garden Gates, Akkord aus dem Datum, schwebende Cover, Countdown sind weg | reine Spielerei | Commit ab51cfb |

@@ -1,7 +1,7 @@
 // Die CDs: eine Liste für die Startseite (alle) und für ChamberJazz (nur die des Ensembles).
 // Aufgebaut wie die Hüllen selbst: links der Titel, daneben die Namen in Farbe.
 import { h, pfad, liste, bild, symbol, extern, istLink, kennung, vorhanden } from "./hilfen.mjs";
-import { kaufknopf } from "./recht.mjs";
+import { kaufknopf, fehltZumBestellen } from "./recht.mjs";
 
 export const proben = (c) => liste(c.hoerproben).filter((p) => vorhanden(p.datei));
 
@@ -13,7 +13,7 @@ const namen = (mit) => String(mit ?? "").split(/\s*,\s*|\s+(?:&|und)\s+/).map((n
 const ganz = (link) => (/spotify/i.test(link) ? "Ganz hören bei Spotify" : /apple/i.test(link) ? "Ganz hören bei Apple Music" : "Ganz hören");
 
 const eine = (cds, kontakt, c, nr, vorsatz, mitNamen) => {
-  const stuecke = proben(c), cover = bild(c.cover, { klasse: "cover", alt: `Hülle der CD „${c.titel}“`, sizes: "(max-width: 760px) 32vw, 220px" });
+  const stuecke = proben(c), kauf = kaufknopf(kontakt, cds, c) + (istLink(c.anhoeren) ? extern(c.anhoeren, "", ganz(c.anhoeren)) : ""), cover = bild(c.cover, { klasse: "cover", alt: `Hülle der CD „${c.titel}“`, sizes: "(max-width: 760px) 32vw, 220px" });
   return `<li class="cd" id="${vorsatz}${kennung(c.titel)}" data-nr="${nr}">
     ${stuecke.length ? `<button type="button" class="huelle" data-auflegen="${nr}" aria-label="${h(`${c.titel} anhören`)}"><span class="scheibe" aria-hidden="true">${bild(c.cover)}</span>${cover}</button>` : `<div class="huelle">${cover}</div>`}
     <div class="cd-kopf"><h3>${h(c.titel)}</h3>${mitNamen ? `<p class="namen">${namen(c.mit)}</p>` : ""}</div>
@@ -21,7 +21,7 @@ const eine = (cds, kontakt, c, nr, vorsatz, mitNamen) => {
       ${c.text ? `<p>${h(c.text)}</p>` : ""}
       ${c.besetzung ? `<p class="klein">${h(c.besetzung)}</p>` : ""}
       ${stuecke.length ? `<ul class="hoerproben" aria-label="Hörproben">${stuecke.map((p, n) => `<li><button type="button" class="probe" data-platte="${nr}" data-probe="${n}">${symbol("spielen")}${symbol("pause")}<span class="probe-titel">${h(p.titel)}</span><span class="probe-zeit"></span></button><noscript><audio controls preload="none" src="${h(pfad(p.datei))}"></audio></noscript></li>`).join("")}</ul>` : ""}
-      <p class="kauf">${kaufknopf(kontakt, cds, c)}${istLink(c.anhoeren) ? extern(c.anhoeren, "", ganz(c.anhoeren)) : ""}</p>
+      ${kauf ? `<p class="kauf">${kauf}</p>` : ""}
     </div>
   </li>`;
 };
@@ -45,5 +45,6 @@ export function cdteil(cds, kontakt, id, { nur = () => true, vorsatz = "cd-", mi
 
 function cdliste(alle, cds, kontakt, vorsatz, mitNamen) {
   return `<ol class="cds">${alle.map(([c, nr]) => eine(cds, kontakt, c, nr, vorsatz, mitNamen)).join("\n")}</ol>
-  <p class="klein cds-fuss">Jede CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}. <a href="${pfad("bestellen/")}" data-bestellen>So läuft die Bestellung</a>${alle.some(([c]) => proben(c).length) ? "<br>Die Hörproben sind Ausschnitte von höchstens 90 Sekunden." : ""}</p>`;
+  <div class="cds-fuss"><p class="klein">Jede CD kostet ${h(cds.preis)} ${h(cds.versandhinweis)}.${fehltZumBestellen(kontakt, cds).length ? " Bestellen kannst du hier bald." : ""}${alle.some(([c]) => proben(c).length) ? "<br>Die Hörproben sind Ausschnitte von höchstens 90 Sekunden." : ""}</p>
+  <p class="verweise"><a href="${pfad("bestellen/")}" data-bestellen>So läuft die Bestellung</a></p></div>`;
 }

@@ -7,7 +7,7 @@ const formular = (n) => `${pfad("bearbeiten/")}#/collections/_singletons/entries
 const BEREICHE = [
   ["termine", "Konzerttermine", "Kommende Konzerte. Vergangene wandern von selbst zu den früheren."],
   ["cds", "CDs und Hörproben", "Cover, Texte, Preis, Hörproben und der Hinweis „Ausverkauft“."],
-  ["kuenstler", "Startseite und Über mich", "Titelfoto, der Text über dich und deine Mitmusiker."],
+  ["kuenstler", "Startseite und Über mich", "Titelfoto, der Text über dich, die Duos und das Quartett."],
   ["chamberjazz", "ChamberJazz", "Text, Musiker, besondere Konzerte, Pressestimmen und Fotos."],
   ["musik", "Social, Videos und Neues", "YouTube-Videos, neue Musik und Garden Gates."],
   ["kontakt", "Kontakt und Links", "Adresse, E-Mail, Telefon, Profile und der Text für Veranstalter."],

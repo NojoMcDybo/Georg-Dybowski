@@ -85,7 +85,7 @@ class Grenze {
     addEventListener("resize", () => this.messen());
   }
   messen() {
-    this.hoehe = innerHeight;
+    this.hoehe = maus.matches ? innerHeight : Math.max(innerHeight, screen.height); // auf dem Handy wird das Fenster höher, wenn die Adresszeile verschwindet
     if (this.saite) Saite.laufend.delete(this.saite);
     this.svg.replaceChildren();
     this.saite = new Saite([[this.x, 0], [this.x, this.hoehe]], [[this.svg, 0, this.hoehe]], 2);
@@ -172,7 +172,7 @@ beleben.push((welt) => {
       };
       let davor = held, von = null;
       for (const el of [...welt.children].filter((e) => e !== seite && e.offsetHeight)) {
-        if (el.matches(".teil:not(.ohne-saiten)")) { von ??= kante(davor, true) ?? el.getBoundingClientRect().top - w.top; continue; }
+        if (el.matches(".teil")) { von ??= kante(davor, true) ?? el.getBoundingClientRect().top - w.top; continue; }
         if (von != null) laeufe.push([von, kante(el, false) ?? el.getBoundingClientRect().top - w.top]);
         von = null;
         davor = el;

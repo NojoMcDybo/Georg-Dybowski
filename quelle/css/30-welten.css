@@ -25,8 +25,9 @@ section>h2{scroll-margin-top:20px}
 /* --- Titelbilder: das Foto füllt die Fläche, der Titel steht auf der ruhigen Stelle --- */
 .held{position:relative;overflow:hidden}
 .held img{width:100%;height:100%;object-fit:cover}
-.titelzeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 clamp(24px,3.4vw,56px);padding:0 max(var(--rand),calc((100vw - var(--breit))/2))}
+.titelzeile{padding:0 max(var(--rand),calc((100vw - var(--breit))/2))}
 .held .namen{font-size:clamp(1.2rem,1rem + .8vw,1.75rem)}
+.titelzeile .namen{display:flex;flex-wrap:wrap;gap:0 1.4em;margin-top:.4em;font-size:clamp(1.15rem,.8rem + .75vw,1.6rem)}
 .held-termin a{color:var(--schrift);font-weight:500}
 
 .held-k{--text:calc(var(--sl) + var(--hb)*.555 + clamp(20px,2.6vw,44px));display:grid;grid-template-columns:var(--text) minmax(0,1fr);height:var(--hoehe)}
@@ -44,9 +45,9 @@ section>h2{scroll-margin-top:20px}
 
 .held-cj{height:var(--hoehe)}
 .held-s{height:clamp(420px,64svh,760px)}
-.held-cj .titelzeile,.held-s .titelzeile{position:relative;z-index:1;padding-top:clamp(120px,17svh,190px)}
-.held-s .titelzeile{grid-template-columns:minmax(0,1fr);row-gap:.25em}
+.held-cj .titelzeile,.held-s .titelzeile{position:relative;z-index:1;padding-top:clamp(112px,15svh,190px)}
 .held-cj>picture,.held-s>picture{position:absolute;inset:0}
+.held-cj>picture{bottom:-8%} /* so bleibt über den Köpfen Platz für die Namen */
 .held-cj>picture img{object-position:50% 16%}
 .held-s>picture img{object-position:50% 60%}
 .held-cj.eigenes,.held-s.eigenes{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(24px,4vw,44px)}
@@ -65,7 +66,7 @@ section>h2{scroll-margin-top:20px}
   .held-cj .titelzeile,.held-s .titelzeile{padding-top:calc(132px + env(safe-area-inset-top));padding-bottom:24px}
   .held-cj>picture,.held-s>picture{height:min(56svh,72vw)}
 }
-@media (max-width:560px){.titelzeile{grid-template-columns:minmax(0,1fr);row-gap:.4rem}}
+@media (max-width:560px){.titelzeile .namen{display:block}}
 
 /* --- Konzerte --- */
 .termine{display:grid;gap:clamp(36px,4vw,56px)}
@@ -173,10 +174,10 @@ html:not(.js) .dreher{display:none}
 .reihe>*{flex:var(--r) 1 0;min-width:0}
 .reihe img{width:100%}
 .ueber-bilder{margin:clamp(28px,5vw,72px) max(var(--rand),calc((100vw - var(--breit))/2)) 0}
-.mitmusiker h2,.musiker h2,.bilder h2,.videos h2{margin-bottom:.8em}
+.mitmusiker h2,.musiker h2,.bilder h2{margin-bottom:.8em}
 .mitmusiker h3,.musiker h3{margin-top:.75em}
 .mitmusiker .namen,.musiker .namen{margin:.1em 0 .5em}
-.mitmusiker figcaption{margin-top:.5em}
+.mitmusiker .klein{margin-top:.5em}
 @media (max-width:760px){
   .ueber{grid-template-columns:minmax(0,1fr)}
   .ueber figure{max-width:420px}
@@ -184,7 +185,7 @@ html:not(.js) .dreher{display:none}
 }
 
 /* --- Kontakt, Für Veranstalter --- */
-.kontakt .mail{margin-top:.5em;font:500 clamp(1.3rem,.95rem + 1.7vw,2.1rem)/1.3 var(--titel);color:var(--schrift)}
+.kontakt .mail{margin-top:.5em;font:500 clamp(1.3rem,1.2rem + .4vw,1.55rem)/1.3 var(--titel);color:var(--schrift)}
 .kontakt .mail a{overflow-wrap:anywhere}
 .besetzungen div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:0 1.6rem;padding:.3em 0}
 .besetzungen dt{font-weight:600;color:var(--schrift)}
@@ -194,13 +195,12 @@ html:not(.js) .dreher{display:none}
 .ensemble .held-termin{margin-top:1.4em}
 .ensemble .absatz:first-of-type{margin-top:2.4em}
 .musiker ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px clamp(18px,2.4vw,32px)}
-.musiker figure img{width:100%}
+.musiker img{width:100%}
+.musiker ul+.klein{margin-top:1.6em}
 .musiker .gast{margin-top:clamp(40px,5vw,72px)}
-.musiker .gast img{width:100%}
-.abende{display:grid;gap:1.7rem}
-.abende li{display:grid;grid-template-columns:4.2rem minmax(0,1fr)}
-.jahr{font-size:clamp(1.3rem,1.2rem + .4vw,1.55rem);color:var(--akzent)}
-.abende .wo{margin:.15em 0 .3em}
+.abende{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:2.4rem clamp(24px,3vw,48px)}
+.abende .wo{margin:.1em 0 .4em}
+.abende .wo+p{margin-top:0}
 .presse{display:grid;gap:1.5rem}
 .presse blockquote p{font-size:clamp(1.15rem,1.08rem + .35vw,1.38rem);line-height:1.45;color:var(--schrift)}
 .presse cite{font-style:normal;color:var(--leise)}
@@ -232,24 +232,24 @@ html:not(.js) .dreher{display:none}
 .profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px clamp(24px,3vw,48px);margin-bottom:1.4em}
 .profil{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 16px;align-items:center;min-height:68px;text-decoration:none;color:var(--schrift)}
 .profil svg{grid-row:1/3;width:28px;height:28px;color:#fff} /* Zeichen der Plattformen nur in Schwarz oder Weiß, so wollen es die Anbieter */
-.profil b{align-self:end;font-weight:600;line-height:1.3;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.profil b{align-self:end;line-height:1.3}
+.profil b,.stueck b{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .profil span{align-self:start;color:var(--leise);line-height:1.35}
 @media (hover:hover){.profil:hover b,.stueck:hover b,.video:hover b{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:.2em}}
-.neu header{margin-bottom:clamp(28px,3.4vw,48px)}
 .auswahl-reihe{display:flex;flex-wrap:wrap;gap:0 1.5em;margin-top:.4em}
 .auswahl-reihe button{min-width:44px;min-height:44px;margin-inline:-7px;padding-inline:7px;color:var(--schrift)}
 .auswahl-reihe [aria-pressed=true]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em;text-decoration-color:var(--akzent)}
-.wand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px clamp(14px,1.7vw,24px)}
-.wand:not(.alle,.auswahl) .spaeter{display:none}
-.stueck{display:block;text-decoration:none;font-size:.95rem;line-height:1.4}
-.stueck img{width:100%;aspect-ratio:1;object-fit:cover}
-.stueck b{display:block;margin-top:.6em;font-weight:600;color:var(--schrift)}
-.stueck span{display:block;color:var(--leise)}
+.stuecke{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px clamp(24px,3vw,48px);margin-top:1.3em}
+.stuecke:not(.alle,.auswahl) .spaeter{display:none}
+.stueck{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;line-height:1.4}
+.stueck img{width:72px;height:72px;object-fit:cover}
+.stueck b{display:block;color:var(--schrift)}
+.stueck span span{display:block;color:var(--leise)}
 .neu-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:2.2em}
 .apple img{height:44px;width:auto}
 .kanal+.kanal{margin-top:clamp(40px,4.6vw,64px)}
 .kanal>p{margin:.2em 0 1.1em}
-.kanal ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px clamp(14px,1.7vw,24px)}
+.kanal ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:26px 16px}
 .video{display:block;text-decoration:none;line-height:1.4}
 .video-bild{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#14181C}
 .video-bild img{width:100%;height:100%;object-fit:cover}
@@ -260,5 +260,3 @@ html:not(.js) .dreher{display:none}
 .titelliste li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1em;min-height:44px;break-inside:avoid}
 .titelliste a{color:var(--schrift);font-weight:500;padding:.5em 0}
 .titelliste span{color:var(--leise)}
-@media (max-width:1000px){.wand{grid-template-columns:repeat(4,minmax(0,1fr))}.kanal ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.wand{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}.stueck{font-size:.88rem}.kanal ul{grid-template-columns:repeat(2,minmax(0,1fr))}}

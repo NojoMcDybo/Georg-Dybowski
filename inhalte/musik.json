@@ -29,18 +29,6 @@
           "titel": "Come With Me",
           "info": "",
           "bild": "/bilder/videos/Hj3rZ6opbGQ.webp"
-        },
-        {
-          "link": "https://www.youtube.com/watch?v=q0k2q8J-KZg",
-          "titel": "Quiet Nights in Spain",
-          "info": "Garden Gates",
-          "bild": "/bilder/videos/q0k2q8J-KZg.webp"
-        },
-        {
-          "link": "https://www.youtube.com/watch?v=VYWDXtqYI1E",
-          "titel": "Calm Sounds",
-          "info": "Garden Gates",
-          "bild": "/bilder/videos/VYWDXtqYI1E.webp"
         }
       ]
     },
@@ -83,5 +71,15 @@
     }
   ],
   "gardengates_text": "Unter dem Namen Garden Gates veröffentliche ich ruhige, melodische Stücke für akustische Gitarre.",
-  "gardengates_link": "https://open.spotify.com/artist/747gFFkNDXVTSnfS3y9giq"
+  "gardengates_link": "https://open.spotify.com/artist/747gFFkNDXVTSnfS3y9giq",
+  "gardengates_videos": [
+    {
+      "link": "https://www.youtube.com/watch?v=q0k2q8J-KZg",
+      "titel": "Quiet Nights in Spain"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=VYWDXtqYI1E",
+      "titel": "Calm Sounds"
+    }
+  ]
 }

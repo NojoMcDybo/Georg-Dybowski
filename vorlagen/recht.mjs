@@ -17,10 +17,11 @@ export const fehltZumBestellen = (k, cds) => {
   const lieferbar = liste(cds.cds).filter((c) => c.lieferbar);
   return [["Telefonnummer", leer(k.telefon)], ["Zahlungsart", leer(cds.zahlung)], ["Versandgebiet", leer(cds.versandgebiet)], ["Verpackung", !cds.verpackung], ["Herausgeber der CDs", lieferbar.length && lieferbar.every(ohneHerausgeber)]].filter(([, fehlt]) => fehlt).map(([name]) => name);
 };
-// Bestellknopf an einer CD. Solange etwas fehlt, verspricht er nichts.
+// Bestellknopf an einer CD. Solange noch gar nicht bestellt werden kann, steht das einmal unter der Liste (cds.mjs).
 export const kaufknopf = (k, cds, c) => {
-  const geht = !ohneHerausgeber(c) && !fehltZumBestellen(k, cds).length;
-  return c.lieferbar ? `<a${geht ? ' class="knopf leise"' : ""} href="${pfad("bestellen/")}#${kennung(c.titel)}" data-bestellen>${geht ? "CD bestellen" : "Bald bestellbar"}, ${h(cds.preis)}</a>` : "<span>Ausverkauft</span>";
+  if (!c.lieferbar) return "<span>Ausverkauft</span>";
+  if (fehltZumBestellen(k, cds).length) return "";
+  return ohneHerausgeber(c) ? "<span>Bald bestellbar</span>" : `<a class="knopf leise" href="${pfad("bestellen/")}#${kennung(c.titel)}" data-bestellen>CD bestellen, ${h(cds.preis)}</a>`;
 };
 
 // Bestellzettel. Die amtliche Mitteilung zur Gewährleistung (Durchführungsverordnung (EU) 2025/1960) muss vor der

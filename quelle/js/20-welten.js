@@ -56,7 +56,8 @@ if (haupt) {
   // --- Der Wechsel: alte Welt festhalten, neue daneben in die Seite stellen, beide schieben ---
   // Mit der Naht zwischen beiden wandert die Saite vom Rand.
   let lauf = null, naht, schwung = null;
-  const nahtBei = (x) => { const rand = maus.matches ? RUHE : 0; return klemme(lauf.r > 0 ? x + lauf.breite : x, rand, lauf.breite - rand); };
+  const raender = matchMedia("(hover:hover) and (pointer:fine) and (min-width:760px)"); // sonst steht dort nur die Saite, siehe 20-rahmen.css
+  const nahtBei = (x) => { const rand = raender.matches ? RUHE : 4; return klemme(lauf.r > 0 ? x + lauf.breite : x, rand, lauf.breite - rand); };
   function stelleDaneben(ziel, lage) {
     const alt = Welten.el[Welten.nr], neu = Welten.el[ziel];
     lagen[Welten.nr] = scrollY;
@@ -87,7 +88,7 @@ if (haupt) {
     const { alt, neu, ziel } = lauf, weg = geblieben ? neu : alt, da = geblieben ? alt : neu;
     weg.hidden = true;
     for (const e of [alt, neu]) { e.classList.remove("geht", "kommt"); e.style.transform = ""; }
-    if (maus.matches && !geblieben) rand[lauf.r > 0 ? "l" : "r"].grenze.uebernimm(naht); else naht.saite.stille();
+    if (!geblieben) rand[lauf.r > 0 ? "l" : "r"].grenze.uebernimm(naht); else naht.saite.stille();
     haupt.classList.remove("schiebt");
     if (geblieben) scrollTo({ top: lagen[Welten.nr], behavior: "instant" });
     else Welten.nr = ziel;
@@ -197,7 +198,7 @@ if (haupt) {
     gespannt = null;
   }
   document.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || !maus.matches || Welten.schiebt) return;
+    if (e.pointerType !== "mouse" || !raender.matches || Welten.schiebt) return;
     const b = document.documentElement.clientWidth, s = e.clientX < 70 ? "l" : e.clientX > b - 70 && e.clientX < b - 3 ? "r" : null;
     if (!s) { weitWeg = true; return entspanne(); }
     if (rand[s].hidden || e.buttons || Date.now() < sperre || !weitWeg || e.target.closest?.(".insel,.spieler,dialog,button,a:not(.rand)")) return entspanne();

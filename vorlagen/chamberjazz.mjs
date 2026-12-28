@@ -2,6 +2,7 @@
 import { h, pfad, liste, absaetze, bild, bildmasse, titelbild, mailto, extern, istLink, vorhanden } from "./hilfen.mjs";
 import { fuss, nachbarn } from "./rahmen.mjs";
 import { cdteil } from "./cds.mjs";
+import { pressefotos, kurztext } from "./kuenstler.mjs";
 
 const TITELFOTO = { quer: "/bilder/start/chamberjazz-buehne.webp", hoch: "/bilder/start/chamberjazz-buehne-hoch.webp", foto: "Rainer Schlautmann" };
 
@@ -30,6 +31,7 @@ export function chamberjazzwelt({ chamberjazz: cj, cds, kontakt }, { kommend }) 
   const konzert = kommend.find((t) => /chamber\s?jazz/i.test(`${t.titel} ${t.text}`));
   const eigenes = !!cj.eigenes_bild && vorhanden(cj.eigenes_bild), titelfoto = eigenes ? cj.eigenes_bild_foto : TITELFOTO.foto;
   const fotos = liste(cj.bilder).filter((b) => vorhanden(b.bild)), hatCds = liste(cds.cds).some((c) => c.art === "ChamberJazz");
+  const video = istLink(cj.einladung_video) ? extern(cj.einladung_video, "", "Video von ChamberJazz") : "";
   const namen = [...new Set(fotos.map((b) => b.foto).filter(Boolean))];
   return `
 <section class="held held-cj${eigenes ? " eigenes" : ""}">
@@ -46,12 +48,13 @@ export function chamberjazzwelt({ chamberjazz: cj, cds, kontakt }, { kommend }) 
 </section>
 ${liste(cj.musiker).length ? `<section class="musiker" id="musiker">
   <h2>Musiker</h2>
-  <ul>${liste(cj.musiker).map((m) => `<li><figure>${bild(m.bild, { alt: m.name, sizes: "(max-width: 760px) 92vw, 32vw" })}${cj.musiker_foto ? `<figcaption>Foto: ${h(cj.musiker_foto)}</figcaption>` : ""}</figure><h3>${h(m.name)}</h3><p class="namen">${h(m.instrument)}</p>${absaetze(m.text)}</li>`).join("\n")}</ul>
+  <ul>${liste(cj.musiker).map((m) => `<li>${bild(m.bild, { alt: m.name, sizes: "(max-width: 760px) 92vw, 32vw" })}<h3>${h(m.name)}</h3><p class="namen">${h(m.instrument)}</p>${absaetze(m.text)}</li>`).join("\n")}</ul>
+  ${cj.musiker_foto ? `<p class="klein">Fotos: ${h(cj.musiker_foto)}</p>` : ""}
   ${cj.gast && vorhanden(cj.gastbild) ? `<figure class="gast">${bild(cj.gastbild, { alt: "ChamberJazz als Quartett mit Trompete", sizes: "(max-width: 1400px) 92vw, 1240px" })}<figcaption>${h(cj.gast)}${cj.gastbild_foto ? ` Foto: ${h(cj.gastbild_foto)}` : ""}</figcaption></figure>` : ""}
 </section>` : ""}
 ${liste(cj.abende).length ? `<section class="teil" id="abende">
   <h2>Besondere Konzerte</h2>
-  <ul class="abende">${[...liste(cj.abende)].sort((a, b) => (parseInt(b.jahr) || 0) - (parseInt(a.jahr) || 0)).map((a) => `<li><span class="jahr">${h(a.jahr)}</span><div><h3>${h(a.titel)}</h3><p class="wo">${h(a.ort)}</p>${a.text ? `<p>${h(a.text)}</p>` : ""}</div></li>`).join("\n")}</ul>
+  <ul class="abende">${liste(cj.abende).map((a) => `<li><h3>${h(a.titel)}</h3><p class="wo">${[h(a.ort), h(a.jahr)].filter(Boolean).join(", ")}</p>${a.text ? `<p>${h(a.text)}</p>` : ""}</li>`).join("\n")}</ul>
 </section>` : ""}
 ${hatCds ? cdteil(cds, kontakt, "cj-platten", { nur: (c) => c.art === "ChamberJazz", vorsatz: "cj-cd-", mitNamen: false }) : ""}
 ${liste(cj.presse).length ? `<section class="teil" id="presse">
@@ -61,8 +64,8 @@ ${liste(cj.presse).length ? `<section class="teil" id="presse">
 ${cj.einladung_text ? `<section class="teil" id="einladen">
   <h2>Für Veranstalter</h2>
   <div>${absaetze(cj.einladung_text)}
-    <p class="knoepfe"><a class="knopf" href="${mailto(kontakt.email, "Konzertanfrage ChamberJazz", "Hallo Georg,\n\nwir möchten ChamberJazz gerne einladen.\n\nAnlass:\nDatum:\nOrt und Raum:\n\nViele Grüße\n")}">Konzert anfragen</a></p>
-    <p class="verweise">${istLink(cj.einladung_video) ? extern(cj.einladung_video, "", "Video von ChamberJazz") : ""}${kontakt.kurztext ? `<a href="${pfad("")}#veranstalter">Kurztext und Pressefotos</a>` : ""}</p>
+    <p class="knoepfe"><a class="knopf" href="${mailto(kontakt.email, "Konzertanfrage ChamberJazz", "Hallo Georg,\n\nwir möchten ChamberJazz gerne einladen.\n\nAnlass:\nDatum:\nOrt und Raum:\n\nViele Grüße\n")}">Konzert anfragen</a>${pressefotos(kontakt)}</p>
+    ${cj.kurztext ? kurztext(cj.kurztext, "kurztext-cj", video) : video ? `<p class="verweise">${video}</p>` : ""}
   </div>
 </section>` : ""}
 ${fotos.length ? `<section class="bilder" id="bilder">

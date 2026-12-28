@@ -80,7 +80,7 @@ async function bauen() {
   }
   const [css, cssText] = buendeln("css"), [js, jsText] = buendeln("js");
   const vorher = liste(inhalte.veroeffentlichungen).length;
-  [inhalte.veroeffentlichungen] = await Promise.all([veroeffentlichungen(inhalte), videos(inhalte.musik?.kanaele)]);
+  [inhalte.veroeffentlichungen] = await Promise.all([veroeffentlichungen(inhalte), videos(inhalte.musik?.kanaele, inhalte.musik?.gardengates_videos)]);
   // Zu hören ist nur, was bei der CD eingeschaltet ist, und nur, solange der Schalter für alle Hörproben an ist.
   // Aus heißt, dass auch die Tondateien nicht mehr veröffentlicht werden.
   const cds = liste(inhalte.cds.cds);

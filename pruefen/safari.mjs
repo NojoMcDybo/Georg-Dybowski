@@ -63,11 +63,13 @@ const bild = async (name) => {
 const MITSCHRIFT = `(() => { if (window.__t) return 1; window.__t = []; for (const e of ["pointerdown", "pointerup", "pointercancel", "click", "contextmenu"]) addEventListener(e, (x) => __t.push(e + "@" + Math.round(performance.now()) + ">" + String(x.target?.closest?.("a,button")?.className ?? x.target?.nodeName).slice(0, 24)), { capture: true, passive: true }); return 1; })()`;
 const mitschrift = () => js("(window.__t || []).splice(0).join(\" \")");
 const auf = async (p) => { await wd("POST", `${s}/url`, { url: BASIS + p }); await js(`document.fonts.ready.then(() => 1)`); await js(MITSCHRIFT); await warte(2600); };
+let tippenGeht = true; // im Simulator kommen Tipps manchmal gar nicht an, auch nicht auf der Kontrollseite
 const finger = ART === "mac" ? { type: "pointer", id: "maus", parameters: { pointerType: "mouse" } } : { type: "pointer", id: "finger", parameters: { pointerType: "touch" } };
 const tippe = async (wahl, nr = 0) => {
   const wo = await js(`(() => { const e = document.querySelectorAll(${JSON.stringify(wahl)})[${nr}]; if (!e) return null; const r = e.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 30) e.scrollIntoView({ block: "center", behavior: "instant" }); const n = e.getBoundingClientRect(); return [Math.round(n.x + n.width / 2), Math.round(n.y + n.height / 2)]; })()`);
   if (!wo) { sag("  fehlt:", wahl); return; }
   await warte(300);
+  if (!tippenGeht) return js(`(document.querySelectorAll(${JSON.stringify(wahl)})[${nr}].click(), 1)`);
   if (ART === "iphone") { // Safaris eigener Klickbefehl: ein echter kurzer Tipp, auch wenn der Simulator lahmt
     const e = (await wd("POST", `${s}/elements`, { using: "css selector", value: wahl }))[nr];
     return wd("POST", `${s}/element/${Object.values(e)[0]}/click`, {});
@@ -79,7 +81,7 @@ const durch = async (name) => { // Seite von oben bis unten
   const hoch = await js("innerHeight"), lang = await js("document.documentElement.scrollHeight");
   for (let y = 0, i = 0; y < lang && i < 18; y += Math.round(hoch * 0.88), i++) { await js(`(scrollTo({ top: ${y}, behavior: "instant" }), 1)`); await warte(750); await bild(`${name}-${String(i).padStart(2, "0")}`); }
 };
-const lage = () => js(`(() => { const d = document.documentElement; return { pfad: location.pathname, y: Math.round(scrollY), breite: innerWidth, hoehe: innerHeight, ueberlauf: d.scrollWidth - innerWidth, fehler: window.__fehler || "nicht erfasst" }; })()`);
+const lage = () => js(`(() => { const d = document.documentElement; return { pfad: location.pathname, y: Math.round(scrollY), breite: innerWidth, hoehe: innerHeight, ueberlauf: d.scrollWidth - innerWidth, bewegung: !matchMedia("(prefers-reduced-motion: reduce)").matches, fehler: window.__fehler || "nicht erfasst" }; })()`);
 
 // Der Plattenspieler auf „Der Künstler“: Was liegt auf, wo steht der Arm, dreht sich der Teller, läuft die Zeit?
 const K = ".welt.kuenstler ", spieler = () => js(`(() => { const W = document.querySelector(".welt.kuenstler"); return { knopf: W.querySelector(".start").getAttribute("aria-label"), stueck: W.querySelector(".dreher-fuss b").textContent, arm: W.querySelector(".arm-dreh").style.transform, dreht: W.querySelector(".teller .platte").getAnimations().some((a) => a.playState === "running"), leereHuelle: [...W.querySelectorAll(".cd")].findIndex((c) => c.classList.contains("leer")), zeit: W.querySelector(".probe.aktiv .probe-zeit")?.textContent, unterwegs: document.querySelectorAll(".fliegt").length, kleinerSpieler: !document.querySelector(".spieler").hidden }; })()`);
@@ -89,7 +91,7 @@ const schritt = async (name, tun) => { try { sag(name, (await tun()) ?? ""); } c
 try {
   if (ART === "mac") await wd("POST", `${s}/window/rect`, { x: 0, y: 0, width: 1366, height: 860 });
   // Kontrollseite ohne unsere Gestaltung: Bleibt auch sie leer, liegt es am Mac und nicht an der Website
-  await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); return js("document.body.innerText"); });
+  await schritt("Kontrolle", async () => { await wd("POST", `${s}/url`, { url: BASIS + "/kontrolle.html" }); await warte(1500); await bild("kontrolle"); ohneSteuerung("kontrolle"); await tippe("button"); await warte(1500); tippenGeht = await js(`document.querySelector("button").textContent === "angekommen"`); return tippenGeht ? "Tippen geht" : "Tippen kommt auch hier nicht an, ab jetzt wird per Programm geklickt. Töne lassen sich so nicht prüfen."; });
   await schritt("Start", async () => { await auf("/"); await bild("start"); ohneSteuerung("start"); return { ...(await lage()), saiten: await saiten() }; });
   await schritt("Plattenspieler", async () => { await tippe(K + ".start"); await warte(3800); await bild("platte"); ohneSteuerung("platte"); return spieler(); });
   await schritt("Zweites Stück", async () => { await tippe(K + ".cd .probe", 1); await warte(3800); await bild("hoerprobe"); return spieler(); });
